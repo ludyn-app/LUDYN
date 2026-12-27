@@ -1,0 +1,23 @@
+/* The small "leaving a shift note" window. Colours come only from tokens.css. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  font-family: 'Segoe UI', 'Microsoft JhengHei UI', sans-serif;
+}
+
+body {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--petrol);
+}
+
+p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}

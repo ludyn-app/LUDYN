@@ -1,0 +1,774 @@
+/* Fix notes 回報 (FixNotes.tsx, FixNoteView.tsx). The stickers' language: cut-out letters for the title, paper, hard
+   shadows. The tools and the marks are those of 在圖上標記 (art/art.css). */
+.fixbutton {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  height: 26px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--coral);
+  box-shadow: 0 0 0 1.5px var(--ivory), 2px 3px 0 1px var(--ink);
+}
+:where(:root[data-theme='dark']) :is(.fixbutton) {
+  color: var(--ink);
+}
+.fixbutton button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 0;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--print);
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fixbutton .fixbutton__list {
+  padding: 0 6px;
+  border-left: 2px solid var(--rule);
+}
+/* The narrowest bars (860 with away on and YOLO paused): the project's name stays whole; the list is in the settings. */
+.masthead:is([data-step='5'], [data-step='6']) .fixbutton {
+  & .fixbutton__list {
+    display: none;
+  }
+  & button {
+    padding: 0 5px;
+  }
+}
+.fixbutton button:hover {
+  background: color-mix(in srgb, var(--ivory) 45%, transparent);
+}
+.fixbutton button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.fixnote-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+}
+.fixnote {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ground);
+  background-image: var(--gf-ground);
+  background-size: var(--gf-ground-size);
+  color: var(--print);
+  outline: none;
+}
+.fixnote__head,
+.fixnote__foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--paper);
+}
+.fixnote-layer {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+.fixnote__head {
+  padding-right: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw) + 12px);
+  border-bottom: 2px solid var(--rule);
+}
+.fixnote__foot {
+  flex-wrap: wrap;
+  border-top: 2px solid var(--rule);
+}
+.fixnote__title {
+  margin: 0 6px 0 0;
+  color: var(--gold);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+}
+.fixnote__head .button {
+  white-space: nowrap;
+}
+.fixnote__space {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fixnote .artmarks__tools {
+  flex: none;
+  border-width: 2px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.fixnote .artmarks__tool {
+  white-space: nowrap;
+}
+.fixnote .artmarks__tool[aria-pressed='true'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.fixnote .artmarks__tool[aria-pressed='true']) {
+  color: var(--ink);
+}
+
+.fixnote__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 24px 26px 22px;
+}
+/* a photo stuck on the desk: white edge, hard shadow, one strip of tape */
+.fixnote__fit {
+  box-shadow: 0 0 0 7px var(--ivory), 0 0 0 9px var(--ink), 5px 6px 0 9px var(--ink);
+}
+.fixnote__tape {
+  position: absolute;
+  z-index: 1;
+  top: -20px;
+  left: calc(50% - 52px);
+  width: 104px;
+  height: 18px;
+  background: var(--tape), var(--gold);
+  clip-path: var(--jag);
+  rotate: -2deg;
+  pointer-events: none;
+}
+:where(:root[data-theme='dark']) :is(.fixnote__tape) {
+  color: var(--ink);
+}
+.fixnote__fit svg {
+  cursor: crosshair;
+  touch-action: none;
+  overflow: visible;
+}
+.fixnote__fit svg:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.fixnote__cover {
+  fill: var(--ink);
+  stroke: var(--ivory);
+  stroke-width: 1.5px;
+  stroke-dasharray: 5 4;
+}
+.fixnote__cross {
+  stroke: var(--gold);
+  stroke-width: 3px;
+}
+.fixnote__print {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.fixnote__wait {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  padding: 5px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--gold);
+  box-shadow: 2px 3px 0 var(--ink);
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+}
+:where(:root[data-theme='dark']) :is(.fixnote__wait) {
+  color: var(--ink);
+}
+
+.fixnote__bubble {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 6px;
+  width: 280px;
+  padding: 8px;
+  border: 2.5px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--ivory), 4px 5px 0 2px var(--ink);
+}
+.fixnote__bubblehead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.fixnote__bubblehead span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fixnote__n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--vermilion);
+  font-size: 12px;
+  font-weight: 900;
+}
+:where(:root[data-theme='dark']) :is(.fixnote__n) {
+  color: var(--ink);
+}
+.fixnote textarea {
+  box-sizing: border-box;
+  width: 100%;
+  resize: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.fixnote .fixnote__words {
+  flex: 1;
+  min-width: 0;
+}
+.fixnote__more {
+  min-height: 34px;
+  margin-right: auto;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--print);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.fixnote__more:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 1px;
+}
+.fixnote__keep {
+  flex: none;
+  min-height: 38px;
+  align-self: stretch;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 900;
+}
+.fixnote__keep kbd {
+  margin-left: 4px;
+  font: inherit;
+  font-size: 11px;
+  opacity: 0.85;
+}
+.fixnote__foot > .fixnote__problem {
+  flex: 1 0 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 4px 10px;
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+  background: var(--alert-soft);
+  color: var(--alert-text);
+  font-weight: 800;
+}
+.fixnote__ask {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 52px;
+}
+.fixnote__factsbox {
+  position: relative;
+}
+.fixnote__facts {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 400px;
+  max-height: 60vh;
+  overflow: auto;
+  padding: 10px 14px;
+  border: 2.5px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 4px 5px 0 var(--ink);
+  font-size: 13px;
+}
+.fixnote__facts dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.fixnote__facts dl > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 8px;
+}
+.fixnote__facts dt {
+  font-weight: 800;
+}
+.fixnote__facts dd {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.fixnote__facts p {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1.5px dashed var(--rule);
+}
+
+.fixnote-said {
+  position: fixed;
+  z-index: 8999;
+  right: 18px;
+  bottom: 18px;
+  margin: 0;
+  padding: 8px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--mint);
+  box-shadow: 0 0 0 2px var(--ivory), 3px 4px 0 2px var(--ink);
+  color: var(--ink);
+  font-weight: 900;
+  max-width: min(560px, calc(100vw - 36px));
+  box-sizing: border-box;
+  white-space: pre-line;
+  pointer-events: none;
+}
+.fixnote-said[data-bad='true'] {
+  background: var(--alert-soft);
+  color: var(--alert-text);
+}
+
+/* what a picture of the window cannot have by itself, there only while it is taken */
+.fixnote-tip {
+  position: fixed;
+  z-index: 8998;
+  max-width: 420px;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: pre-line;
+  pointer-events: none;
+}
+.play__unseen {
+  display: none;
+  color: var(--print);
+  font-weight: 900;
+}
+:root[data-taking-picture] .play__unseen {
+  display: block;
+}
+
+/* the list */
+.fixlist {
+  display: grid;
+  gap: 12px;
+}
+.fixlist__intro {
+  margin: 0;
+}
+.fixlist__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.fixlist__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+}
+.fixlist__said {
+  font-weight: 700;
+}
+.fixlist__notes {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0 6px 8px 0;
+  list-style: none;
+}
+.fixcard {
+  display: grid;
+  grid-template-columns: 20px 176px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+.fixcard[data-state='done'] {
+  background: var(--page);
+  box-shadow: 1px 2px 0 var(--ink);
+}
+.fixcard__thumb {
+  display: block;
+  width: 176px;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--rule);
+  background: var(--page);
+  cursor: zoom-in;
+}
+.fixcard__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.fixcard__text {
+  display: grid;
+  gap: 3px;
+  justify-items: start;
+}
+.fixcard__where,
+.fixcard__words {
+  margin: 0;
+}
+.fixcard__where {
+  font-size: 12.5px;
+}
+.fixcard__words {
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.fixcard__reply summary {
+  width: fit-content;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.fixcard__reply p {
+  margin: 4px 0 0;
+  padding: 6px 10px;
+  border-left: 4px solid var(--mint);
+  white-space: pre-wrap;
+}
+.fixcard__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 260px;
+}
+.fixcard__state {
+  padding: 3px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.fixcard[data-state='done'] .fixcard__state {
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.fixcard[data-state='done'] .fixcard__state) {
+  color: var(--ink);
+}
+@media (max-width: 1060px) {
+  .fixcard {
+    grid-template-columns: 20px 120px minmax(0, 1fr);
+  }
+  .fixcard__thumb {
+    width: 120px;
+  }
+  .fixcard__acts {
+    grid-column: 2 / -1;
+    max-width: none;
+    justify-content: flex-start;
+  }
+}
+
+/* ---- sending them to the developer ---------------------------------------- */
+.fixnote__goes {
+  flex: 1 0 100%;
+  box-sizing: border-box;
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.fixnote .fixnote__from {
+  flex: none;
+  width: 150px;
+  min-height: 38px;
+}
+.fixnote__firstwall {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  padding: 12px 16px;
+}
+.fixnote__first {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(680px, 100%);
+  max-height: 100%;
+  padding: 16px 20px;
+  border: 2.5px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--ivory), 4px 5px 0 2px var(--ink);
+}
+.fixnote__first h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 900;
+}
+.fixnote__firstbody {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+/* what sending means: here and under 設定 › LUDYN › 關於 */
+.sending {
+  display: grid;
+  gap: 10px;
+  max-width: 760px;
+  margin: 0;
+  line-height: 1.55;
+}
+.sending > div {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 10px;
+}
+.sending dt {
+  font-weight: 900;
+}
+.sending dd {
+  margin: 0;
+}
+.sending__more {
+  margin-top: 12px;
+}
+.sending__more > summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+.sending__more > .sending {
+  margin-top: 10px;
+}
+/* 更新 under 關於 */
+.updates {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  max-width: 760px;
+  line-height: 1.55;
+}
+.updates p {
+  margin: 0;
+}
+.updates .board__row {
+  flex-wrap: wrap;
+}
+.updates__problem {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.updates__problem,
+p.updates__problem {
+  padding: 8px 12px;
+  border: 2px solid currentcolor;
+  border-radius: 5px;
+  background: var(--alert-soft);
+  color: var(--alert-text);
+}
+.updates .updates__small {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.updates__problem .updates__small {
+  color: inherit;
+}
+.updates > [role='status']:empty {
+  display: none;
+}
+.updates__ready {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.updates__ready .desk__update {
+  flex-wrap: wrap;
+}
+.about__privacy > * {
+  margin-top: 10px;
+}
+.about__privacy > h4 {
+  margin: 18px 0 0;
+  font-size: 15px;
+  font-weight: 900;
+}
+.fixnote__first p {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1.5px dashed var(--rule);
+  font-weight: 800;
+}
+.fixnote__firstacts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+/* one that can only be read: sent already, or somebody else's */
+.fixnote__said {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  max-height: 24vh;
+  margin: 0;
+  padding: 2px 0;
+  overflow: auto;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.fixnote__said li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: pre-wrap;
+}
+.fixtab {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.fixtab > .fixlist {
+  width: 100%;
+}
+.fixlist__problem {
+  max-width: none;
+}
+.fixcard__stopped {
+  margin: 0;
+  color: var(--alert-text);
+  font-size: 13.5px;
+  font-weight: 800;
+}
+span.fixcard__state {
+  cursor: default;
+}
+.fixcard__state:is([data-sending='waiting'], [data-sending='withdrawing']) {
+  background: var(--alert-soft);
+  color: var(--alert-text);
+}
+.fixcard[data-state='open'] .fixcard__state[data-sending='sent'] {
+  background: var(--ivory);
+  color: var(--ink);
+}
+.fixcard__fixed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.fixcard__fixed label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.fixcard__fixed .input {
+  width: 92px;
+}
+.update__notes {
+  max-height: 46vh;
+  margin: 0 0 14px;
+  overflow: auto;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* the update's paper on the desk: the sentence large, the two buttons side by side under it */
+.deskpage .deskpage__room [data-spot].deskitem.desk__update {
+  flex-flow: row wrap;
+  align-content: flex-start;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px 12px;
+  min-height: 0;
+  padding-top: 30px;
+}
+/* the first lines of what it changes: a row of their own, the buttons under it */
+.desk__update:has(> .update__first) {
+  flex-wrap: wrap;
+}
+.deskpage .deskpage__room [data-spot].deskitem.desk__update > .update__first,
+.update__first {
+  display: -webkit-box;
+  flex: 1 0 100%;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.deskpage .deskpage__room [data-spot].deskitem.desk__update > .desk__sign {
+  font-size: 24px;
+}
+.deskpage .deskpage__room [data-spot].deskitem.desk__update > .board__grow {
+  flex: 1 0 calc(100% - 60px);
+  font-size: 20px;
+  font-weight: 900;
+  text-align: left;
+}
+.update__yours {
+  max-height: 22vh;
+  margin: 0 0 14px;
+  padding-left: 22px;
+  overflow: auto;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.update__yourshead {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 900;
+}

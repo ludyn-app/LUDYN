@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { gitMark } from '../../src/core/people/git-mark.ts';
+
+test('the mark changes with a commit, a branch, a fetch, a remote and a worktree’s own commit; not with a file merely edited', () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), 'ludyn-mark-'));
+  const at = (folder: string) => (...args: string[]) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args], { cwd: folder, windowsHide: true, stdio: 'pipe' });
+  const git = at(root);
+  git('init', '-q', '-b', 'main');
+  const remote = mkdtempSync(path.join(os.tmpdir(), 'ludyn-mark-remote-'));
+  at(remote)('init', '-q', '--bare', '-b', 'main');
+  const seen = new Set<string>();
+  const changed = (what: string, folder = root) => {
+    const mark = gitMark(folder);
+    assert.notEqual(mark, '', what);
+    assert.ok(!seen.has(mark), what);
+    seen.add(mark);
+    assert.equal(gitMark(folder), mark, `${what}: the same when nothing happens`);
+  };
+  changed('made');
+  git('commit', '-q', '--allow-empty', '-m', 'one');
+  changed('a commit');
+  git('checkout', '-q', '-b', 'work');
+  changed('a branch');
+  git('remote', 'add', 'origin', remote);
+  changed('a remote');
+  git('push', '-q', 'origin', 'main');
+  changed('the remote’s main');
+  git('pack-refs', '--all');
+  changed('packed');
+  const tree = path.join(mkdtempSync(path.join(os.tmpdir(), 'ludyn-mark-tree-')), 'tree');
+  git('worktree', 'add', '-q', '-b', 'side', tree);
+  changed('a worktree', tree);
+  at(tree)('commit', '-q', '--allow-empty', '-m', 'two');
+  changed('its commit', tree);
+  const before = gitMark(root);
+  writeFileSync(path.join(root, 'edited.txt'), 'x');
+  assert.equal(gitMark(root), before);
+  assert.equal(gitMark(mkdtempSync(path.join(os.tmpdir(), 'ludyn-mark-none-'))), '');
+});

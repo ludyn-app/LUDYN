@@ -1,0 +1,1015 @@
+/* My Desk, second round: the paper as a designed card, the answer sheet on it, the glass wall behind the desk. Colours
+   only from tokens.css and night.css. */
+
+/* ---- the card -------------------------------------------------------------------------------------------------------------- */
+.deskpage__room [data-spot]:not([data-note]) {
+  --band: var(--gold);
+  --sign: '✎';
+}
+.deskpage__room [data-spot][data-kind='permission'] {
+  --band: var(--coral);
+  --sign: '!';
+}
+.deskpage__room [data-spot]:is([data-kind='question'], [data-kind='stopped']) {
+  --band: var(--gold);
+  --sign: '?';
+}
+.deskpage__room [data-spot]:is([data-kind='turned-in'], [data-kind='report']) {
+  --band: var(--mint);
+  --sign: '✓';
+}
+.deskpage__room [data-spot]:is([data-kind='gate'], [data-kind='table'], [data-kind='helper']) {
+  --band: var(--sky);
+  --sign: '⇢';
+}
+.deskpage__room [data-spot]:is([data-kind='letter'], [data-kind='reply']) {
+  --band: var(--lilac);
+  --sign: '✉';
+}
+.deskpage__room .svccard[data-spot] {
+  --band: var(--mint);
+  --sign: '◆';
+}
+.deskpage__room .svccard[data-spot][data-testid='asset-order'] {
+  --band: var(--sky);
+  --sign: '▲';
+}
+.deskpage .deskpage__room [data-spot]:not([data-note]) {
+  padding: 0 30px 28px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background-color: var(--paper);
+  background-image: radial-gradient(color-mix(in srgb, var(--print) 9%, transparent) 1px, transparent 1.5px);
+  background-size: 14px 14px;
+  box-shadow: 0 0 0 4px var(--card-edge), 0 0 0 6.5px var(--ink), 9px 13px 0 4px color-mix(in srgb, var(--ink) 70%, transparent), 0 44px 70px color-mix(in srgb, var(--ink) 55%, transparent);
+  scrollbar-width: thin;
+  transform: perspective(1100px) rotateX(var(--tip-x, 0deg)) rotateY(var(--tip-y, 0deg));
+  transition: transform 160ms ease-out;
+}
+:root {
+  --card-edge: var(--ivory);
+}
+/* the letterhead: the kind's colour, dots, a large sign; the sender as a cut-out picture that stands over the edge */
+.deskpage__room [data-spot]:not([data-note]) > :is(.tray__who, .deskitem__head, .svc__head) {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  gap: 2px 16px;
+  min-height: 96px;
+  box-sizing: border-box;
+  max-width: none;
+  margin: 0 -30px 22px;
+  padding: 14px 24px 14px 158px;
+  border-bottom: 3px solid var(--ink);
+  background-color: var(--band);
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 24%, transparent) 1.8px, transparent 2.3px), linear-gradient(100deg, color-mix(in srgb, var(--ivory) 46%, transparent), transparent 55%);
+  background-size: 10px 10px, 100% 100%;
+  color: var(--ink);
+  overflow: visible;
+}
+.deskpage__room [data-spot]:not([data-note]) > :is(.tray__who, .deskitem__head, .svc__head)::before {
+  content: var(--sign) / '';
+  position: absolute;
+  z-index: -1;
+  right: 110px;
+  top: 50%;
+  color: color-mix(in srgb, var(--ivory) 62%, var(--band));
+  font-size: 128px;
+  font-weight: 900;
+  line-height: 1;
+  transform: translateY(-50%) rotate(8deg);
+  pointer-events: none;
+}
+/* The big sign as drawn (assets/icons/sign/): the shape as a mask in the same colour, in place of the letter. 86 px stands
+   inside the 96 px band; larger, it lost its top to the card's edge and its foot behind the sheet below. The service
+   cards keep their letters. */
+.deskpage__room [data-spot]:not([data-note]) {
+  --sign-img: url('../../../assets/icons/sign/open.svg');
+}
+.deskpage__room [data-spot][data-kind='permission'] {
+  --sign-img: url('../../../assets/icons/sign/permission.svg');
+}
+.deskpage__room [data-spot]:is([data-kind='question'], [data-kind='stopped']) {
+  --sign-img: url('../../../assets/icons/sign/question.svg');
+}
+.deskpage__room [data-spot]:is([data-kind='turned-in'], [data-kind='report']) {
+  --sign-img: url('../../../assets/icons/sign/turned-in.svg');
+}
+.deskpage__room [data-spot]:is([data-kind='gate'], [data-kind='table'], [data-kind='helper']) {
+  --sign-img: url('../../../assets/icons/sign/gate.svg');
+}
+.deskpage__room [data-spot]:is([data-kind='letter'], [data-kind='reply']) {
+  --sign-img: url('../../../assets/icons/sign/letter.svg');
+}
+.deskpage__room [data-spot]:not([data-note]):not(.svccard) > :is(.tray__who, .deskitem__head, .svc__head)::before {
+  content: '' / '';
+  width: 86px;
+  height: 86px;
+  background: currentColor;
+  mask: var(--sign-img) center / contain no-repeat;
+}
+/* a light that runs over the letterhead once when the card comes up */
+.deskpage__room [data-spot='front']:not([data-note]) > :is(.tray__who, .deskitem__head, .svc__head)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 42%, color-mix(in srgb, var(--ivory) 75%, transparent) 50%, transparent 58%) 130% 0 / 260% 100% no-repeat;
+  animation: card-light 900ms ease-out 420ms both;
+  pointer-events: none;
+}
+@keyframes card-light {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+.deskpage__room [data-spot]:not([data-note]) > :is(.tray__who, .deskitem__head, .svc__head) > .tray__face {
+  position: absolute;
+  z-index: 2;
+  left: 22px;
+  bottom: -18px;
+  width: 118px;
+  height: 118px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(2px 0 0 var(--ivory)) drop-shadow(-2px 0 0 var(--ivory)) drop-shadow(0 2px 0 var(--ivory)) drop-shadow(0 -2px 0 var(--ivory)) drop-shadow(0 0 0.8px var(--ink)) drop-shadow(3px 4px 0 var(--ink));
+  transform: rotate(-3deg);
+}
+.deskpage__room [data-spot]:not([data-note]) > :is(.tray__who, .deskitem__head, .svc__head):not(:has(> .tray__face)) {
+  padding-left: 30px;
+}
+.deskpage__room [data-spot]:not([data-note]) > :is(.tray__who, .deskitem__head, .svc__head) > strong {
+  grid-column: 1;
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+.deskpage__room [data-spot]:not([data-note]) > .deskitem__head > strong {
+  font-size: 20px;
+}
+.deskpage__room [data-spot]:not([data-note]) > :is(.tray__who, .deskitem__head, .svc__head) > :is(.tray__quest, .deskitem__quest) {
+  grid-column: 1;
+  justify-self: start;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 1px 10px 2px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 14px;
+  font-weight: 700;
+}
+.deskpage__room [data-spot]:not([data-note]) > :is(.tray__who, .deskitem__head, .svc__head) > :is(.tray__since, .deskitem__age) {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 60px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 12px;
+  border: 2.5px solid var(--ink);
+  background: var(--ivory);
+  box-shadow: 2px 3px 0 var(--ink);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  clip-path: none;
+  transform: rotate(3deg);
+}
+.deskpage__room [data-spot]:not([data-note]) > .deskitem__head > .deskitem__sign {
+  display: none;
+}
+
+/* a service's card has no sender: its name large, its state as a ticket, its maker's mark as a round seal */
+.deskpage__room [data-spot]:not([data-note]) > .svc__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+.deskpage__room [data-spot]:not([data-note]) > .svc__head .svctag {
+  padding: 2px 12px 3px;
+  border: 2.5px solid var(--ink);
+  background: var(--ivory);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 900;
+  transform: rotate(-2deg);
+}
+.deskpage__room [data-spot]:not([data-note]) > .svc__head .svc__small {
+  padding: 1px 10px 2px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 14px;
+}
+.deskpage__room [data-spot]:not([data-note]) > .svc__head .svcface {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ivory);
+  box-shadow: 0 0 0 3px var(--ivory), 3px 4px 0 3px var(--ink);
+  color: var(--ink);
+  font-size: 16px;
+  transform: rotate(-6deg);
+}
+.deskpage__room .svccard[data-spot] .svc__pic {
+  border: 5px solid var(--ivory);
+  outline: 2px solid var(--ink);
+  box-shadow: 4px 5px 0 2px var(--ink);
+  transform: rotate(-1.5deg);
+}
+.deskpage__room .svccard[data-spot] .button {
+  min-height: 42px;
+  font-size: 15px;
+}
+.deskpage__room .tray__card--terminal[data-spot] .tray__stuck {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* ---- what it asks: the slip is the card's own page, no box in a box ---------------------------------------------------------- */
+.deskpage__room [data-spot]:not([data-note]) .slip {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.deskpage__room [data-spot]:not([data-note]) .slip__head {
+  align-items: center;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.deskpage__room [data-spot]:not([data-note]) .slip__head > strong {
+  padding: 2px 12px 3px;
+  border: 2px solid var(--ink);
+  background: var(--band);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 900;
+  transform: rotate(-2deg);
+}
+.deskpage__room [data-spot]:not([data-note]) .slip--clearance .slip__what {
+  position: relative;
+  margin: 0 0 20px;
+  padding: 16px 18px 16px 42px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--terminal);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--terminal-text) 26%, transparent);
+  color: var(--terminal-text);
+  font: 700 18px/1.5 'LUDYN Mono', monospace;
+}
+.deskpage__room [data-spot]:not([data-note]) .slip--clearance pre.slip__what::before {
+  content: '›' / '';
+  position: absolute;
+  left: 18px;
+  color: var(--gold);
+  font-weight: 900;
+}
+.deskpage__room [data-spot]:not([data-note]) .slip__question {
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+.deskpage__room [data-spot]:not([data-note]) .slip__question > legend {
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.45;
+}
+.deskpage__room [data-spot]:not([data-note]) .slip__buttons {
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+}
+.deskpage__room [data-spot]:not([data-note]) .slip__buttons .button {
+  min-height: 46px;
+  padding: 0 24px;
+  font-size: 17px;
+  font-weight: 900;
+}
+.deskpage__room [data-spot]:not([data-note]) .tray__soFar {
+  margin-bottom: 12px;
+  padding: 7px 14px;
+  border-left: 5px solid var(--band);
+  background: color-mix(in srgb, var(--band) 14%, transparent);
+}
+
+/* what is pressed in the end stays in sight at the card's foot, however long the question is */
+.deskpage__room [data-spot]:not([data-note]) .slip--request .slip__buttons {
+  position: sticky;
+  z-index: 3;
+  bottom: -28px;
+  margin: 18px -30px -28px;
+  padding: 14px 30px 16px;
+  border-top: 3px dashed var(--rule);
+  background: var(--page-deep);
+}
+.deskpage__room [data-spot] .choice__pick {
+  border-color: var(--ink);
+  background: var(--mint);
+  color: var(--ink);
+}
+
+/* ---- the choices: cards of their own; the chosen one is stamped ---------------------------------------------------------------- */
+.deskpage__room [data-spot] .choice {
+  position: relative;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 10px;
+  padding: 9px 56px 10px 16px;
+  border: 2.5px solid var(--rule);
+  border-radius: 10px;
+  background: var(--lift);
+  box-shadow: 3px 4px 0 var(--ink);
+  color: var(--print);
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+}
+.deskpage__room [data-spot] .choice:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 4px 6px 0 var(--ink);
+}
+.deskpage__room [data-spot] .choice:active {
+  transform: translate(2px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.deskpage__room [data-spot] .choice[data-selected='true'] {
+  border-color: var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+}
+.deskpage__room [data-spot] .choice[data-selected='true'] small {
+  color: var(--ink);
+}
+.deskpage__room [data-spot] .choice__text {
+  gap: 2px;
+}
+.deskpage__room [data-spot] .choice__text strong {
+  font-size: 17px;
+  font-weight: 900;
+}
+.deskpage__room [data-spot] .choice__text small {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* an empty ring; chosen, a red seal with a tick */
+.deskpage__room [data-spot] .choice::after {
+  content: '' / '';
+  position: absolute;
+  right: 14px;
+  top: calc(50% - 15px);
+  width: 30px;
+  height: 30px;
+  box-sizing: border-box;
+  border: 2.5px dashed var(--muted);
+  border-radius: 50%;
+}
+.deskpage__room [data-spot] .choice[data-selected='true']::after {
+  content: '✓' / '';
+  display: grid;
+  place-items: center;
+  right: 10px;
+  top: calc(50% - 20px);
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--ink);
+  background: var(--vermilion);
+  color: var(--ivory);
+  font-size: 22px;
+  font-weight: 900;
+  transform: rotate(-10deg);
+  animation: seal-on 220ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes seal-on {
+  from {
+    transform: rotate(-30deg) scale(2);
+    opacity: 0;
+  }
+}
+
+/* ---- the words one writes oneself: a ruled sheet with a taped label ---------------------------------------------------------------- */
+.deskpage__room [data-spot] :is(.slip--request .form__field, .deskitem__reply) {
+  position: relative;
+  display: block;
+  margin: 24px 0 18px;
+}
+.deskpage__room [data-spot] .form__field > span {
+  position: absolute;
+  z-index: 1;
+  top: -15px;
+  left: 16px;
+  margin: 0;
+  padding: 2px 16px 3px;
+  background: color-mix(in srgb, var(--gold) 88%, var(--ivory));
+  clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 900;
+  transform: rotate(-2deg);
+}
+.deskpage .deskpage__room [data-spot] :is(.slip--request .form__field, .deskitem__reply) > .input {
+  --row: 32px;
+  display: block;
+  width: 100%;
+  min-height: calc(var(--row) * 2 + 24px);
+  max-height: calc(var(--row) * 6 + 24px);
+  field-sizing: content;
+  resize: none;
+  box-sizing: border-box;
+  padding: 16px 18px 6px 58px;
+  border: 2.5px solid var(--rule);
+  border-radius: 10px;
+  background-color: var(--sheet);
+  background-image: linear-gradient(90deg, transparent 44px, color-mix(in srgb, var(--vermilion) 60%, transparent) 44px 45.5px, transparent 45.5px), repeating-linear-gradient(transparent 0 calc(var(--row) - 1.5px), color-mix(in srgb, var(--print) 22%, transparent) calc(var(--row) - 1.5px) var(--row));
+  background-position: 0 0, 0 14px;
+  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--ink) 14%, transparent), 3px 4px 0 var(--ink);
+  color: var(--print);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: var(--row);
+  transition: border-color 120ms, box-shadow 120ms;
+}
+:root {
+  --sheet: color-mix(in srgb, var(--paper) 60%, white);
+}
+:root[data-theme='dark'] {
+  --sheet: var(--desk-sheet);
+}
+.deskpage .deskpage__room [data-spot] .deskitem__reply > input.input {
+  min-height: 58px;
+  padding-block: 8px;
+  background-position: 0 0, 0 12px;
+}
+/* a pen in the margin */
+.deskpage__room [data-spot] :is(.slip--request .form__field, .deskitem__reply)::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 13px;
+  top: 21px;
+  width: 24px;
+  height: 24px;
+  background: var(--print);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 21l1.3-5.4L15.7 4.2a2.2 2.2 0 0 1 3.1 0l1 1a2.2 2.2 0 0 1 0 3.1L8.4 19.7zM14 7.6l2.4 2.4'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform-origin: 20% 90%;
+  transition: transform 200ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  pointer-events: none;
+}
+.deskpage__room [data-spot] :is(.slip--request .form__field, .deskitem__reply):focus-within::before {
+  background: var(--vermilion);
+  transform: rotate(-14deg) scale(1.15);
+}
+.deskpage .deskpage__room [data-spot] :is(.slip--request .form__field, .deskitem__reply) > .input:focus {
+  outline: none;
+  border-color: var(--vermilion);
+  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--ink) 14%, transparent), 0 0 0 3px color-mix(in srgb, var(--gold) 70%, transparent), 3px 4px 0 3px var(--ink);
+}
+.deskpage__room [data-spot] .deskitem__reply .button {
+  display: block;
+  min-height: 42px;
+  margin: 12px 0 0 auto;
+  padding: 0 20px;
+  font-size: 16px;
+}
+.deskpage__room [data-spot].deskitem > .deskitem__actions {
+  bottom: -28px;
+  margin: 18px -30px -28px;
+  padding: 14px 30px 16px;
+  border-top: 3px dashed var(--rule);
+}
+.deskpage[data-view='list'] .tray__card textarea.input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ---- the glass wall: the office from above ------------------------------------------------------------------------------------------ */
+.deskglass {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(var(--sill, 34%) + 8px);
+  overflow: hidden;
+  border-top: 3px solid var(--ink);
+  background: color-mix(in srgb, var(--petrol) 60%, var(--ink));
+}
+.deskglass__room {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 500ms;
+  pointer-events: none;
+}
+.deskglass[data-ready='true'] .deskglass__room {
+  opacity: 1;
+}
+.deskglass .office3d__boards {
+  display: none;
+}
+.deskglass .office-tag {
+  padding: 2px 6px 3px;
+  font-size: 12px;
+}
+.deskglass__shine,
+.deskglass__frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.deskglass__shine {
+  background: linear-gradient(112deg, transparent 6%, rgb(255 255 255 / 0.16) 6% 10%, transparent 10% 11.5%, rgb(255 255 255 / 0.1) 11.5% 13%, transparent 13% 70%, rgb(255 255 255 / 0.13) 70% 75%, transparent 75% 76%, rgb(255 255 255 / 0.08) 76% 78%, transparent 78%), linear-gradient(rgb(160 215 225 / 0.14), rgb(160 215 225 / 0.05));
+  box-shadow: inset 0 14px 18px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.deskglass__frame {
+  display: flex;
+  justify-content: space-evenly;
+}
+.deskglass__frame i {
+  width: 12px;
+  border: solid var(--ink);
+  border-width: 0 2.5px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 60%, var(--ivory)) 0 4px, color-mix(in srgb, var(--gold) 55%, var(--ink)) 4px);
+}
+.deskpage__picture {
+  z-index: 1;
+}
+
+/* ---- the telephone -------------------------------------------------------------------------------------------------------------------- */
+.deskpage__tag[data-pile='phone'] i {
+  background: var(--vermilion);
+  color: var(--ink);
+  transform: translateX(-50%) rotate(2deg);
+}
+/* It cannot be used now: grey and dashed as the tab beside the paper, with the same reason, narrow enough to stay clear of
+   the tray's own tag and the paper. */
+.deskpage__tag[data-pile='phone'][data-off='true'] i {
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 132px;
+  border-color: var(--muted);
+  border-style: dashed;
+  background: color-mix(in srgb, var(--muted) 16%, var(--paper));
+  box-shadow: none;
+  color: var(--muted);
+  text-align: center;
+  white-space: normal;
+}
+.deskpage__tag[data-pile='phone'] small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.deskpage__call {
+  position: absolute;
+  z-index: 4;
+  top: calc(clamp(12px, 5%, 48px) + 128px);
+  left: calc(50% + var(--paper-w) / 2 + 2px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 88px;
+  box-sizing: border-box;
+  padding: 12px 6px 12px 10px;
+  border: 3px solid var(--ink);
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+  background: var(--vermilion);
+  box-shadow: 4px 5px 0 var(--ink);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.25;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  /* slides out from behind the paper once the paper has landed */
+  animation: desk-call-out 260ms cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+@keyframes desk-call-out {
+  from {
+    translate: -28px 0;
+    opacity: 0;
+  }
+}
+html[data-motion='off'] .deskpage__call {
+  animation: none;
+}
+.deskpage__call svg {
+  width: 28px;
+  height: 28px;
+}
+.deskpage__call:hover {
+  transform: translateX(5px);
+}
+.deskpage__call:hover svg {
+  animation: desk-phone-ring 420ms linear;
+}
+@keyframes desk-phone-ring {
+  20%,
+  60% {
+    transform: rotate(-14deg);
+  }
+  40%,
+  80% {
+    transform: rotate(14deg);
+  }
+}
+.deskpage__call:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+/* in a call the paper moves aside, so that both can be read */
+.deskpage[data-calling='true'] .deskpage__room {
+  --call-w: 380px;
+}
+.deskpage[data-calling='true'] .deskpage__room [data-spot] {
+  --paper-w: min(680px, calc(100% - var(--call-w) - 56px));
+  left: calc((100% - var(--call-w) - 24px - var(--paper-w)) / 2);
+}
+.deskpage[data-calling='true'] .deskpage__turn {
+  left: calc((100% - var(--call-w) - 24px) / 2);
+}
+.deskcall {
+  position: absolute;
+  z-index: 6;
+  top: clamp(12px, 5%, 48px);
+  right: 18px;
+  bottom: 16px;
+  width: 380px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 0 0 4px var(--card-edge), 0 0 0 6.5px var(--ink), 8px 12px 0 4px color-mix(in srgb, var(--ink) 65%, transparent);
+  color: var(--print);
+  overflow: hidden;
+  animation: desk-call-in 320ms cubic-bezier(0.25, 1.3, 0.45, 1) backwards;
+}
+@keyframes desk-call-in {
+  from {
+    transform: translateX(60px) rotate(3deg);
+    opacity: 0;
+  }
+}
+.deskcall__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 3px solid var(--ink);
+  background: var(--vermilion) radial-gradient(color-mix(in srgb, var(--ink) 22%, transparent) 1.6px, transparent 2.1px) 0 0 / 9px 9px;
+  color: var(--ink);
+}
+.deskcall__face {
+  position: relative;
+  flex: none;
+  width: 66px;
+  height: 66px;
+}
+.deskcall__face > img {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--gold) 55%, var(--ivory));
+  object-fit: contain;
+}
+/* it listens: rings go out from the face */
+.deskcall[data-state='on'] .deskcall__face::before,
+.deskcall[data-state='ringing'] .deskcall__face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--ivory);
+  border-radius: 50%;
+  animation: desk-call-ring 1.8s ease-out infinite;
+}
+@keyframes desk-call-ring {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+.deskcall__face .member__tool {
+  position: absolute;
+  left: -6px;
+  bottom: -4px;
+  --mark: 22px;
+  transform: rotate(-9deg);
+}
+.deskcall__who {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 2px 10px;
+}
+.deskcall__who strong {
+  font-size: 21px;
+  font-weight: 900;
+}
+.deskcall__who small {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.deskcall__copy {
+  justify-self: start;
+  padding: 0 8px 1px;
+  border: 2px dashed var(--ink);
+  background: var(--ivory);
+  font-size: 13px;
+  transform: rotate(-3deg);
+}
+.deskcall__note {
+  flex: none;
+  margin: 0;
+  padding: 12px 16px 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.deskcall__ctx {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0;
+  padding: 0 16px 12px;
+  border-bottom: 2px dashed var(--rule);
+}
+.deskcall__ctx > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 2px solid var(--rule);
+  background: var(--lift);
+}
+.deskcall__ctx > div + div {
+  border-style: dashed;
+}
+.deskcall__ctx dt {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deskcall__ctx dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.deskcall__log {
+  flex: 1;
+  min-height: 60px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px;
+}
+.deskcall__about {
+  align-self: center;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 3px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--print) 11%, transparent);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.deskcall .chat__stack {
+  padding-left: 10px;
+}
+.deskcall .outside__msg {
+  animation: chat-pop 260ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+.deskcall > .chat__openers {
+  flex: none;
+  padding: 0 16px 10px;
+}
+.deskcall__write {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 2px solid var(--rule);
+}
+.shell .deskcall .deskcall__write > .input.input {
+  flex: 1;
+  min-height: 46px;
+  max-height: 130px;
+  field-sizing: content;
+  box-sizing: border-box;
+  resize: none;
+  padding: 10px 16px;
+  border: 2px solid var(--rule);
+  border-radius: 23px;
+  background: var(--sheet);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.deskcall__send {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--ink);
+  box-shadow: 2px 3px 0 var(--ink);
+  cursor: pointer;
+}
+.deskcall__send:disabled {
+  box-shadow: none;
+  opacity: 0.55;
+  cursor: default;
+}
+.deskcall__end {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  border: 0;
+  border-top: 3px solid var(--ink);
+  background: var(--vermilion);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.deskcall__end:hover {
+  background: color-mix(in srgb, var(--vermilion) 82%, var(--ivory));
+}
+:is(.deskcall__send, .deskcall__end):focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -4px;
+}
+
+@media (max-width: 1100px) {
+  .deskpage[data-calling='true'] .deskpage__room {
+    --call-w: 330px;
+  }
+  .deskcall {
+    width: 330px;
+    right: 12px;
+  }
+}
+/* It cannot be pressed: paper instead of vermilion, a dashed edge, no shadow, the handset grey and struck through. */
+.deskpage__call[aria-disabled='true'] {
+  border-color: var(--rule);
+  border-style: dashed;
+  background: color-mix(in srgb, var(--muted) 16%, var(--paper));
+  box-shadow: none;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.deskpage__call[aria-disabled='true']:hover {
+  transform: none;
+}
+.deskpage__call[aria-disabled='true']:hover svg {
+  animation: none;
+}
+.deskpage__call[aria-disabled='true'] > .icon {
+  position: relative;
+}
+.deskpage__call[aria-disabled='true'] > .icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  right: -4px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--muted) 16%, var(--paper));
+  transform: rotate(-45deg);
+}
+/* Why: above the tab, clear of what is written on the paper. */
+.deskpage__why {
+  position: absolute;
+  right: 4px;
+  bottom: calc(100% + 8px);
+  display: none;
+  box-sizing: border-box;
+  width: 118px;
+  padding: 6px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--ivory);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-size: 13px;
+  text-align: left;
+  word-break: normal;
+}
+.deskpage__call:is(:hover, :focus-visible) > .deskpage__why {
+  display: block;
+}
+.deskcall__note strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--print);
+}
+@media (max-width: 960px) {
+  /* the paper gives way before the call tab beside it would leave the window */
+  .deskpage__room {
+    --paper-w: min(680px, calc(100% - 180px));
+  }
+}
+@media (max-width: 900px) {
+  .deskglass__frame i:nth-child(even) {
+    display: none;
+  }
+}
+@media (max-height: 760px) {
+  .deskpage__room [data-spot]:not([data-note]) > :is(.tray__who, .deskitem__head, .svc__head) {
+    min-height: 84px;
+    margin-bottom: 20px;
+  }
+  .deskpage__room [data-spot]:not([data-note]) > :is(.tray__who, .deskitem__head, .svc__head) > .tray__face {
+    width: 98px;
+    height: 98px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deskpage__room *,
+  .deskpage__room *::before,
+  .deskpage__room *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+html[data-motion='off'] .deskpage__room :is(*, *::before, *::after) {
+  animation: none !important;
+  transition: none !important;
+}
+/* a narrow card, beside a call in a small window: a smaller picture and no large sign */
+@media (max-width: 1100px) {
+  .deskpage[data-calling='true'] .deskpage__room [data-spot]:not([data-note]) > :is(.tray__who, .deskitem__head, .svc__head) {
+    padding-left: 112px;
+    padding-right: 18px;
+  }
+  .deskpage[data-calling='true'] .deskpage__room [data-spot]:not([data-note]) > :is(.tray__who, .deskitem__head, .svc__head)::before {
+    display: none;
+  }
+  .deskpage[data-calling='true'] .deskpage__room [data-spot]:not([data-note]) > :is(.tray__who, .deskitem__head, .svc__head) > .tray__face {
+    left: 12px;
+    width: 92px;
+    height: 92px;
+  }
+}
+.deskpage__room [data-spot]:not([data-note]) > .svc__head::before {
+  right: 26px;
+  font-size: 96px;
+}

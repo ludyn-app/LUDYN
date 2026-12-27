@@ -1,0 +1,1991 @@
+/* The game design doc's screens. Built on the app's own tokens: the page is petrol with gold dots, panels are ivory
+   with an ink line and the sticker shadow, the one primary button is vermilion (the app's .button--primary). */
+
+/* ---- the way in, A: a bar across the top of the bench ---------------------------------------------------------- */
+
+.dbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 20px 10px 14px;
+  border: 2.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  text-align: left;
+  box-shadow: var(--sticker-shadow);
+  font: inherit;
+}
+
+button.dbar {
+  cursor: pointer;
+}
+
+button.dbar:hover {
+  background: var(--pick);
+}
+
+.dbar b {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.dbar__title {
+  font-weight: 700;
+}
+
+.dbar__sum {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dbar--none .button {
+  margin-left: auto;
+}
+
+/* ---- the pages: petrol with gold dots, the head with the way back and a gold title ------------------------------ */
+
+.page.dpage,
+.page.dstart {
+  max-width: none;
+  margin: 0;
+  padding: 10px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  position: relative;
+  background: var(--petrol);
+  background-image: radial-gradient(color-mix(in srgb, var(--gold) 22%, transparent) 1.2px, transparent 1.6px);
+  background-size: 12px 12px;
+  color: var(--ivory);
+}
+
+.dpage__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 0;
+}
+
+.dpage__back {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  font-weight: 900;
+  box-shadow: var(--sticker-shadow);
+  cursor: pointer;
+}
+
+.dpage__title {
+  margin: 0;
+  min-width: 0;
+  padding: 4px 26px 6px 14px;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink);
+  background: var(--gold);
+  border: 2.5px solid var(--ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dpage__toast {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  padding: 6px 8px 6px 14px;
+  border: 2px solid var(--ivory);
+  background: var(--tag);
+  color: var(--ivory);
+}
+
+.dpage__toast button {
+  height: 28px;
+  padding: 0 10px;
+  border: 1.5px solid var(--ivory);
+  background: none;
+  color: var(--ivory);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* ---- 開一份企劃書 (two columns 5: 6 from 900 px wide; rows at least 40 px) ------------------------ */
+
+.dstart__form {
+  flex: 1;
+  min-height: 0;
+  padding: 10px 22px 16px 16px;
+  border: 2.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  box-shadow: var(--sticker-shadow);
+  display: grid;
+  gap: 12px 22px;
+  align-content: start;
+}
+
+.dstart__form--two {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
+}
+
+.dstart__form--one {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.dstart__side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.dstart__form--two .dstart__side {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.dstart__form--one > .dstart__side {
+  flex: none;
+}
+
+.dstart__part {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: none;
+}
+
+.dstart__part > label,
+.dstart__part > b {
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.dstart__form--two .dstart__part--grow {
+  flex: 1;
+  min-height: 0;
+}
+
+.dstart__count {
+  margin-left: 8px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.dstart__field {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border: 2px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--print);
+  font: inherit;
+}
+
+.dstart__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.dstart__path {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1.5px solid var(--rule);
+  background: var(--page);
+  font: 12px/1.5 'LUDYN Mono', monospace;
+  overflow-wrap: anywhere;
+}
+
+.dstart__rows {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1.5px solid var(--rule);
+}
+
+.dstart__form--two .dstart__rows--scroll {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.dstart__rows > * {
+  flex: none;
+}
+
+.dstart__rw {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 0 8px;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 0;
+  border-top: 1.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dstart__rw:first-child,
+.dstart__tpl:first-child,
+.dstart__tpl .dstart__rw {
+  border-top: 0;
+}
+
+.dstart__rw::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+}
+
+.dstart__rw--radio::before {
+  border-radius: 50%;
+}
+
+.dstart__rw[aria-pressed='true'] {
+  background: var(--pick);
+}
+
+.dstart__rw[aria-pressed='true']::before {
+  background: var(--chosen);
+  box-shadow: inset 0 0 0 3px var(--chosen-text);
+}
+
+.dstart__line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dstart__line b {
+  min-width: 0;
+  font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The hint is shown whole, wrapping when it must. */
+.dstart__hint {
+  grid-column: 2;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.dstart__chip {
+  flex: none;
+  padding: 0 6px;
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.dstart__tpl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-top: 1.5px solid var(--rule);
+  background: var(--paper);
+}
+
+.dstart__more {
+  position: relative;
+  display: flex;
+}
+
+.dstart__dots {
+  width: 36px;
+  border: 0;
+  border-left: 1.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.dstart__menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 10;
+  display: grid;
+  min-width: 120px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+}
+
+.dstart__rename {
+  height: 40px;
+  border-width: 0;
+}
+
+.dstart__add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 8px;
+  border-top: 1.5px solid var(--rule);
+  background: var(--page);
+}
+
+.dstart__add .dstart__field {
+  flex: 1 1 140px;
+  width: auto;
+  height: 32px;
+}
+
+.dstart__say {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.dstart__strip {
+  margin: 0;
+  padding: 8px 10px;
+  border: 2.5px solid var(--rule);
+  background: repeating-linear-gradient(-45deg, var(--alert-soft) 0 7px, var(--paper) 7px 11px);
+  line-height: 1.5;
+}
+
+.dstart__note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 2.5px solid var(--rule);
+  background: var(--warm-soft);
+  line-height: 1.5;
+}
+
+.dstart__end {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---- the design doc page (960 / 640 / 760 px, left 210 or 190, right 320, edge 14, chapter rows 44 px, lines at most
+   720 px) ------------------------------------------------------------------------ */
+
+.dpage__sub {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  min-height: 28px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.dpage__cols {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+}
+
+.dpage__fail {
+  margin: 0;
+  padding: 6px 10px;
+  border: 2px solid var(--rule);
+  background: var(--alert-soft);
+  color: var(--print);
+}
+
+.dcol {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 2.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  box-shadow: var(--sticker-shadow);
+}
+
+.dcol--full {
+  flex: 1;
+  min-width: 0;
+}
+
+.dchap {
+  flex: none;
+  padding: 8px 12px 14px 8px;
+}
+
+.dchap__list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.dchap__list > * {
+  flex: none;
+}
+
+.dchap__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: var(--print);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dchap__row:hover {
+  background: var(--page);
+}
+
+.dchap__row[data-on='true'] {
+  background: var(--pick);
+  box-shadow: inset 4px 0 0 var(--ink);
+}
+
+.dchap__row b {
+  min-width: 0;
+  font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dchap__marks {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.dchap__add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.dfield {
+  flex: 1 1 100px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border: 2px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--print);
+  font: inherit;
+}
+
+.dnum {
+  font: 700 12px 'LUDYN Mono', monospace;
+}
+
+.dchip {
+  flex: none;
+  padding: 0 6px;
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.dchip[data-s='ready'] {
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.dchip[data-s='ready']) {
+  color: var(--ink);
+}
+
+.dchip[data-s='questions_open'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.dchip[data-s='questions_open']) {
+  color: var(--ink);
+}
+
+.dchip[data-s='draft'] {
+  background: var(--page-deep);
+}
+
+.dchip[data-s='not_written'] {
+  background: transparent;
+  border-style: dashed;
+}
+
+.dchip[data-s='bad'] {
+  background: repeating-linear-gradient(-45deg, var(--alert-soft) 0 6px, var(--paper) 6px 10px);
+}
+
+/* 遠端有新版本 (page 10): a lighter gold than 有待答, only telling. */
+.dchip[data-s='remote'] {
+  background: color-mix(in srgb, var(--gold) 60%, var(--ivory));
+}
+:where(:root[data-theme='dark']) :is(.dchip[data-s='remote']) {
+  color: var(--ink);
+}
+
+.ddoc {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 20px 16px 14px;
+  gap: 8px;
+}
+
+.ddoc__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 36px;
+  min-width: 0;
+}
+
+.ddoc__name {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 2px;
+  font-size: 17px;
+  font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dsp {
+  flex: 1;
+  min-width: 0;
+}
+
+.dseg {
+  display: inline-flex;
+  flex: none;
+}
+
+.dseg button {
+  height: 28px;
+  min-width: 40px;
+  padding: 0 12px;
+  border: 1.5px solid var(--rule);
+  border-left-width: 0;
+  background: var(--lift);
+  color: var(--print);
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.dseg button:first-child {
+  border-left-width: 1.5px;
+}
+
+.dseg button[aria-pressed='true'] {
+  background: var(--chosen);
+  color: var(--chosen-text);
+}
+
+.dico,
+.dbtn {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1.5px solid var(--rule);
+  background: var(--lift);
+  color: var(--print);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.dbtn:disabled {
+  border-color: transparent;
+  background: var(--page-deep);
+  color: var(--muted);
+  cursor: default;
+}
+
+.dmore {
+  position: relative;
+}
+
+.dmenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 10;
+  display: grid;
+  min-width: 200px;
+  padding: 4px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+  box-shadow: var(--sticker-shadow);
+}
+
+.dmenu button {
+  display: grid;
+  gap: 2px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  color: var(--print);
+  text-align: left;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dmenu button:hover:not(:disabled) {
+  background: var(--pick);
+}
+
+.dmenu button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.dmenu button[role='menuitemcheckbox'][aria-checked='true']::before {
+  content: '✓ ';
+}
+
+.dmenu small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.dmenu hr {
+  width: 100%;
+  margin: 4px 0;
+  border: 0;
+  border-top: 1.5px solid var(--line);
+}
+
+.dmenu__danger {
+  color: var(--alert-text) !important;
+}
+
+.ddoc__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+  line-height: 1.7;
+}
+
+.ddoc__body > * {
+  max-width: 720px;
+}
+
+.ddoc__body h3 {
+  margin: 12px 0 2px;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.ddoc__para {
+  margin: 0 0 6px;
+  padding: 2px 36px 2px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ddoc__write {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  resize: none;
+  padding: 10px 12px;
+  border: 2px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--print);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* An empty chapter's hint over the write box, on the line below the title. */
+.ddoc__writewrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.ddoc__hint {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: calc(12px + 2 * 14px * 1.7);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  pointer-events: none;
+}
+
+.dsay {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* With nothing waiting the right column is a thin edge; it cannot be pressed. */
+.dedge {
+  flex: none;
+  border-left: 2.5px solid var(--rule);
+  border-right: 2.5px solid var(--rule);
+  background: var(--paper);
+}
+
+/* The design doc's page and form take the whole width: no crew column. */
+.shell__body.shell__body--wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---- step 3: the waiting items, question cards, the round dialog (520 / 780 px, two columns from 900 px, rows at
+   least 36 px) ------------------------------------------------------------------------- */
+
+.dbtn--gold {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.dbtn--gold) {
+  color: var(--ink);
+}
+
+.dbtn[aria-pressed='true'] {
+  background: var(--chosen);
+  color: var(--chosen-text);
+}
+
+.dtodo {
+  flex: none;
+  padding: 8px 18px 14px 12px;
+  gap: 8px;
+}
+
+.dtodo__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.dtodo__head b {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.dtodo__cards {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 2px;
+}
+
+.dtodo__cards > * {
+  flex: none;
+}
+
+.dtodo__send {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.dq {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px 10px;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.dq[data-folded='true'] {
+  background: var(--page);
+}
+
+.dq__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.dq__ask {
+  font-weight: 900;
+}
+
+.dqn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 2px;
+  border-radius: 9px;
+  background: var(--tag);
+  color: var(--ivory);
+  font: 700 11px 'LUDYN Mono', monospace;
+  vertical-align: text-top;
+}
+
+.dq__quote {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 0;
+  border-left: 3px solid var(--rule);
+  background: var(--page);
+  color: var(--print);
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.dq__opt {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  text-align: left;
+  font: inherit;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.dq__opt--half {
+  flex: 1 1 80px;
+  width: auto;
+}
+
+.dq__opt::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border: 2px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.dq__opt[aria-pressed='true'] {
+  background: var(--pick);
+}
+
+.dq__opt[aria-pressed='true']::before {
+  background: var(--chosen);
+  box-shadow: inset 0 0 0 3px var(--chosen-text);
+}
+
+.dq__opt small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* An own line that does not count is grey and dashed. */
+/* An answer of one's own: words that wrap, in a box as high as three lines of them, not one line in a tall box
+   (.dfield's 100px is a width, and a card is a column). */
+.dq > .dfield {
+  flex: none;
+}
+.dq > textarea.dfield {
+  height: auto;
+  min-height: 80px;
+  padding: 6px 8px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.dq [data-testid='design-card-own'][data-counts='false'] {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.dq__mathbar {
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1.5px solid var(--rule);
+  background: var(--page);
+  color: var(--print);
+  text-align: left;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.dq__mathbody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--rule);
+  border-top: 0;
+}
+
+.dq__mathbody p {
+  margin: 0;
+}
+
+.dq__mathbody pre {
+  margin: 0;
+  font: 12px/1.5 'LUDYN Mono', monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dq__offer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 2px solid var(--rule);
+  background: var(--warm-soft);
+}
+
+.dq__fail {
+  color: var(--alert-text);
+}
+
+.ddoc__para mark {
+  padding: 0 1px;
+  background: var(--warm-soft);
+  box-shadow: inset 0 -2px 0 var(--ink);
+  color: inherit;
+}
+
+.ddoc__para mark[data-flash='true'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.ddoc__para mark[data-flash='true']) {
+  color: var(--ink);
+}
+
+.dround__veil {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.dround {
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 2.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  box-shadow: var(--sticker-shadow);
+}
+
+.dround__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.dround__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dround__body--two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.dround__side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dround__label {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.dround__rows {
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--rule);
+}
+
+.dround__rw {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: 36px;
+  padding: 5px 8px;
+  border: 0;
+  border-top: 1.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  text-align: left;
+  font: inherit;
+}
+
+.dround__rw:first-child {
+  border-top: 0;
+}
+
+button.dround__rw {
+  cursor: pointer;
+}
+
+.dround__rw[aria-pressed='true'] {
+  background: var(--pick);
+}
+
+/* What cannot be picked is striped and dashed, with its reason under the name; not a button. */
+.dround__rw--off {
+  border: 1.5px dashed var(--rule);
+  background: repeating-linear-gradient(-45deg, var(--page) 0 6px, var(--paper) 6px 10px);
+}
+
+.dround__line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.dround__marks {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.dround__remind {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 2px solid var(--rule);
+  background: var(--warm-soft);
+}
+
+.dround__fill {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dround__end {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---- step 4: the redraft card and the redraft page (why column 300 px, beside from 760 px, side by side from 700 px,
+   three texts from 900 px; never colour alone: struck through with a "−", underlined with a "＋") */
+
+.dtodo__redraft {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 10px 10px;
+  border: 2.5px solid var(--rule);
+  background: var(--warm-soft);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.dtodo__end,
+.drd__end {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.drd__doc {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 20px 16px 14px;
+  gap: 8px;
+}
+
+.drd__side {
+  flex: none;
+  padding: 8px 18px 14px 12px;
+  gap: 8px;
+}
+
+.drd__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.drd__body,
+.drd__sidebody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.7;
+  padding-right: 4px;
+}
+
+.drd__body > *,
+.drd__sidebody > * {
+  flex: none;
+}
+
+.drd__body > * {
+  max-width: 720px;
+}
+
+.drd__body h3 {
+  margin: 6px 0 0;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.drd__body p,
+.drd__sidebody p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.drd__chg {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 10px 8px;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+}
+
+.drd__chg[data-flash='true'] {
+  box-shadow: 0 0 0 3px var(--gold);
+}
+
+.drd__where {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.drd__del,
+.drd__ins {
+  position: relative;
+  padding: 2px 8px 2px 26px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.drd__del::before,
+.drd__ins::before {
+  position: absolute;
+  left: 8px;
+  top: 2px;
+  font-weight: 900;
+  font-family: 'LUDYN Mono', monospace;
+}
+
+.drd__del {
+  background: repeating-linear-gradient(-45deg, var(--alert-soft) 0 6px, var(--paper) 6px 10px);
+}
+
+/* Struck and underlined line by line, so a blank line in a change carries no stray mark. */
+.drd__del > :not([data-blank]) {
+  text-decoration: line-through;
+}
+
+.drd__del::before {
+  content: '−';
+  display: inline-block;
+  text-decoration: none;
+}
+
+.drd__ins {
+  background: color-mix(in srgb, var(--mint) 55%, var(--ivory));
+}
+:where(:root[data-theme='dark']) :is(.drd__ins) {
+  color: var(--ink);
+}
+
+.drd__ins > :not([data-blank]) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Drawn as the line above the changes says: struck with hatching is gone, underlined with a ground is added; no
+   code-diff signs. */
+.drd__ins::before,
+.drd__del::before {
+  content: none;
+}
+
+.drd__del,
+.drd__ins {
+  padding-left: 8px;
+}
+
+/* The outside version's difference takes the whole width of the chapter column. */
+.dout .drd__body > * {
+  max-width: none;
+}
+
+.drd__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.drd__none {
+  min-height: 28px;
+  border: 1.5px dashed var(--muted);
+}
+
+.drd__flag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  padding: 0 6px;
+  border: 1.5px solid var(--ink);
+  background: var(--gold);
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+:where(:root[data-theme='dark']) :is(.drd__flag) {
+  color: var(--ink);
+}
+
+.drd__flagged {
+  box-shadow: inset 0 -3px 0 var(--vermilion);
+}
+
+.drd__strip,
+.drd__note {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 2.5px solid var(--rule);
+  line-height: 1.5;
+  color: var(--print);
+}
+
+.drd__strip {
+  background: repeating-linear-gradient(-45deg, var(--alert-soft) 0 7px, var(--paper) 7px 11px);
+}
+
+.drd__note {
+  background: var(--warm-soft);
+}
+
+.drd__ink {
+  color: var(--print);
+}
+
+.drd__three {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 10px;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.drd__pane {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+}
+
+.drd__colhead {
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.drd__txt {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.drd__txt > div {
+  min-height: 1.6em;
+  padding: 0 4px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.drd__txt > div[data-changed='true'] {
+  background: color-mix(in srgb, var(--mint) 55%, var(--ivory));
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+:where(:root[data-theme='dark']) :is(.drd__txt > div[data-changed='true']) {
+  color: var(--ink);
+}
+
+.drd__box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--rule);
+  background: var(--page);
+  line-height: 1.5;
+}
+
+.drd__pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.drd__jump {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 0;
+  border-left: 3px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.drd__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 4px 0 0;
+  border: 0;
+  background: none;
+  color: var(--print);
+  font: inherit;
+  font-weight: 700;
+}
+
+.drd__check::before {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+}
+
+.drd__check[aria-pressed='true']::before {
+  background: var(--chosen);
+  box-shadow: inset 0 0 0 3px var(--chosen-text);
+}
+
+/* A chip in the line under the page head sits on the petrol page: ink on its own fill. */
+.dpage__sub .dchip {
+  color: var(--print);
+}
+
+/* ---- step 5: a chapter changed outside or with a git conflict (sides beside from a 620 px middle column; no
+   vermilion; the differing lines of the two sides marked with a bar and gold, never colour alone) ---- */
+
+.dout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dout .drd__three {
+  min-height: 96px;
+}
+
+.dout__line[data-differs='true'] {
+  background: color-mix(in srgb, var(--gold) 45%, var(--ivory));
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+:where(:root[data-theme='dark']) :is(.dout__line[data-differs='true']) {
+  color: var(--ink);
+}
+
+.dout__foot {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.dout__raw {
+  flex: 1;
+  min-height: 96px;
+  margin: 0;
+  overflow-y: auto;
+  padding: 6px 8px;
+  border: 1.5px solid var(--rule);
+  background: var(--page);
+  font: 12px/1.6 'LUDYN Mono', monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dout__merge {
+  min-height: 96px;
+}
+
+/* ---- page 8: a passage's "⋯" and the stamps under it ---------------------- */
+
+.dpsg {
+  position: relative;
+}
+
+.dpsg__more {
+  position: absolute;
+  top: 0;
+  right: 0;
+  opacity: 0;
+}
+
+.dpsg:hover > .dpsg__more,
+.dpsg__more:focus-within,
+.dpsg__more[data-open='true'] {
+  opacity: 1;
+}
+
+.dpsg[data-on='true'] {
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+}
+
+.dlinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 8px;
+}
+
+.dstamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 10px 0 4px;
+  border: 2px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--print);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dstamp:disabled {
+  cursor: default;
+}
+
+.dstamp[data-s='finished'],
+.dstamp[data-s='dropped'] {
+  border-color: var(--muted);
+  color: var(--muted);
+}
+
+.dstamp[data-s='in-drawer'] {
+  border-style: dashed;
+}
+
+.dstamp__face {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--petrol);
+  color: var(--ivory);
+  font-size: 11px;
+}
+
+.dask {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+
+.dask .dfield {
+  flex: 1;
+}
+
+.dlaunch {
+  display: grid;
+  gap: 10px;
+  width: min(640px, 100%);
+}
+
+/* A dialog opened from these petrol pages (the start dialog of page 8) is ivory: its words are ink, not the page's ivory. */
+.page.dpage .dialog,
+.page.dstart .dialog {
+  color: var(--print);
+}
+
+/* ---- page 8: the design doc changed since the start ------------------ */
+
+.dlink {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dchanged {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.dchanged--row {
+  min-height: 22px;
+  font-size: 12px;
+}
+
+.dbtn--sm {
+  min-height: 26px;
+  font-size: 13px;
+}
+
+.dcmp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex-basis: 100%;
+  margin: 4px 0;
+  color: var(--print);
+}
+
+.dcmp[data-one='true'] {
+  grid-template-columns: 1fr;
+}
+
+.dcmp > div {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.dcmp__old,
+.dcmp__new {
+  padding: 6px 8px;
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dcmp__old {
+  text-decoration: line-through;
+  background: color-mix(in srgb, var(--vermilion) 10%, var(--ivory));
+}
+:where(:root[data-theme='dark']) :is(.dcmp__old) {
+  color: var(--ink);
+}
+
+.dcmp__new {
+  background: color-mix(in srgb, var(--mint) 28%, var(--ivory));
+}
+:where(:root[data-theme='dark']) :is(.dcmp__new) {
+  color: var(--ink);
+}
+
+.dpsg[data-lit='true'] {
+  background: color-mix(in srgb, var(--gold) 35%, transparent);
+  transition: background 0.3s;
+}
+
+.questlog__design {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.qdlink {
+  display: grid;
+  gap: 6px;
+}
+
+.qdlink__change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.linkish {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--print-petrol);
+  font: inherit;
+  font-weight: 800;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.linkish:disabled {
+  color: var(--muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+/* ---- the first time a design doc is opened on this computer ------------------ */
+
+.dfirst {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 2.5px solid var(--rule);
+  background: var(--warm-soft);
+  color: var(--print);
+  line-height: 1.5;
+}
+
+.dfirst__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-testid='design-first-list'] {
+  flex: none;
+  width: 210px;
+}
+
+[data-testid='design-first-list'].dcol--full {
+  flex: 1;
+  width: auto;
+}
+
+/* Page 10, this chapter's history: the version list takes the chapter list's place; each row is the time, where the
+   version came from, and 現在用的 on the newest. */
+.dhist {
+  padding: 8px;
+  gap: 4px;
+}
+
+.dhist__rows {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dhist__row {
+  flex: none;
+  display: grid;
+  gap: 2px;
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 1.5px solid transparent;
+  background: none;
+  color: var(--print);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dhist__row b {
+  font-weight: 900;
+}
+
+.dhist__row[aria-current='true'] {
+  border-color: var(--rule);
+  background: var(--pick);
+}
+
+.dhist__row:focus-visible {
+  outline: 2.5px solid var(--rule);
+  outline-offset: 1px;
+}
+
+.dhist__back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---- page 9: export (520 px) ---- */
+
+.dexp__set {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dexp__set legend {
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.dexp__tick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.dexp__tick input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+/* ---- extras: the title bar "⋯", 存成我的範本, 刪掉的章節 (extras.html; 520 px) ---- */
+
+.dmenu--doc {
+  z-index: 30;
+  min-width: 240px;
+}
+
+.dexp__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dexp__field .dfield {
+  flex: none;
+  width: 100%;
+}
+
+.dexp__err {
+  margin: -6px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--print);
+}
+
+.dexp__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1.5px solid var(--rule);
+}
+
+.dexp__list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 3px 8px;
+}
+
+.dexp__list li + li {
+  border-top: 1.5px solid var(--rule);
+}
+
+.dexp__mark {
+  padding: 0 6px;
+  border: 1.5px solid var(--rule);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dexp__rows {
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--rule);
+}
+
+.dexp__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 10px;
+}
+
+.dexp__row + .dexp__row {
+  border-top: 1.5px solid var(--rule);
+}
+
+.dchap__row[data-new='true'] {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+
+/* ---- extras: "做法不同" on the chapter and the hand-in slip's "企劃書這段" (extras.html) ---- */
+
+.dbd__ways {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.dbd__ways .button {
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  height: auto;
+  min-height: 32px;
+}
+
+.dbd__right {
+  text-align: right;
+}
+
+.dslip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 620px;
+  padding: 8px 10px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  line-height: 1.5;
+}
+
+.dslip__passage {
+  padding: 6px 8px;
+  border-left: 3px solid var(--rule);
+  background: var(--page);
+  white-space: pre-wrap;
+}
+
+.dslip__said {
+  padding: 6px 8px;
+  border: 1.5px solid var(--rule);
+}
+
+.dslip__said[data-o='differs'] {
+  border: 2.5px solid var(--gold);
+}
+
+.dslip__said[data-o='none'] {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+/* Handed in, waiting on the user's desk: gold, as things waiting for the user are elsewhere. */
+.dstamp[data-s='turned-in'] {
+  border-color: var(--gold);
+  background: var(--warm-soft);
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48">
+  <g id="body" fill="var(--sticker-fill)"><path d="M6 24L15 15V5H49V15L58 24L54 42Q54 44 51 44H13Q10 44 10 42Z"/></g>
+  <g id="detail" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 24H22L26 30H38L42 24H57M15 15V24M49 15V24M22 12H41M22 18H34"/></g>
+  <g id="mark" fill="currentColor"><path d="M25 35H39V38H25Z"/></g>
+</svg>

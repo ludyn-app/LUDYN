@@ -1,0 +1,132 @@
+{
+  "note": "Invented games in the shape of the sources' documentation (Wikibase JSON; CheapShark 1.0). Nothing here was read from a real source.",
+  "cheapshark": true,
+  "answers": [
+    {
+      "parts": ["www.wikidata.org/w/api.php", "srsearch=廚房風暴 haswbstatement:P31=Q7889"],
+      "body": { "batchcomplete": true, "query": { "searchinfo": { "totalhits": 2 }, "search": [{ "ns": 0, "title": "Q90000001" }, { "ns": 0, "title": "Q90000002" }] } }
+    },
+    {
+      "parts": ["www.wikidata.org/w/api.php", "srsearch=餐車日記 haswbstatement:P31=Q7889"],
+      "body": { "batchcomplete": true, "query": { "search": [{ "ns": 0, "title": "Q90000003" }] } }
+    },
+    {
+      "parts": ["www.wikidata.org/w/api.php", "srsearch=壞名字 haswbstatement:P31=Q7889"],
+      "body": { "batchcomplete": true, "query": { "search": [{ "ns": 0, "title": "Q90000004" }] } }
+    },
+    {
+      "parts": ["www.wikidata.org/w/api.php", "srsearch="],
+      "body": { "batchcomplete": true, "query": { "search": [] } }
+    },
+    {
+      "parts": ["ids=Q90000001|Q90000002&props=labels|descriptions"],
+      "body": {
+        "entities": {
+          "Q90000001": { "type": "item", "id": "Q90000001", "labels": { "zh-tw": { "language": "zh-tw", "value": "廚房風暴 2" }, "en": { "language": "en", "value": "Kitchen Storm 2" } }, "descriptions": { "zh": { "language": "zh", "value": "2018年電子遊戲" }, "en": { "language": "en", "value": "2018 video game" } } },
+          "Q90000002": { "type": "item", "id": "Q90000002", "labels": { "en": { "language": "en", "value": "Kitchen Storm" } }, "descriptions": [] }
+        },
+        "success": 1
+      }
+    },
+    {
+      "parts": ["ids=Q90000003&props=labels|descriptions"],
+      "body": { "entities": { "Q90000003": { "type": "item", "id": "Q90000003", "labels": { "zh-tw": { "language": "zh-tw", "value": "餐車日記" }, "en": { "language": "en", "value": "Food Truck Diary" } }, "descriptions": { "en": { "language": "en", "value": "2021 video game" } } } }, "success": 1 }
+    },
+    {
+      "parts": ["ids=Q90000004&props=labels|descriptions"],
+      "body": { "entities": { "Q90000004": { "type": "item", "id": "Q90000004", "labels": { "en": { "language": "en", "value": "A | B\n](http://evil.example) <script>alert(1)</script> **x**" } }, "descriptions": [] } }, "success": 1 }
+    },
+    {
+      "parts": ["ids=Q90000001&props=info|labels|claims"],
+      "body": {
+        "entities": {
+          "Q90000001": {
+            "pageid": 1, "ns": 0, "title": "Q90000001", "lastrevid": 1234567, "modified": "2026-11-02T08:00:00Z", "type": "item", "id": "Q90000001",
+            "labels": { "zh-tw": { "language": "zh-tw", "value": "廚房風暴 2" }, "en": { "language": "en", "value": "Kitchen Storm 2" } },
+            "claims": {
+              "P136": [
+                { "type": "statement", "rank": "normal", "mainsnak": { "snaktype": "value", "property": "P136", "datatype": "wikibase-item", "datavalue": { "type": "wikibase-entityid", "value": { "entity-type": "item", "id": "Q91000001", "numeric-id": 91000001 } } } },
+                { "type": "statement", "rank": "normal", "mainsnak": { "snaktype": "value", "property": "P136", "datatype": "wikibase-item", "datavalue": { "type": "wikibase-entityid", "value": { "entity-type": "item", "id": "Q91000002", "numeric-id": 91000002 } } } },
+                { "type": "statement", "rank": "deprecated", "mainsnak": { "snaktype": "value", "property": "P136", "datatype": "wikibase-item", "datavalue": { "type": "wikibase-entityid", "value": { "entity-type": "item", "id": "Q91000009", "numeric-id": 91000009 } } } }
+              ],
+              "P400": [
+                { "type": "statement", "rank": "normal", "mainsnak": { "snaktype": "value", "property": "P400", "datatype": "wikibase-item", "datavalue": { "type": "wikibase-entityid", "value": { "entity-type": "item", "id": "Q91000003", "numeric-id": 91000003 } } } }
+              ],
+              "P178": [
+                { "type": "statement", "rank": "normal", "mainsnak": { "snaktype": "value", "property": "P178", "datatype": "wikibase-item", "datavalue": { "type": "wikibase-entityid", "value": { "entity-type": "item", "id": "Q91000004", "numeric-id": 91000004 } } } }
+              ],
+              "P123": [
+                { "type": "statement", "rank": "normal", "mainsnak": { "snaktype": "somevalue", "property": "P123", "datatype": "wikibase-item" } }
+              ],
+              "P577": [
+                { "type": "statement", "rank": "normal", "mainsnak": { "snaktype": "value", "property": "P577", "datatype": "time", "datavalue": { "type": "time", "value": { "time": "+2018-11-20T00:00:00Z", "timezone": 0, "before": 0, "after": 0, "precision": 11, "calendarmodel": "http://www.wikidata.org/entity/Q1985727" } } } },
+                { "type": "statement", "rank": "normal", "mainsnak": { "snaktype": "value", "property": "P577", "datatype": "time", "datavalue": { "type": "time", "value": { "time": "+2018-08-07T00:00:00Z", "timezone": 0, "before": 0, "after": 0, "precision": 11, "calendarmodel": "http://www.wikidata.org/entity/Q1985727" } } } }
+              ],
+              "P1733": [
+                { "type": "statement", "rank": "normal", "mainsnak": { "snaktype": "value", "property": "P1733", "datatype": "external-id", "datavalue": { "type": "string", "value": "990001" } } }
+              ]
+            }
+          }
+        },
+        "success": 1
+      }
+    },
+    {
+      "parts": ["ids=Q90000003&props=info|labels|claims"],
+      "body": {
+        "entities": {
+          "Q90000003": {
+            "title": "Q90000003", "lastrevid": 2222222, "type": "item", "id": "Q90000003",
+            "labels": { "zh-tw": { "language": "zh-tw", "value": "餐車日記" }, "en": { "language": "en", "value": "Food Truck Diary" } },
+            "claims": {
+              "P136": [{ "type": "statement", "rank": "normal", "mainsnak": { "snaktype": "value", "property": "P136", "datatype": "wikibase-item", "datavalue": { "type": "wikibase-entityid", "value": { "entity-type": "item", "id": "Q91000002", "numeric-id": 91000002 } } } }],
+              "P577": [{ "type": "statement", "rank": "normal", "mainsnak": { "snaktype": "value", "property": "P577", "datatype": "time", "datavalue": { "type": "time", "value": { "time": "+2021-00-00T00:00:00Z", "timezone": 0, "before": 0, "after": 0, "precision": 9, "calendarmodel": "http://www.wikidata.org/entity/Q1985727" } } } }]
+            }
+          }
+        },
+        "success": 1
+      }
+    },
+    {
+      "parts": ["ids=Q90000004&props=info|labels|claims"],
+      "body": { "entities": { "Q90000004": { "title": "Q90000004", "lastrevid": 3333333, "type": "item", "id": "Q90000004", "labels": { "en": { "language": "en", "value": "A | B\n](http://evil.example) <script>alert(1)</script> **x**" } }, "claims": { "P1733": [{ "type": "statement", "rank": "normal", "mainsnak": { "snaktype": "value", "property": "P1733", "datatype": "external-id", "datavalue": { "type": "string", "value": "990004" } } }] } } }, "success": 1 }
+    },
+    {
+      "parts": ["ids=Q91", "props=labels|descriptions"],
+      "body": {
+        "entities": {
+          "Q91000001": { "type": "item", "id": "Q91000001", "labels": { "zh-tw": { "language": "zh-tw", "value": "合作遊戲" }, "en": { "language": "en", "value": "cooperative video game" } }, "descriptions": [] },
+          "Q91000002": { "type": "item", "id": "Q91000002", "labels": { "zh-tw": { "language": "zh-tw", "value": "模擬遊戲" }, "en": { "language": "en", "value": "simulation video game" } }, "descriptions": [] },
+          "Q91000003": { "type": "item", "id": "Q91000003", "labels": { "en": { "language": "en", "value": "Microsoft Windows" } }, "descriptions": [] },
+          "Q91000004": { "type": "item", "id": "Q91000004", "labels": { "en": { "language": "en", "value": "Example Stove Works" } }, "descriptions": [] }
+        },
+        "success": 1
+      }
+    },
+    {
+      "parts": ["www.cheapshark.com/api/1.0/deals", "steamAppID=990001"],
+      "body": [
+        { "title": "Kitchen Storm 2", "dealID": "abc%2Bdef%3D", "storeID": "1", "gameID": "1", "salePrice": "12.49", "normalPrice": "24.99", "steamRatingText": "Very Positive", "steamRatingPercent": "91", "steamRatingCount": "12345", "steamAppID": "990001", "releaseDate": 1533600000 }
+      ]
+    },
+    {
+      "parts": ["www.cheapshark.com/api/1.0/deals", "steamAppID=990003"],
+      "body": [
+        { "title": "Food Truck Diary", "dealID": "xyz", "storeID": "1", "gameID": "3", "salePrice": "14.99", "normalPrice": "14.99", "steamRatingText": null, "steamRatingPercent": "0", "steamRatingCount": "0", "steamAppID": "990003", "releaseDate": 0 }
+      ]
+    },
+    { "parts": ["www.cheapshark.com/api/1.0/deals"], "body": [] },
+    {
+      "parts": ["www.cheapshark.com/api/1.0/games", "title=Food Truck Diary"],
+      "body": [
+        { "gameID": "3", "steamAppID": "990003", "cheapest": "7.49", "cheapestDealID": "xyz", "external": "Food Truck Diary", "internalName": "FOODTRUCKDIARY", "thumb": "" },
+        { "gameID": "5", "steamAppID": null, "cheapest": "1.00", "cheapestDealID": "q", "external": "Food Truck Diary Soundtrack", "internalName": "FOODTRUCKDIARYSOUNDTRACK", "thumb": "" }
+      ]
+    },
+    {
+      "parts": ["www.cheapshark.com/api/1.0/games", "title=只有商店有"],
+      "body": [{ "gameID": "3", "steamAppID": "990003", "cheapest": "7.49", "cheapestDealID": "xyz", "external": "Food Truck Diary", "internalName": "FOODTRUCKDIARY", "thumb": "" }]
+    },
+    { "parts": ["www.cheapshark.com/api/1.0/games"], "body": [] }
+  ]
+}

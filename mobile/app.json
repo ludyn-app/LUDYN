@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "LUDYN",
+    "slug": "ludyn-phone",
+    "version": "0.1.0",
+    "platforms": [
+      "android"
+    ],
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "icon": "../assets/branding/icon.png",
+    "android": {
+      "package": "com.ludyn.phone",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-foreground.png",
+        "backgroundColor": "#FBF6EC"
+      },
+      "allowBackup": false,
+      "permissions": [],
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.VIBRATE",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "LUDYNUI",
+                "fontDefinitions": [
+                  {
+                    "path": "../assets/fonts/LUDYNUI-500.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "../assets/fonts/LUDYNUI-700.ttf",
+                    "weight": 700
+                  },
+                  {
+                    "path": "../assets/fonts/LUDYNUI-900.ttf",
+                    "weight": 900
+                  }
+                ]
+              },
+              {
+                "fontFamily": "LUDYNMono",
+                "fontDefinitions": [
+                  {
+                    "path": "../assets/fonts/LUDYNMono-700.ttf",
+                    "weight": 700
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "./plugins/with-ludyn-android.js"
+    ]
+  }
+}

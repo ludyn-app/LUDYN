@@ -1,0 +1,17 @@
+{
+  "about": "What is typed into LUDYN (texts) and what the game has to show (shown: the player is Mia and has 3 coins). Both are written by hand, not worked out by the exporter. bonus.hp has no Japanese: the source stands there.",
+  "texts": {
+    "bonus.hp": { "zh-TW": "+10 攻擊", "en": "+10 attack" },
+    "door.locked": { "zh-TW": "門鎖住了。\n去找 {name} 拿鑰匙。", "en": "The door is locked.\nAsk {name} for the key.", "ja": "扉には鍵がかかっている。\n{name}に鍵をもらおう。" },
+    "gold": { "zh-TW": "<b>{count}</b> 枚金幣", "en": "<b>{count}</b> coins", "ja": "金貨<b>{count}</b>枚" },
+    "menu.start": { "zh-TW": "開始冒險", "en": "Start the adventure", "ja": "冒険を始める" },
+    "quote": { "zh-TW": "他說：「走，現在！」", "en": "He said, \"Go, now!\"", "ja": "彼は言った、\"行け\"" },
+    "smile": { "zh-TW": "讚 👍🏽 1 < 2", "en": "Nice 👍🏽 1 < 2", "ja": "いいね 👍🏽 1 < 2" },
+    "sum": { "zh-TW": "=1+1 是多少？", "en": "=1+1 is what?", "ja": "=1+1 は？" }
+  },
+  "shown": {
+    "zh-TW": { "bonus.hp": "+10 攻擊", "door.locked": "門鎖住了。\n去找 Mia 拿鑰匙。", "gold": "3 枚金幣", "menu.start": "開始冒險", "quote": "他說：「走，現在！」", "smile": "讚 👍🏽 1 < 2", "sum": "=1+1 是多少？" },
+    "en": { "bonus.hp": "+10 attack", "door.locked": "The door is locked.\nAsk Mia for the key.", "gold": "3 coins", "menu.start": "Start the adventure", "quote": "He said, \"Go, now!\"", "smile": "Nice 👍🏽 1 < 2", "sum": "=1+1 is what?" },
+    "ja": { "bonus.hp": "+10 攻擊", "door.locked": "扉には鍵がかかっている。\nMiaに鍵をもらおう。", "gold": "金貨3枚", "menu.start": "冒険を始める", "quote": "彼は言った、\"行け\"", "smile": "いいね 👍🏽 1 < 2", "sum": "=1+1 は？" }
+  }
+}

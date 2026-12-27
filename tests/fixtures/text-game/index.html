@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- A small web game's text screen, for the test of 遊戲文字's export. It knows nothing of LUDYN: it fetches
+     i18n/<language>.json, puts the player's name in, shows line breaks and bold. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Castle</title>
+    <style>
+      li { white-space: pre-line; }
+    </style>
+  </head>
+  <body data-state="loading">
+    <p>
+      <button data-language="zh-TW">中文</button>
+      <button data-language="en">English</button>
+      <button data-language="ja">日本語</button>
+    </p>
+    <p id="failure"></p>
+    <ul id="lines"></ul>
+    <script type="module">
+      const player = { name: 'Mia', count: '3' };
+      const lines = document.querySelector('#lines');
+
+      /** A text with its variables filled in and <b> as bold; nothing else of it becomes HTML. */
+      function show(text, place) {
+        const filled = text.replace(/\{(\w+)\}/g, (all, name) => player[name] ?? all);
+        filled.split(/<b>(.*?)<\/b>/s).forEach((part, n) => {
+          const node = document.createElement(n % 2 ? 'b' : 'span');
+          node.textContent = part;
+          place.append(node);
+        });
+      }
+
+      async function speak(language) {
+        document.body.dataset.state = 'loading';
+        lines.replaceChildren();
+        document.querySelector('#failure').textContent = '';
+        try {
+          const answer = await fetch(`i18n/${language}.json`, { cache: 'no-store' });
+          if (!answer.ok) throw new Error(`${answer.status}`);
+          for (const [key, text] of Object.entries(await answer.json())) {
+            const line = document.createElement('li');
+            line.dataset.key = key;
+            show(text, line);
+            lines.append(line);
+          }
+          document.documentElement.lang = language;
+          document.body.dataset.state = 'ready';
+        } catch (error) {
+          document.querySelector('#failure').textContent = `Cannot read ${language}: ${error.message}`;
+          document.body.dataset.state = 'failed';
+        }
+      }
+      for (const button of document.querySelectorAll('button')) button.onclick = () => speak(button.dataset.language);
+      speak(new URLSearchParams(location.search).get('language') ?? 'zh-TW');
+    </script>
+  </body>
+</html>

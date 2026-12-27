@@ -1,0 +1,74 @@
+/* Ink and ivory by what they are used for, so that the dark look can change one without the other, and the dark look itself.
+   ivory: text on petrol and on ink.   paper: what lies under text.   ink: hard shadows, dark tags, text on bright stickers.
+   print: text on paper.   rule: outlines.   In the light look each pair is the same colour. */
+:root {
+  --paper: var(--ivory);
+  --print: var(--ink);
+  --rule: var(--ink);
+  --print-petrol: var(--petrol);
+  --ground: var(--petrol);
+  /* a button on paper; what is chosen (a switch's side, a filled radio); a small tag; the row that is picked or pointed at */
+  --raise: var(--surface);
+  --lift: var(--paper);
+  --chosen: var(--ink);
+  --chosen-text: var(--ivory);
+  --tag: var(--ink);
+  --pick: var(--warm-soft);
+}
+
+/* Its colours are in tokens.css. Dark paper cannot be told from a darker tag: what stands out in the light look by being
+   darker stands out here by being lighter. Steps up from the ground: ground, paper, raise, tag, chosen. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+:root[data-theme='dark'] :is(.shell__body, .shell__main, .page--lobby) {
+  background-color: var(--ground);
+}
+/* What was light words on an ink tag in the light look stays light words on the dark look's tag. */
+:root[data-theme='dark'] :is(.carry__said, .wall__toast, .tray__said, .lessonmap__perf) {
+  color: var(--ivory);
+}
+:root[data-theme='dark'] .dchip[data-s='draft'] {
+  background: var(--raise);
+}
+/* The art page is called .art, as the cut-out icons are: it must not take their white edge. */
+.page.art {
+  filter: none;
+}
+/* The check box: a lighter empty box; checked, a green box with a gold tick, which is still seen where it leaves the box. */
+:root[data-theme='dark'] .shell input[type='checkbox']:not(.switch) {
+  border-color: var(--check-edge);
+  background: var(--raise);
+}
+:root[data-theme='dark'] .shell input[type='checkbox']:not(.switch):checked {
+  border-color: var(--check-edge-on);
+  background: var(--check-fill);
+}
+:root[data-theme='dark'] .shell input[type='checkbox']:not(.switch)::after {
+  background: var(--check-tick);
+}
+/* Bright stickers keep dark print in the dark look, with all that lies on them ... */
+:root[data-theme='dark'] :is(.bench .bench__pile, .books__book, .fixbutton, .member[data-selected='true'], .scraptag:not(.scraptag--maybe)) {
+  --print: var(--ink);
+  --rule: var(--ink);
+  --muted: var(--on-sticker-muted);
+  --line: var(--on-sticker-line);
+  --page-deep: var(--on-sticker-deep);
+  color: var(--print);
+}
+/* ... but for a card of paper on one of them. */
+:root[data-theme='dark'] :is(.bench .bench__card, .bench .bench__aside > :not(summary)) {
+  --print: var(--on-paper-print);
+  --rule: var(--on-paper-rule);
+  --muted: var(--on-paper-muted);
+  --line: var(--on-paper-line);
+  --page-deep: var(--on-paper-deep);
+  color: var(--print);
+}
+:root[data-theme='dark'] .cardctx__text {
+  color: var(--print);
+}
+/* No reminder before acting: the light look's soft ink is nearly the dark card's own colour. */
+:root[data-theme='dark'] .member:not([data-selected='true']) .member__noWarning {
+  color: var(--muted);
+}

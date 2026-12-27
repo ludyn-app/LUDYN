@@ -1,0 +1,68 @@
+{
+  "name": "ludyn",
+  "productName": "LUDYN",
+  "version": "0.1.0",
+  "description": "Desktop workspace where a crew of AI members collaborates inside your projects.",
+  "private": true,
+  "license": "MIT",
+  "author": "LUDYN",
+  "type": "module",
+  "main": "dist/main/index.cjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "npm run licenses -- --embedded=warn && node scripts/dev-electron.mjs dev",
+    "compile": "electron-vite build",
+    "build": "node scripts/compile-formal.mjs && npm run licenses && node scripts/package-app.mjs",
+    "compile:formal": "node scripts/compile-formal.mjs",
+    "release": "node scripts/compile-formal.mjs && npm run licenses && node scripts/package-app.mjs --release",
+    "release:friends": "node scripts/release-friends.mjs",
+    "update-key": "node scripts/new-update-key.mjs",
+    "start": "node scripts/dev-electron.mjs",
+    "try:rag": "node scripts/try-meaning.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check:locales": "node scripts/check-locales.mjs",
+    "test": "npm run typecheck && npm run check:locales && node scripts/run-tests.mjs",
+    "test:core": "node --test --test-timeout=60000 \"tests/**/*.test.ts\"",
+    "licenses": "node scripts/licenses.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:design": "node scripts/smoke-design.mjs"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "3.1.3",
+    "@excalidraw/excalidraw": "0.18.1",
+    "@huggingface/tokenizers": "^0.2.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/addon-web-links": "^0.12.0",
+    "@xterm/headless": "^6.0.0",
+    "@xterm/xterm": "^6.0.0",
+    "@xyflow/react": "12.12.1",
+    "elkjs": "0.12.2",
+    "node-pty": "^1.1.0",
+    "onnxruntime-node": "^1.31.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sqlite-vec": "^0.1.9",
+    "three": "0.160.0",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@electron/asar": "^4.3.2",
+    "@electron/packager": "^20.3.0",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.3.2",
+    "electron-vite": "^6.0.0",
+    "license-checker-rseidelsohn": "^5.0.1",
+    "playwright-core": "^1.65.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  },
+  "allowScripts": {
+    "node-pty@1.1.0": true
+  }
+}

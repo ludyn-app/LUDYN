@@ -1,0 +1,494 @@
+/* The 佈告欄: the human team of one project (TeamBoard.tsx). */
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.board__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.board__head h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.board__project {
+  color: var(--muted);
+  font-weight: normal;
+  font-size: 16px;
+  margin-left: 6px;
+}
+
+.board__sync {
+  margin: 0 0 0 auto;
+  color: var(--muted);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.board__section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.board__section h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.board__section h4 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.board__section p {
+  margin: 0;
+}
+
+.board__row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.board__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+}
+
+.board__grow {
+  flex: 1;
+  min-width: 180px;
+}
+
+.board__small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.board__none,
+.board__note {
+  color: var(--muted);
+}
+
+.board__problem,
+.board__warning {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--alert-soft);
+  color: var(--alert-text);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.board__chip {
+  display: inline-block;
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  color: var(--text);
+  background: var(--page);
+  margin-left: 6px;
+}
+
+.board__chip--alert {
+  border-color: var(--alert);
+  color: var(--alert-text);
+  background: var(--alert-soft);
+}
+
+.board__phrase strong {
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+
+.board__numbers {
+  margin-left: 8px;
+  color: var(--muted);
+}
+
+/* The team photo: everyone standing in one row. */
+.board__photo {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.board__person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 120px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--page);
+  text-align: center;
+}
+
+.board__face {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--working);
+  color: var(--ivory);
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.board__person[data-standing='guest'] .board__face {
+  background: var(--warm);
+  color: var(--ink);
+}
+
+.board__late {
+  color: var(--alert-text);
+}
+
+.board__confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  max-width: 220px;
+}
+
+.board__knock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px dashed var(--edge);
+  border-radius: 8px;
+}
+
+/* The site map: a folder tree with cones. */
+.board__tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.board__spot {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.board__spot:hover,
+.board__spot:focus-visible {
+  background: var(--page);
+}
+
+.board__folder {
+  font-family: var(--mono, monospace);
+}
+
+.board__cone {
+  color: var(--warm-text);
+  font-size: 13px;
+}
+
+.board__cone--exclusive {
+  color: var(--alert-text);
+}
+
+.board__notice {
+  margin: 4px 0 8px 22px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--warm);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.board__form summary {
+  cursor: pointer;
+  color: var(--working);
+  font-weight: bold;
+}
+
+.board__form[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* The common ground. */
+.board__entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.board__entry {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.board__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.board__version {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--page);
+  border-radius: 8px;
+}
+
+.board__text {
+  white-space: pre-wrap;
+}
+
+.board__entryForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.board__history {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.board__risks ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Commissions and shift notes (TeamHandover.tsx). */
+.board__noteItems {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.board__noteItem {
+  line-height: 1.6;
+}
+
+.board__seatNote {
+  margin-top: 2px;
+}
+
+/* ---- The Git page (#29) ---- */
+.git {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 1400px;
+}
+.git__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.git__title {
+  font-size: 19px;
+  margin: 0;
+}
+.git__branch {
+  margin: 0;
+  font-weight: 700;
+}
+.git__ab {
+  margin-left: 10px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.git__actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.git__note {
+  margin: 0;
+  color: var(--muted);
+}
+.git__note--warn {
+  color: var(--warm-text);
+  background: var(--warm-soft);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.git__body {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  gap: 16px;
+  /* As high as what is in it: what came of a step is under it, never behind it. */
+  flex: none;
+}
+.git__changes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.git__label {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+.git__list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.git__file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+.git__file[data-chosen='true'] {
+  background: var(--working-soft);
+}
+.git__fileName {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.git__code {
+  flex: none;
+  width: 1.4em;
+  font-family: "LUDYN Mono", Consolas, monospace;
+  font-weight: 700;
+  color: var(--muted);
+}
+.git__code[data-code='U'] {
+  color: var(--alert-text);
+}
+.git__row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.git__row .input {
+  flex: 1;
+  min-width: 0;
+}
+.git__diff {
+  min-width: 0;
+  min-height: 240px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  overflow: auto;
+}
+.git__diffText {
+  margin: 0;
+  font-family: "LUDYN Mono", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre;
+}
+.git__line[data-kind='add'] {
+  background: color-mix(in srgb, var(--mint) 22%, transparent);
+}
+.git__line[data-kind='remove'] {
+  background: color-mix(in srgb, var(--coral) 22%, transparent);
+}
+.git__line[data-kind='hunk'] {
+  color: var(--muted);
+}
+.git__output {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--surface);
+}
+.git__output[data-ok='false'] {
+  border-color: var(--alert);
+}
+.git__output pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: "LUDYN Mono", Consolas, monospace;
+  font-size: 13px;
+}
+.git__ask {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.git__askPreview p {
+  margin: 0;
+}
+.git__withheld {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+.git__suggestion {
+  border: 1px dashed var(--edge);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.git__suggestion pre {
+  margin: 0 0 6px;
+  white-space: pre-wrap;
+  font-family: inherit;
+}

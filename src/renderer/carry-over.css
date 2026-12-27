@@ -1,0 +1,196 @@
+/* Carry-over notes (CarryOverPanel.tsx). Colours only from tokens.css. */
+
+.carrystrip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  background: var(--warm-soft);
+  color: var(--print);
+  border: 2.5px solid var(--rule);
+  padding: 6px 12px;
+}
+.carrystrip[data-level='red'] {
+  background: var(--alert-soft);
+}
+.carrystrip > span {
+  flex: 1 1 260px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.carry {
+  flex: 0 0 360px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--paper);
+  color: var(--print);
+  border: 3px solid var(--rule);
+  padding: 10px 14px;
+  overflow-y: auto;
+}
+/* The parts scroll; the buttons stay at the bottom. Only when even a few lines of the parts would not fit (860×540)
+   does the whole note scroll instead. */
+.carry__scroll {
+  flex: 1 1 auto;
+  min-height: 72px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.carry__foot {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pane__body[data-carry-narrow='true'] .carry {
+  flex: 1;
+}
+/* Narrow: the note takes the terminal's place, never lying over it. */
+.pane__body[data-carry-narrow='true'][data-carry-shown='true'] > .pane__work > .sheet,
+.pane__body[data-carry-narrow='true'][data-carry-shown='true'] > .pane__work > .drawer,
+.pane__body[data-carry-narrow='true'][data-carry-shown='true'] > .pane__work > .consent,
+.pane__body[data-carry-narrow='true'][data-carry-shown='true'] > .questticket {
+  display: none;
+}
+.pane__body[data-carry-narrow='true'][data-carry-shown='true'] {
+  flex-direction: column;
+}
+.pane__body[data-carry-narrow='true'][data-carry-shown='true'] > .pane__work {
+  flex: none;
+}
+.carry__title {
+  margin: 0;
+  font-size: 17px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.carry__sub {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.carry__sec {
+  border-top: 2px solid var(--rule);
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.carry__sec > b {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--muted);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.carry__sec p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.carry__sec textarea {
+  min-height: 66px;
+  resize: vertical;
+  font-size: 13px;
+}
+.carry__edited {
+  font-size: 11px;
+  font-weight: 900;
+  padding: 0 6px;
+  border: 1.5px solid var(--petrol);
+  color: var(--print-petrol);
+}
+.carry__go {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 2px solid var(--rule);
+  padding-top: 8px;
+}
+.carry__row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.carry__wait {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+.carry__spin {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--line);
+  border-top-color: var(--petrol);
+  border-radius: 50%;
+  animation: carry-spin 1s linear infinite;
+}
+@keyframes carry-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carry__spin {
+    animation: none;
+  }
+}
+.carry__stamp {
+  transform: rotate(-6deg);
+  border: 2.5px solid var(--petrol);
+  color: var(--print-petrol);
+  font-weight: 900;
+  padding: 1px 10px;
+  font-size: 13px;
+}
+.carry__hist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 2px solid var(--line);
+  padding-top: 6px;
+  font-size: 12px;
+}
+.carry__hist summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.carry__hist p {
+  margin: 2px 0 0 12px;
+  white-space: pre-wrap;
+}
+.carry__away {
+  margin-left: auto;
+  font-size: 13px;
+}
+/* Narrow: the three buttons share one row so more of the parts show. */
+.pane__body[data-carry-narrow='true'] .carry__go {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pane__body[data-carry-narrow='true'] .carry__go > .carry__sub {
+  flex: 1 0 100%;
+}
+.carry__said {
+  flex: none;
+  margin: 0;
+  background: var(--tag);
+  color: var(--surface);
+  padding: 6px 12px;
+  font-size: 13px;
+}

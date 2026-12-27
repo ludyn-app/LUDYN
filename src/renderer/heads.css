@@ -1,0 +1,125 @@
+/* The seven default members' heads (assets/heads), loaded last. Every head is shown whole: contain, centred, at the
+   picture's own proportions — no trimming, no enlarging, no shift kept from the old pictures. The heads are painted, so
+   they are scaled smoothly, not as pixel art. */
+img[data-art='expressions'] {
+  object-fit: contain;
+  object-position: center;
+  image-rendering: auto;
+}
+/* A bust (霧莉, 祈澄, 霧荊; v2) stands on the frame's lower edge: the edge covers the shoulders and the bust's straight lower cut;
+   the head floats nowhere and its top stays whole. */
+img[data-art='expressions'][data-anchor='bottom'] {
+  object-position: center bottom;
+}
+.crewcard--star .crewcard__face[data-art='expressions'],
+.crewcard--small .crewcard__face[data-art='expressions'],
+.lineup .pose__face[data-art='expressions'],
+.stage__header .pose__face[data-art='expressions'] {
+  image-rendering: auto;
+}
+
+/* The folded crew strip: the face as a picture inside its square (it was a background picture), so it can change expression
+   with a cross-fade. */
+.crewstrip__face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+}
+
+/* Not running (不在座位): their own face, grey and faint, so one sees at once who it is and that they are off. Only the
+   picture: the frame, its edge and its ground stay as they are, so a place whose frame is the picture's own gets it as a
+   separate layer (.pose__frame). Just arrived, waiting and done are in full colour; a break has its cup.
+   Faint by less contrast, not by opacity: the frame's upper edge would show through the head that leans over it. */
+.pose[data-situation='away'] > .pose__face.pose__frame {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.pose[data-situation='away'] > .pose__face.pose__face--off {
+  position: relative;
+  border-color: transparent;
+  box-shadow: none;
+  background: none;
+}
+.pose[data-situation='away'] > .pose__face.pose__face--off,
+.member__face[data-situation='away'] .member__art,
+.crewstrip__who[data-situation='away'] .crewstrip__face {
+  filter: grayscale(1) contrast(0.58) brightness(1.14);
+}
+
+/* The development build's expression switch (HeadTest.tsx): a small panel in the corner that leaves the page usable. */
+.headtest {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 900;
+  display: grid;
+  gap: 4px;
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  padding: 8px 10px;
+  border: 2px solid var(--rule);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 12px;
+}
+.headtest__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.headtest__row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.headtest__row .button {
+  padding: 1px 6px;
+  font-size: 12px;
+}
+.headtest__row .button[aria-pressed='true'] {
+  outline: 2px solid var(--rule);
+}
+.headtest__who {
+  min-width: 44px;
+}
+.headtest__face {
+  width: 48px;
+  height: 48px;
+  background: var(--page);
+}
+
+/* The game feel's hexagons stand on a point (--gf-hex), the safe pictures were fitted to the flat one: inside them the head
+   is drawn a little smaller (5.5% on each side), so its circle fits the pointed hexagon and nothing at the diagonals
+   (ahoge, ponytail, halo) is cut. Smaller only, never enlarged; the picture keeps its proportions. A bust is not made smaller:
+   it must reach the lower edge (no floating head, no straight cut showing). */
+.lineup .pose__face[data-art='expressions']:not([data-anchor='bottom']),
+.stage__header .pose__face[data-art='expressions']:not([data-anchor='bottom']),
+.crewcard--small .crewcard__face[data-art='expressions']:not([data-anchor='bottom']) {
+  box-sizing: border-box;
+  padding: 5.5%;
+}
+.lineup:not([data-short='true']) .pose__face[data-art='expressions'] {
+  padding: 0;
+}
+
+/* The panel's hexagon preview: the crew column's own hexagons (the .lineup variables), laid out as a sheet. */
+.headtest__hexes {
+  all: unset;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  background: var(--page-deep);
+}
+.headtest__hexrow {
+  display: flex;
+  gap: 10px;
+}
+.headtest__hexes .pose__sign {
+  display: none;
+}

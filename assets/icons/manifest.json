@@ -1,0 +1,1284 @@
+{
+  "about": "Only what review.result says \"pass\" is used (src/renderer/icons.tsx); anything else keeps its older drawing.",
+  "prompts": "目前存的是 Codex 整理過的版本，使用者送出的原文待補",
+  "format": "svg",
+  "icons": [
+    {
+      "file": "rail/crew.svg",
+      "meaning": "隊員（成員名冊）",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/rail-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "rail/progress.svg",
+      "meaning": "進度",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/rail-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "rail/bench.svg",
+      "meaning": "點子",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/rail-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "rail/planning.svg",
+      "meaning": "企劃室",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/rail-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "rail/shelf.svg",
+      "meaning": "書架（知識庫）",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/rail-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "rail/board.svg",
+      "meaning": "工作看板／佈告欄",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/rail-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "rail/git.svg",
+      "meaning": "Git",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/rail-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "rail/run-sheet.svg",
+      "meaning": "指令單",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/rail-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "rail/play.svg",
+      "meaning": "試玩區",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/rail-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "rail/desk.svg",
+      "meaning": "我的桌面",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/rail-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "rail/quests.svg",
+      "meaning": "差事簿",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/rail-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "rail/settings.svg",
+      "meaning": "設定",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/rail-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "rail/more.svg",
+      "meaning": "更多（直欄放不下時）",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/rail-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/send.svg",
+      "meaning": "送出訊息",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-send-2026-12-26-r2.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": [
+        {
+          "source": {
+            "tool": "Codex（GPT-6）",
+            "plan": "Plus",
+            "date": "2026-12-26",
+            "prompt": "prompts/action-p1-2026-12-26.md",
+            "handEdited": false,
+            "handEditNote": ""
+          },
+          "review": {
+            "by": "另一個 session 逐張審核",
+            "date": "2026-12-26",
+            "result": "fail",
+            "reason": "和常見圖示組的紙飛機外框幾乎相同"
+          }
+        }
+      ]
+    },
+    {
+      "file": "action/assign.svg",
+      "meaning": "交辦",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26-r2.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": [
+        {
+          "source": {
+            "tool": "Codex（GPT-6）",
+            "plan": "Plus",
+            "date": "2026-12-26",
+            "prompt": "prompts/action-p1-2026-12-26.md",
+            "handEdited": false,
+            "handEditNote": ""
+          },
+          "review": {
+            "by": "另一個 session 逐張審核"
+          },
+          "status": "drawn",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 6H5Q3 6 3 8V18Q3 20 5 20H17Q19 20 19 18V13M7 15H10M12 12L21 3M15 3H21V9\"/>\n</svg>\n"
+        }
+      ]
+    },
+    {
+      "file": "action/add.svg",
+      "meaning": "新增",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/close.svg",
+      "meaning": "關閉",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/search.svg",
+      "meaning": "找",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/report.svg",
+      "meaning": "回報問題",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26-r2.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": [
+        {
+          "source": {
+            "tool": "Codex（GPT-6）",
+            "plan": "Plus",
+            "date": "2026-12-26",
+            "prompt": "prompts/action-p1-2026-12-26.md",
+            "handEdited": false,
+            "handEditNote": ""
+          },
+          "review": {
+            "by": "另一個 session 逐張審核"
+          },
+          "status": "drawn",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 11Q5 8 8 8H12Q15 8 15 11V16C15 22.5 5 22.5 5 16ZM7 8Q7 3 10 4Q13 3 13 8M6 3L8 5M14 3L12 5M3 9L5 11H15L17 9M3 15H5M15 15H17M3 20L5.5 18M14.5 18L17 20M10 12V16M21 4V11M21 15V15.5\"/>\n</svg>\n"
+        }
+      ]
+    },
+    {
+      "file": "action/away.svg",
+      "meaning": "我暫時不在",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26-r2.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": [
+        {
+          "source": {
+            "tool": "Codex（GPT-6）",
+            "plan": "Plus",
+            "date": "2026-12-26",
+            "prompt": "prompts/action-p1-2026-12-26.md",
+            "handEdited": false,
+            "handEditNote": ""
+          },
+          "review": {
+            "by": "另一個 session 逐張審核"
+          },
+          "status": "drawn",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M17 8C17 1.5 7 1.5 7 8V20Q7 21 8 21H16Q17 21 17 20V12H12C7 12 9 5 13 8M10 16.5H14\"/>\n</svg>\n"
+        }
+      ]
+    },
+    {
+      "file": "action/stop-all.svg",
+      "meaning": "全場喊停",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/call.svg",
+      "meaning": "打電話給成員",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/hang-up.svg",
+      "meaning": "掛電話",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/collapse.svg",
+      "meaning": "收起側欄",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/expand.svg",
+      "meaning": "展開側欄",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/chevron-down.svg",
+      "meaning": "下拉選單",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/more.svg",
+      "meaning": "更多選項",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/back.svg",
+      "meaning": "返回",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/next.svg",
+      "meaning": "前往／下一步",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/drag.svg",
+      "meaning": "拖曳把手",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/edit.svg",
+      "meaning": "編輯",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/delete.svg",
+      "meaning": "刪除",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/approve.svg",
+      "meaning": "准",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/deny.svg",
+      "meaning": "不准",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "action/terminal.svg",
+      "meaning": "掀開終端機",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/action-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "state/fresh.svg",
+      "meaning": "剛加入、還沒開始（灰）",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/state-p1-2026-12-26-r2.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": [
+        {
+          "source": {
+            "tool": "Codex（GPT-6）",
+            "plan": "Plus",
+            "date": "2026-12-26",
+            "prompt": "prompts/state-p1-2026-12-26.md",
+            "handEdited": false,
+            "handEditNote": ""
+          },
+          "review": {
+            "by": "另一個 session 逐張審核"
+          },
+          "status": "drawn",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\">\n  <g id=\"body\" fill=\"var(--accent)\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"8\" cy=\"8\" r=\"5.9\"/></g>\n  <g id=\"detail\" fill=\"currentColor\"><path d=\"M7.4 12V9Q4 9 4 5.8Q7 5.7 8 8Q8 4.8 12 4.5Q12 8.5 8.9 8.8V12Z\"/></g>\n</svg>\n"
+        }
+      ]
+    },
+    {
+      "file": "state/working.svg",
+      "meaning": "正在做（薄荷）",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/state-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "state/asking.svg",
+      "meaning": "停在提問上、等你（金）",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/state-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "state/needs-you.svg",
+      "meaning": "需要你、要你准（朱紅）",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/state-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "state/finished.svg",
+      "meaning": "交出來了（天藍）",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/state-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "state/resting.svg",
+      "meaning": "休息中（灰）",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/state-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "state/crashed.svg",
+      "meaning": "壞掉／斷線（朱紅）",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/state-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "sign/permission.svg",
+      "meaning": "決策卡：要你准",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/sign-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "sign/question.svg",
+      "meaning": "決策卡：他在問你",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/sign-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "sign/turned-in.svg",
+      "meaning": "決策卡：交出來了",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/sign-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "sign/gate.svg",
+      "meaning": "決策卡：關卡（要你決定往哪走）",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/sign-p1-2026-12-26-r2.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": [
+        {
+          "source": {
+            "tool": "Codex（GPT-6）",
+            "plan": "Plus",
+            "date": "2026-12-26",
+            "prompt": "prompts/sign-p1-2026-12-26.md",
+            "handEdited": false,
+            "handEditNote": ""
+          },
+          "review": {
+            "by": "另一個 session 逐張審核"
+          },
+          "status": "drawn",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" fill=\"currentColor\">\n  <path fill-rule=\"evenodd\" d=\"M29 12L72 9L72 27L62 20L42 22L42 34L29 35ZM10 41L59 37L57 24Q76 34 87 47L60 71L61 56L9 60ZM29 65L42 64L42 87L29 84ZM61 77L72 66V83L61 84Z\"/>\n</svg>\n"
+        }
+      ]
+    },
+    {
+      "file": "sign/letter.svg",
+      "meaning": "決策卡：信件／通知",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/sign-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "sign/doing.svg",
+      "meaning": "差事卡：正在做",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/sign-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "sign/returned.svg",
+      "meaning": "差事卡：被退回",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/sign-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "sign/review.svg",
+      "meaning": "差事卡：等你看",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/sign-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "sign/open.svg",
+      "meaning": "差事卡：還沒交辦",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/sign-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "badge/timer.svg",
+      "meaning": "等了多久、做了多久",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/badge-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "badge/cost.svg",
+      "meaning": "這輪估計費用",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/badge-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "badge/context.svg",
+      "meaning": "context 用量",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/badge-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "badge/yolo.svg",
+      "meaning": "YOLO 模式（自動准）",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/badge-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "badge/fast.svg",
+      "meaning": "快速模式",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/badge-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "badge/model.svg",
+      "meaning": "模型",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/badge-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "badge/effort.svg",
+      "meaning": "推理強度",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/badge-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    },
+    {
+      "file": "badge/count.svg",
+      "meaning": "手上 N 件",
+      "priority": "P1",
+      "status": "drawn",
+      "source": {
+        "tool": "Codex（GPT-6）",
+        "plan": "Plus",
+        "date": "2026-12-26",
+        "prompt": "prompts/badge-p1-2026-12-26.md",
+        "handEdited": false,
+        "handEditNote": ""
+      },
+      "review": {
+        "by": "另一個 session 逐張審核",
+        "date": "2026-12-26",
+        "result": "pass"
+      },
+      "history": []
+    }
+  ]
+}

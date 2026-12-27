@@ -1,0 +1,744 @@
+/* The Bench and brain dumps (BenchPage.tsx, IntakePage.tsx). */
+
+.bench {
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bench__search {
+  margin-left: auto;
+  max-width: 280px;
+}
+
+.bench__piles {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  align-items: flex-start;
+  padding-bottom: 8px;
+}
+
+.bench__pile {
+  flex: 0 0 280px;
+  background: var(--page-deep);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bench__pileHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.bench__pileHead h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.bench__cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bench__card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bench__card--faded {
+  opacity: 0.7;
+}
+
+.bench__card p {
+  margin: 0;
+}
+
+.bench__cardHead {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.bench__title {
+  all: unset;
+  cursor: pointer;
+  font-weight: bold;
+  word-break: break-word;
+}
+
+.bench__title:hover,
+.bench__title:focus-visible {
+  text-decoration: underline;
+}
+
+.bench__preview {
+  color: var(--muted);
+  font-size: 13px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.bench__stamps {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+/* A started stamp: the member's initial in a round seal; finished ones turn grey. */
+.bench__stamp {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--alert-text);
+  color: var(--alert-text);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: bold;
+  position: relative;
+}
+
+.bench__stamp sup {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.bench__stamp--finished,
+.bench__stamp--dropped,
+.bench__stamp--removed {
+  border-color: var(--edge);
+  color: var(--edge);
+}
+
+.bench__stamp--in-drawer {
+  border-style: dashed;
+}
+
+.bench__cardActions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.bench__move {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 4px;
+}
+
+.bench__new {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bench__aside summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.bench__result {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  padding: 4px 0;
+}
+
+.bench__panel {
+  width: 440px;
+}
+
+.bench__panelBody {
+  padding: 0 16px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bench__panelBody h4 {
+  margin: 8px 0 0;
+}
+
+.bench__checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bench__changed {
+  background: var(--warm-soft);
+}
+
+.bench__recordText {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.bench__mark {
+  background: var(--warm-soft);
+  outline: 2px solid var(--warm);
+}
+
+/* Brain dump: two columns, sentences coloured by item. */
+.intake {
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.intake__text {
+  width: 100%;
+}
+
+.intake__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.intake__sentences {
+  line-height: 2;
+  margin: 0;
+}
+
+.intake__sentence {
+  all: unset;
+  cursor: pointer;
+  padding: 1px 2px;
+  border-radius: 4px;
+  margin-right: 2px;
+}
+
+.intake__unplaced {
+  background: var(--line);
+  color: var(--muted);
+}
+
+.intake__background {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.intake__chosen {
+  outline: 2px solid var(--rule);
+}
+
+.intake__focus {
+  outline: 2px solid var(--alert-text);
+}
+
+.intake__items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intake__item {
+  border-left: 6px solid var(--line);
+}
+
+/* The second half: a card the side seat placed wrong, stickers, dashed suggestions, questions. */
+.intake__item--bad {
+  outline: 2px solid var(--vermilion);
+}
+
+.intake__start,
+.intake__seat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.intake__stickers,
+.intake__suggestions,
+.intake__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.intake__sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border: 1.5px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 0.85em;
+}
+
+.intake__kind {
+  all: unset;
+  cursor: pointer;
+}
+
+.intake__sticker-off {
+  all: unset;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.intake__suggest {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 8px;
+  border: 1.5px dashed var(--petrol);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--petrol) 6%, var(--surface));
+}
+
+.intake__suggest[data-state='applied'] {
+  border-style: solid;
+}
+
+.intake__suggest-text {
+  font-weight: 600;
+}
+
+.intake__question {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.intake__question legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+.intake__option[aria-pressed='true'] {
+  outline: 2px solid var(--rule);
+}
+
+/* Eight tones for items, mixed from the palette; each item's sentences and its card edge share one. */
+.intake__tone-0 { background: color-mix(in srgb, var(--vermilion) 22%, var(--surface)); }
+:where(:root[data-theme='dark']) :is(.intake__tone-0) {
+  color: var(--ink);
+}
+.intake__tone-1 { background: color-mix(in srgb, var(--gold) 22%, var(--surface)); }
+:where(:root[data-theme='dark']) :is(.intake__tone-1) {
+  color: var(--ink);
+}
+.intake__tone-2 { background: color-mix(in srgb, var(--petrol) 22%, var(--surface)); }
+.intake__tone-3 { background: color-mix(in srgb, color-mix(in srgb, var(--vermilion) 50%, var(--gold)) 22%, var(--surface)); }
+:where(:root[data-theme='dark']) :is(.intake__tone-3) {
+  color: var(--ink);
+}
+.intake__tone-4 { background: color-mix(in srgb, color-mix(in srgb, var(--petrol) 50%, var(--gold)) 22%, var(--surface)); }
+:where(:root[data-theme='dark']) :is(.intake__tone-4) {
+  color: var(--ink);
+}
+.intake__tone-5 { background: color-mix(in srgb, color-mix(in srgb, var(--petrol) 50%, var(--vermilion)) 22%, var(--surface)); }
+:where(:root[data-theme='dark']) :is(.intake__tone-5) {
+  color: var(--ink);
+}
+.intake__tone-6 { background: color-mix(in srgb, var(--ink) 12%, var(--surface)); }
+.intake__tone-7 { background: color-mix(in srgb, color-mix(in srgb, var(--vermilion) 50%, var(--petrol)) 22%, var(--surface)); }
+:where(:root[data-theme='dark']) :is(.intake__tone-7) {
+  color: var(--ink);
+}
+.intake__edge-0 { border-left-color: color-mix(in srgb, var(--vermilion) 65%, var(--surface)); }
+.intake__edge-1 { border-left-color: color-mix(in srgb, var(--gold) 65%, var(--surface)); }
+.intake__edge-2 { border-left-color: color-mix(in srgb, var(--petrol) 65%, var(--surface)); }
+.intake__edge-3 { border-left-color: color-mix(in srgb, color-mix(in srgb, var(--vermilion) 50%, var(--gold)) 65%, var(--surface)); }
+.intake__edge-4 { border-left-color: color-mix(in srgb, color-mix(in srgb, var(--petrol) 50%, var(--gold)) 65%, var(--surface)); }
+.intake__edge-5 { border-left-color: color-mix(in srgb, color-mix(in srgb, var(--petrol) 50%, var(--vermilion)) 65%, var(--surface)); }
+.intake__edge-6 { border-left-color: color-mix(in srgb, var(--rule) 45%, var(--surface)); }
+.intake__edge-7 { border-left-color: color-mix(in srgb, color-mix(in srgb, var(--vermilion) 50%, var(--petrol)) 65%, var(--surface)); }
+
+.questlog__origins {
+  margin: 8px 0;
+}
+
+/* The Shelf (ShelfPage.tsx). */
+.shelf__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shelf__lesson {
+  gap: 4px;
+}
+
+/* The tidy proposal's ghost preview. */
+.bench__piles {
+  position: relative;
+}
+
+.bench__pile--ghost {
+  background: transparent;
+  border: 2px dashed var(--petrol);
+  min-height: 120px;
+}
+
+.bench__pile--off {
+  opacity: 0.4;
+}
+
+.bench__card--ghost {
+  outline: 2px dashed var(--petrol);
+  outline-offset: 1px;
+}
+
+.bench__card--ghostOff {
+  outline-color: var(--line);
+}
+
+.bench__card--merging:not(.bench__card--ghostOff) .bench__title {
+  text-decoration: line-through;
+}
+
+.bench__ghostNotes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.bench__ghostNote {
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: var(--warm-soft);
+}
+
+.bench__ghostNote--flag {
+  background: var(--petrol);
+  color: var(--page);
+}
+
+.bench__card--ghostOff .bench__ghostNote {
+  opacity: 0.5;
+}
+
+.tidy__arrows {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.tidy__arrow {
+  fill: none;
+  stroke: var(--petrol);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.tidy__arrow--off {
+  opacity: 0.25;
+}
+
+.tidybar__items {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tidybar__kind {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: var(--page-deep);
+  white-space: nowrap;
+}
+
+.tidybar__why {
+  margin: 0 0 0 26px;
+}
+
+/* A hand-over slip from the brain dump: folded under the scrap. */
+.bench__handover {
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.bench__handoverText {
+  white-space: pre-wrap;
+  font: inherit;
+  margin: 4px 0 0;
+}
+
+/* A scrap sent into the design doc: one small stamp per chapter; the scrap stays where it is. */
+.bench__sentdoc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.bench__sentstamp {
+  padding: 1px 8px;
+  border: 1.5px solid var(--petrol);
+  border-radius: 6px;
+  color: var(--print-petrol);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* 點子: the bulb before the page title, as on the rail; the empty state of a project with no scrap and no pile (its
+   放上去 plain: the page's one vermilion stays 一口氣說). */
+.bench__titleart {
+  display: inline-flex;
+  vertical-align: -4px;
+  margin-right: 6px;
+}
+.bench__empty {
+  display: grid;
+  gap: 8px;
+  max-width: 560px;
+  margin: 24px auto;
+  padding: 18px 20px;
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-big);
+  box-shadow: var(--gf-big-shadow);
+}
+.bench__empty h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.bench__empty p {
+  margin: 0;
+}
+
+/* Pictures on scraps (priority 4-1). */
+.bench__cover {
+  all: unset;
+  display: block;
+  height: 112px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.bench__cover > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scrappics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.scrappics__one {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.scrappics__pick {
+  padding: 0;
+  border: 2px solid var(--line);
+  background: none;
+  cursor: pointer;
+}
+.scrappics__one[data-cover='true'] .scrappics__pick {
+  border-color: var(--rule);
+}
+.scrappics__pick > * {
+  display: block;
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+}
+
+/* Tags on scraps (priority 4-1): six colours, the name always written. */
+.scraptags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.scraptag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1.5px solid var(--rule);
+  background: var(--tag);
+  color: var(--print);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+}
+button.scraptag {
+  cursor: pointer;
+}
+.scraptag--maybe {
+  border-style: dashed;
+  background: var(--surface);
+}
+.scraptag--maybe:hover {
+  background: var(--tag);
+}
+.scraptag[data-color='0'] {
+  --tag: var(--gold);
+}
+.scraptag[data-color='1'] {
+  --tag: var(--mint);
+}
+.scraptag[data-color='2'] {
+  /* Half: plain coral reads as something that needs you. */
+  --tag: color-mix(in srgb, var(--coral) 50%, var(--ivory));
+}
+.scraptag[data-color='3'] {
+  --tag: var(--graph-wiki);
+}
+.scraptag[data-color='4'] {
+  --tag: var(--graph-mapnode);
+}
+.scraptag[data-color='5'] {
+  --tag: var(--line);
+}
+.board__row .input.bench__tagfilter {
+  flex: none;
+  max-width: 180px;
+  width: auto;
+}
+.bench__suggested {
+  padding: 6px 10px;
+  border: 2px dashed var(--rule);
+}
+
+/* Dragging a scrap (priority 4-1). */
+.bench__card[data-dragged='true'] {
+  display: none;
+}
+.bench__hole {
+  box-sizing: border-box;
+  border: 2.5px dashed var(--rule);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--gold) 20%, transparent);
+  list-style: none;
+}
+.bench__lift,
+.bench__fly {
+  position: fixed;
+  z-index: 60;
+  margin: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.bench__lift {
+  box-shadow: 9px 11px 0 color-mix(in srgb, var(--ink) 75%, transparent);
+  transform: rotate(4deg) scale(1.04);
+  cursor: grabbing;
+}
+.bench__card[data-landed='true'] {
+  animation: scrap-landed 0.22s ease-out;
+}
+@keyframes scrap-landed {
+  0% {
+    transform: scale(0.96);
+  }
+  55% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: none;
+  }
+}
+:root[data-motion='off'] .bench__lift {
+  transform: none;
+}
+:root[data-motion='off'] .bench__card[data-landed='true'] {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bench__lift {
+    transform: none;
+  }
+  .bench__card[data-landed='true'] {
+    animation: none;
+  }
+}
+
+.bench__card[data-aside='false'] {
+  cursor: grab;
+  user-select: none;
+}
+.shell__main .bench__card.bench__lift {
+  box-shadow: 9px 11px 0 color-mix(in srgb, var(--ink) 75%, transparent);
+}
+
+/* A card's small marks, on one line while they fit. */
+.bench__marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+}
+.bench__marks:empty {
+  display: none;
+}
+/* No room beside the piles: the open scrap takes the page, and closing it brings the piles back. */
+.bench[data-panel-turns='true'] > :not(.sidepanel):not(.dialog__veil) {
+  visibility: hidden;
+}
+/* The napkin (手繪紙): its door beside a pile's "+", and its picture on the scrap that stands for it. */
+.bench__plusRow {
+  display: flex;
+  gap: 6px;
+}
+.bench__plusRow > .bench__plus {
+  flex: 1;
+}
+.bench__napkin {
+  background: var(--surface);
+}
+.bench__cover > .bench__napkinPicture {
+  object-fit: contain;
+}
+.bench__napkinEmpty {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.bench--napkin {
+  display: flex;
+  flex-direction: column;
+}

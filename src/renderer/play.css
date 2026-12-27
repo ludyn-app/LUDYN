@@ -1,0 +1,559 @@
+/* The window pass (借窗單; shots desk-1366-pass, work-1366-pass): a heavy item, so a thick ink bar on the left; the
+   "read this turn" line on alert hatching, never colour alone. */
+
+.slip.slip--pass {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 8px 10px 10px 14px;
+  border: 2.5px solid var(--rule);
+  border-radius: 0;
+  box-shadow: inset 6px 0 0 var(--ink);
+  background: var(--paper);
+  color: var(--print);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.pass__title {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.pass__ask {
+  margin: 0;
+}
+
+.pass__taint {
+  margin: 0;
+  padding: 2px 8px;
+  border: 1.5px solid var(--alert);
+  background: repeating-linear-gradient(-45deg, var(--alert-soft) 0 6px, var(--paper) 6px 10px);
+  color: var(--alert-text);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.pass__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* A narrow slip (the work area beside the crew column at 860): the choices wrap inside the slip instead of running
+   past its edge (smoke-play-pass-screens, 860). */
+.pass__row .dseg {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.pass__label {
+  min-width: 2.5em;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.pass__end {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pass__say {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Let go too early and the hold line stands out (gold and bold); with reduced motion only the colour changes. */
+.pass__hold[data-flash='true'] {
+  color: var(--ink);
+  font-weight: 900;
+  background: var(--gold);
+  animation: pass-flash 0.5s ease-out 2;
+}
+
+@keyframes pass-flash {
+  from {
+    background: var(--paper);
+  }
+  to {
+    background: var(--gold);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pass__hold[data-flash='true'] {
+    animation: none;
+  }
+}
+
+.pass__ink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 8px;
+  border: 1.5px dashed var(--rule);
+  background: var(--page);
+}
+
+.pass__granted {
+  padding: 0 8px;
+  border: 1.5px solid var(--ink);
+  background: var(--mint);
+  font-size: 13px;
+  font-weight: 900;
+}
+:where(:root[data-theme='dark']) :is(.pass__granted) {
+  color: var(--ink);
+}
+
+/* ---- the play window's page (side column 300 px, folded under a 1100 px window, the name plate in a 20 px strip above
+   a 4 px frame, Stop at least 24 px from Take Over) ---------------------------------- */
+
+.page.play {
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px 16px 12px;
+  /* Petrol with gold dots, as the design doc's pages. */
+  background: var(--petrol);
+  background-image: radial-gradient(color-mix(in srgb, var(--gold) 22%, transparent) 1.2px, transparent 1.6px);
+  background-size: 12px 12px;
+  color: var(--ivory);
+}
+
+.play__head,
+.play__bar,
+.play__row {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.play__head {
+  min-height: 44px;
+  flex-wrap: wrap;
+}
+
+.play__title {
+  margin: 0;
+  padding: 4px 26px 6px 14px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 900;
+  white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%);
+}
+
+.play__sp {
+  flex: 1;
+  min-width: 0;
+}
+
+.play__gap {
+  flex: none;
+  width: 24px;
+}
+
+.play__status {
+  padding: 2px 8px;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.play__warn {
+  padding: 2px 8px;
+  border: 1.5px solid var(--ivory);
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--alert-text) 55%, transparent) 0 6px, transparent 6px 11px);
+  color: var(--ivory);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Stop is a pale red with red words, never the vermilion of the primary button. */
+.button.play__stop {
+  background: var(--alert-soft);
+  color: var(--alert-text);
+}
+
+.button.play__stop:disabled {
+  background: var(--page);
+  color: var(--muted);
+}
+
+.play__menuwrap {
+  position: relative;
+}
+
+.play__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+}
+
+.play__menu button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--print);
+  font: inherit;
+  text-align: left;
+}
+
+.play__menu button:hover,
+.play__menu button:focus-visible {
+  background: var(--pick);
+}
+
+.play__tabs {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.play__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 240px;
+  height: 34px;
+  padding: 0 10px 0 6px;
+  border: 1.5px solid var(--rule);
+  background: var(--page-deep);
+  color: var(--print);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.play__tab[aria-selected='true'] {
+  background: var(--paper);
+  box-shadow: inset 0 -3px 0 var(--ink);
+}
+
+.play__tabtitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.play__id {
+  flex: none;
+  padding: 1px 5px;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.play__id[data-k='boss'] {
+  background: var(--tag);
+  color: var(--ivory);
+}
+
+.play__member {
+  flex: none;
+  padding: 0 5px;
+  border: 1.5px solid var(--ink);
+  background: var(--mint);
+  font-size: 11px;
+}
+:where(:root[data-theme='dark']) :is(.play__member) {
+  color: var(--ink);
+}
+
+.play__address {
+  flex: 1;
+  min-width: 120px;
+  height: 34px;
+  padding: 0 10px;
+  border: 2px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--print);
+  font: 13px 'LUDYN Mono', monospace;
+}
+
+.play__about {
+  flex: none;
+  margin: 0;
+  color: var(--ivory);
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.play__main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 10px;
+}
+
+.play__viewwrap {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.play__signin {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  border: 2px solid var(--rule);
+  background: var(--warm-soft);
+  color: var(--print);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* The page is a native view nothing LUDYN draws can lie over, so the name plate sits in the 20 px above the frame. */
+.play__frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 20px;
+  padding: 4px;
+}
+
+.play__frame[data-op='member'] {
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.play__frame[data-op='member']) {
+  color: var(--ink);
+}
+
+.play__frame[data-op='boss'] {
+  background: var(--paper);
+}
+
+.play__web {
+  position: absolute;
+  inset: 4px;
+  display: grid;
+  place-items: center;
+  background: var(--page);
+}
+
+.play__paused {
+  position: relative;
+  z-index: 1;
+  color: var(--print);
+  font-weight: 900;
+}
+
+/* The last picture of the covered tab, in the page's place, faded so the paused line reads over it. */
+.play__snapshot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.play__snapshot + .play__paused {
+  padding: 6px 12px;
+  border: 2px solid var(--rule);
+  background: var(--page);
+}
+
+.play__plate {
+  position: absolute;
+  top: -2px;
+  z-index: 2;
+  padding: 1px 8px 2px;
+  border: 1.5px solid var(--ink);
+  background: var(--mint);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+}
+
+.play__tick {
+  position: absolute;
+  z-index: 2;
+  background: var(--ink);
+}
+
+.play__tick--h {
+  width: 2px;
+  height: 4px;
+}
+
+.play__tick--v {
+  width: 4px;
+  height: 2px;
+}
+
+.play__side {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 8px 14px 12px 10px;
+  border: 2.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  box-shadow: var(--sticker-shadow);
+}
+
+.play__seg {
+  display: inline-flex;
+  flex: none;
+}
+
+.play__seg button {
+  height: 28px;
+  padding: 0 10px;
+  border: 1.5px solid var(--rule);
+  border-left-width: 0;
+  background: var(--lift);
+  color: var(--print);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.play__seg button:first-child {
+  border-left-width: 1.5px;
+}
+
+.play__seg button[aria-pressed='true'] {
+  background: var(--chosen);
+  color: var(--chosen-text);
+}
+
+.play__logs {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.play__logs > div {
+  padding: 4px 6px;
+  border-left: 3px solid var(--rule);
+  background: var(--page);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.play__logs > div[data-k='blocked'] {
+  border-left-color: var(--alert-text);
+  background: repeating-linear-gradient(-45deg, var(--alert-soft) 0 6px, var(--paper) 6px 10px);
+}
+
+.play__logs small {
+  margin-right: 6px;
+  color: var(--muted);
+  font-family: 'LUDYN Mono', monospace;
+}
+
+.play__mono {
+  font: 12px 'LUDYN Mono', monospace;
+}
+
+.play__say {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.play__fail {
+  margin: 0;
+  padding: 6px 10px;
+  border: 2px solid var(--rule);
+  background: var(--alert-soft);
+  color: var(--print);
+}
+
+/* The side column folds over the page in a narrow window: it takes the page's place. */
+@media (max-width: 1099px) {
+  .play__side {
+    flex: 1;
+  }
+}
+
+/* A heavy slip's notes (what LUDYN can recognise, one slip per action). */
+.slip__note {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.slip .pass__taint {
+  margin: 0 0 8px;
+}
+
+/* robots.txt lines on a window pass: blocked or to be checked in the alert colours of the taint line, read and
+   clear in plain ink. */
+.pass__robots {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+}
+.pass__robots li {
+  padding: 2px 8px;
+  border: 1.5px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.pass__robots li[data-state='named'],
+.pass__robots li[data-state='everyone'],
+.pass__robots li[data-state='unknown'] {
+  border-color: var(--alert);
+  background: var(--alert-soft);
+  color: var(--alert-text);
+  font-weight: 900;
+}
+.pass__robots li[data-state='checking'] {
+  color: var(--muted);
+}
+.pass__robots-site {
+  margin-right: 6px;
+  font-weight: 900;
+}

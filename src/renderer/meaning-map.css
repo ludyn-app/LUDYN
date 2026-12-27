@@ -1,0 +1,212 @@
+.lessonmaps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.meaning__ways {
+  gap: 4px;
+  display: inline-flex;
+}
+.meaning__ways .button[aria-pressed='true'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.meaning__ways .button[aria-pressed='true']) {
+  color: var(--ink);
+}
+.fillbutton {
+  margin-left: auto;
+}
+.meaning__search {
+  position: relative;
+  flex: 1;
+  min-width: 160px;
+}
+.meaning__search .input {
+  width: 100%;
+}
+.meaning__found {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--rule);
+  background: var(--surface);
+}
+.meaning__found button {
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  color: var(--print);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.meaning__found button:hover,
+.meaning__found button:focus-visible {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.meaning__found button:hover, .meaning__found button:focus-visible) {
+  color: var(--ink);
+}
+.meaning__by {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.meaning__by .input {
+  width: auto;
+}
+.graph__canvasWrap[data-box-mode='true'] .graph__canvas {
+  cursor: crosshair;
+}
+.meaning__waiting {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  margin: 0;
+  color: var(--ivory);
+  pointer-events: none;
+}
+.meaning__legend {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  width: fit-content;
+  padding: 6px 10px;
+  background: var(--tag);
+  color: var(--ivory);
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.meaning__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.meaning__dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.meaning .lessonmap__basket {
+  bottom: 60px;
+}
+.meaning__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.meaning__head h4 {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.meaning__nearest {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.meaning__nearest button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--print);
+  font: inherit;
+  text-align: left;
+}
+.meaning__nearest span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.graph__code {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 34vh;
+  overflow: auto;
+}
+.graph__code code {
+  overflow-wrap: anywhere;
+}
+/* ---- the sky the two lesson maps lie on (the user's pins 19 and 20): the same frame as the knowledge graph's ---- */
+.lessonmap__stage {
+  border: 0;
+  border-radius: 12px;
+  background: var(--graph-sky-deep);
+}
+.lessonmap__time {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.lessonmap__time input {
+  flex: 1;
+  min-width: 60px;
+}
+.lessonmap__time .board__small {
+  min-width: 76px;
+  font-variant-numeric: tabular-nums;
+}
+.lessonmap__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 24px;
+  color: var(--ivory);
+  text-align: center;
+  pointer-events: none;
+}
+.lessonmap__stage .lessonmap__basket {
+  bottom: 60px;
+}
+.lessonmap__sign {
+  flex: none;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--gold) 24%, transparent);
+}
+.lessonmap__sign[data-sign='bridge'] {
+  width: 20px;
+  height: 8px;
+  border-width: 2.5px 0 0;
+  border-radius: 50% 50% 0 0;
+  background: none;
+}
+.lessonmap__sign[data-sign='near'] {
+  width: 20px;
+  height: 0;
+  border-width: 1px 0 0;
+  border-color: var(--ivory);
+  border-radius: 0;
+  background: none;
+}
+.lessonmap__sign[data-sign='fog'] {
+  border: 0;
+  background: radial-gradient(var(--graph-wiki), transparent 72%);
+}

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <g id="body" fill="var(--accent)" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.1L13.9 8L8 13.9L2.1 8Z"/></g>
+  <g id="detail" fill="currentColor"><path d="M7 5H9L8.7 9H7.3Z"/><circle cx="8" cy="10.8" r="1"/></g>
+</svg>

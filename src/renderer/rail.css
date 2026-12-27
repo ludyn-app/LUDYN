@@ -1,0 +1,276 @@
+/* The left rail and the 44 px top bar (the street-sticker look). Sizes: the rail 80 px, an item 68 px wide and at
+   least 50 px high (44 px with 11 px words under a 640 px window), 2 px apart; the top bar 44 px. Colours only from
+   tokens.css. Loaded after look.css. */
+
+.masthead {
+  height: 44px;
+  min-height: 44px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* The connection: a dot only while all is well; words when it is not. Readers still say it. */
+.connection[data-state='live'] .connection__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.shell__body {
+  grid-template-columns: 80px auto minmax(0, 1fr);
+}
+
+.shell__body.shell__body--wide {
+  grid-template-columns: 80px minmax(0, 1fr);
+}
+
+.rail {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  background: var(--petrol);
+  background-image: radial-gradient(color-mix(in srgb, var(--gold) 22%, transparent) 1.2px, transparent 1.6px);
+  background-size: 12px 12px;
+  border-right: 2px solid var(--rule);
+}
+
+.rail__part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 0;
+}
+
+.rail__part--project {
+  flex: 1;
+  overflow: hidden;
+}
+
+.rail__part--across {
+  flex: none;
+  padding-top: 8px;
+  border-top: 1.5px solid color-mix(in srgb, var(--ivory) 30%, transparent);
+}
+
+.rail__item {
+  position: relative;
+  flex: none;
+  width: 68px;
+  min-height: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 4px 2px;
+  border: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ivory);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.rail__item:hover {
+  background: color-mix(in srgb, var(--ivory) 12%, transparent);
+}
+
+.rail__item[aria-current='page'] {
+  background: var(--gold);
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.rail__item:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* The sticker turns a little (±4°, alternately); the words under it stay upright. Pressing shrinks only the art and the
+   words, never the place you can press. */
+.rail__art {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 120ms ease-out;
+}
+
+/* The sticker art carries room for its shadow around it: scaled to the box, so it never covers the words. */
+.rail__art .sticker__art {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+.rail__label {
+  max-width: 64px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: transform 120ms ease-out;
+}
+
+.rail__item:active .rail__art,
+.rail__item:active .rail__label {
+  transform: scale(0.92);
+}
+
+html[data-motion='off'] .rail__art,
+html[data-motion='off'] .rail__label {
+  transition: none;
+}
+
+html[data-motion='off'] .rail__item:active .rail__art {
+  transform: rotate(var(--tilt, 0deg));
+}
+
+html[data-motion='off'] .rail__item:active .rail__label {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail__art,
+  .rail__label {
+    transition: none;
+  }
+}
+
+/* 更多 is an item like the others, with its sticker */
+.rail__item--more {
+  justify-content: flex-start;
+}
+
+.rail__more {
+  position: relative;
+}
+
+.rail__menu {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 0;
+  z-index: 40;
+  display: grid;
+  min-width: 140px;
+  padding: 4px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.rail__menu button {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--print);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* A low window (860×540): each item 44 px, the words 11 px, still there; a name on two lines (English) makes its item
+   higher, never drawn over the next one. Switched by the rail's own state, which waits while a mouse button is held,
+   not by a media query that would move things under it. */
+.rail[data-low='true'] .rail__item {
+  min-height: 44px;
+  font-size: 11px;
+  line-height: 13px;
+  padding: 1px 2px;
+  gap: 0;
+}
+
+.rail[data-low='true'] .rail__art {
+  height: 26px;
+}
+
+/* The side panels (My Desk, the drawer, a lesson) start under the 44 px top bar. */
+.sidepanel {
+  top: 44px;
+}
+
+/* ---- the pages when the rail leaves less room (under 640 px of content, one column at a time). The content is the
+   window less the rail (80) and the crew column (240): under a 1000 px window it is under 680 px. */
+@media (max-width: 999px) {
+  /* Settings: the tabs go above the panel in a wrapping row, so the panel and its scope chooser get the whole width. */
+  .settings__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .settings__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .settings__scope {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* A licence like "MIT OR Apache-2.0" stays on one line; the table scrolls sideways inside its own box if it must. */
+  .about__table td:nth-child(3),
+  .about__table th:nth-child(3) {
+    white-space: nowrap;
+  }
+
+  /* A page title (the Quest Log) stays on one line; what is beside it wraps instead. */
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .toolbar__title {
+    white-space: nowrap;
+  }
+
+  /* The Shelf with a lesson open: the lesson takes the content area as a page of its own (closing it brings the Shelf
+     back), instead of leaving the Shelf a sliver beside it. */
+  .shelf[data-panel-open='true'] {
+    padding-right: 16px;
+  }
+
+  .shelf[data-panel-open='true'] > :not(.sidepanel) {
+    visibility: hidden;
+  }
+
+  .shelf .sidepanel.bench__panel {
+    left: 320px;
+    width: auto;
+  }
+}
+
+/* My Desk's count on the rail: a vermilion dot at the sticker's top right. */
+.rail__count {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--vermilion);
+  color: var(--ivory);
+  border: 2px solid var(--ink);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 14px;
+  text-align: center;
+}
+
+/* How many quests are under way: ink, since vermilion is only for what needs the user. */
+.rail__item[data-page='quests'] .rail__count {
+  background: var(--tag);
+  color: var(--ivory);
+  border-color: var(--ivory);
+}

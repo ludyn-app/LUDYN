@@ -1,0 +1,204 @@
+/* The opening. The first click sends it away and goes no further. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  transition: opacity 0.25s linear;
+}
+.splash[data-leaving='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/*
+ * The book domino on the brand logo, laid out as the kit's stacked reverse logo (Splash.tsx). Times count from the
+ * opening showing. Each turn is written as "to the pivot, turn, back", so its pivot is in the piece's own units
+ * whatever the SVG's scale. The pixels are on screen: the logo is 172 px wide (420 units), so a book unit is 172 / 420
+ * × 0.86 px and a letter unit 172 / 420 × 0.685 px.
+ */
+.splash__logo {
+  --book: calc(420 / 172 / 0.86);
+  --letter: calc(420 / 172 / 0.6850393700787402);
+  display: block;
+  width: 172px;
+  height: calc(172px * 430 / 420);
+  overflow: visible;
+  /* Once the last letter is down, the whole grows to 103 % (Splash.tsx sets when and how long, from the animation's own
+     numbers). */
+  animation: splash-grow cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.splash__rise,
+.splash__book,
+.splash__letter {
+  transform-origin: 0 0;
+}
+/* 1: the three books float up in turn: from 18 px below, clear, to their place (fast, then slow). */
+.splash__rise {
+  animation: splash-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.splash__rise--1 {
+  animation-delay: 0.05s;
+}
+.splash__rise--2 {
+  animation-delay: 0.13s;
+}
+.splash__rise--3 {
+  animation-delay: 0.21s;
+}
+/* 3: the first two are knocked and sway left about their bottom left corners. */
+.splash__book--1 {
+  --px: 0px;
+  --py: 303px;
+  animation: splash-sway-1 0.7s 1s ease-out both;
+}
+.splash__book--2 {
+  --px: 102px;
+  --py: 303px;
+  animation: splash-sway-2 0.6s 0.93s ease-out both;
+}
+/* 2: the vermilion one falls like a domino about the middle of its bottom edge: upright, gathering speed, a little past, back. */
+.splash__book--3 {
+  --px: 311.412px;
+  --py: 303px;
+  animation: splash-fall 1s 0.62s both;
+}
+/* 4 is left out (no glow). */
+/* 5: the letters drop one by one (Splash.tsx sets 1.30 s + 0.07 s each, 0.6 s), past their place and back, to their own lean. */
+.splash__letter {
+  animation: splash-drop both;
+}
+
+/* The room is kept, so nothing jumps when it comes. */
+.splash__slow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 40px;
+  margin-top: 10px;
+  color: var(--terminal-text);
+  font-size: 13px;
+}
+.splash__bar {
+  width: 220px;
+  height: 4px;
+  margin-top: 6px;
+  background: color-mix(in srgb, var(--ivory) 20%, transparent);
+}
+.splash__bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.splash__bar i) {
+  color: var(--ink);
+}
+
+@keyframes splash-rise {
+  from {
+    opacity: 0;
+    transform: translate(0, calc(18px * var(--book)));
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+/* Upright is the logo's lean (−12°) plus 12°; past it by 3.5°, back 1.2° and 0.6°. It falls with gravity: slow, then fast. */
+@keyframes splash-fall {
+  0% {
+    transform: translate(var(--px), var(--py)) rotate(12deg) translate(calc(-1 * var(--px)), calc(-1 * var(--py)));
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  31% {
+    transform: translate(var(--px), var(--py)) rotate(-3.5deg) translate(calc(-1 * var(--px)), calc(-1 * var(--py)));
+    animation-timing-function: ease-out;
+  }
+  52% {
+    transform: translate(var(--px), var(--py)) rotate(1.2deg) translate(calc(-1 * var(--px)), calc(-1 * var(--py)));
+    animation-timing-function: ease-in-out;
+  }
+  74% {
+    transform: translate(var(--px), var(--py)) rotate(-0.6deg) translate(calc(-1 * var(--px)), calc(-1 * var(--py)));
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: translate(var(--px), var(--py)) rotate(0deg) translate(calc(-1 * var(--px)), calc(-1 * var(--py)));
+  }
+}
+@keyframes splash-sway-2 {
+  0%,
+  100% {
+    transform: translate(var(--px), var(--py)) rotate(0deg) translate(calc(-1 * var(--px)), calc(-1 * var(--py)));
+  }
+  35% {
+    transform: translate(var(--px), var(--py)) rotate(-4deg) translate(calc(-1 * var(--px)), calc(-1 * var(--py)));
+  }
+  70% {
+    transform: translate(var(--px), var(--py)) rotate(1deg) translate(calc(-1 * var(--px)), calc(-1 * var(--py)));
+  }
+}
+@keyframes splash-sway-1 {
+  0%,
+  100% {
+    transform: translate(var(--px), var(--py)) rotate(0deg) translate(calc(-1 * var(--px)), calc(-1 * var(--py)));
+  }
+  30% {
+    transform: translate(var(--px), var(--py)) rotate(-7deg) translate(calc(-1 * var(--px)), calc(-1 * var(--py)));
+  }
+  60% {
+    transform: translate(var(--px), var(--py)) rotate(1.5deg) translate(calc(-1 * var(--px)), calc(-1 * var(--py)));
+  }
+  80% {
+    transform: translate(var(--px), var(--py)) rotate(-0.5deg) translate(calc(-1 * var(--px)), calc(-1 * var(--py)));
+  }
+}
+/* From 34 px above, leaning 14° left, clear; 3 px past and 6° right; up 2 px and −3°; 1°; in place. */
+@keyframes splash-drop {
+  0% {
+    opacity: 0;
+    transform: translate(0, calc(-34px * var(--letter))) translate(var(--cx), var(--cy)) rotate(-14deg) translate(calc(-1 * var(--cx)), calc(-1 * var(--cy)));
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(0, calc(3px * var(--letter))) translate(var(--cx), var(--cy)) rotate(6deg) translate(calc(-1 * var(--cx)), calc(-1 * var(--cy)));
+    animation-timing-function: ease-out;
+  }
+  68% {
+    transform: translate(0, calc(-2px * var(--letter))) translate(var(--cx), var(--cy)) rotate(-3deg) translate(calc(-1 * var(--cx)), calc(-1 * var(--cy)));
+    animation-timing-function: ease-in-out;
+  }
+  84% {
+    transform: translate(0, 0) translate(var(--cx), var(--cy)) rotate(1deg) translate(calc(-1 * var(--cx)), calc(-1 * var(--cy)));
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) translate(var(--cx), var(--cy)) rotate(0deg) translate(calc(-1 * var(--cx)), calc(-1 * var(--cy)));
+  }
+}
+@keyframes splash-grow {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.03);
+  }
+}
+
+/* Reduced motion: no movement at all; the finished logo from the first frame. */
+@media (prefers-reduced-motion: reduce) {
+  .splash__logo,
+  .splash__logo * {
+    animation: none !important;
+  }
+}
+:root[data-motion='off'] .splash__logo,
+:root[data-motion='off'] .splash__logo * {
+  animation: none !important;
+}

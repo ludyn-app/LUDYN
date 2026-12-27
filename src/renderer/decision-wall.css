@@ -1,0 +1,314 @@
+/* The decision wall on the bookshelf (DecisionWall.tsx). Colours only from tokens.css. */
+
+.wall {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  position: relative;
+  min-height: 0;
+}
+.wall[data-narrow='true'] {
+  flex-direction: column;
+  align-items: stretch;
+}
+.wall__filters {
+  flex: none;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  color: var(--text);
+  border: 3px solid var(--rule);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 12px;
+  position: sticky;
+  top: 0;
+}
+.wall__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.wall__field .input {
+  flex: none;
+  font-weight: 400;
+}
+.wall__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.wall__chip {
+  border: 2px solid var(--rule);
+  background: var(--surface);
+  color: var(--text);
+  padding: 2px 8px;
+  font: inherit;
+  font-weight: 400;
+  cursor: pointer;
+}
+.wall__chip[aria-pressed='true'] {
+  background: var(--gold);
+  font-weight: 700;
+}
+:where(:root[data-theme='dark']) :is(.wall__chip[aria-pressed='true']) {
+  color: var(--ink);
+}
+.wall__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.wall__board {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wall__count {
+  margin: 0;
+  align-self: flex-end;
+  color: var(--muted);
+  font-weight: 700;
+}
+.wall__bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.wall__barFind {
+  flex: 1;
+  min-width: 0;
+}
+.wall__month {
+  margin: 8px 0 4px;
+  font-size: 14px;
+  color: var(--muted);
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 2px;
+}
+.wall__entry {
+  position: relative;
+  background: var(--surface);
+  color: var(--text);
+  border: 3px solid var(--rule);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 12px 100px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wall__entry[data-hit='true'] {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.wall__entry[data-gone='true'] .wall__question {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+/* The stamp has words on it, not only a colour. */
+.wall__seal {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: 3px solid var(--alert-text);
+  color: var(--alert-text);
+  font-weight: 800;
+  padding: 2px 8px;
+  transform: rotate(-6deg);
+  background: var(--surface);
+}
+.wall__seal[data-seal='drop'] {
+  border-color: var(--muted);
+  color: var(--muted);
+  border-style: dashed;
+}
+.wall__question {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.wall__pick {
+  margin: 0;
+  font-size: 17px;
+}
+.wall__pick small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.wall__none {
+  color: var(--muted);
+  font-size: 14px;
+}
+.wall__meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.wall__meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.wall__from {
+  border: 2px solid var(--rule);
+  color: var(--text);
+  padding: 0 6px;
+  font-weight: 700;
+}
+.wall__from[data-from='table'] {
+  background: var(--warm-soft);
+}
+.wall__face {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--rule);
+}
+.wall__over {
+  margin: 0;
+  font-size: 12px;
+  background: var(--page);
+  border-left: 3px solid var(--rule);
+  padding: 4px 8px;
+}
+.wall__options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wall__options li {
+  border-left: 4px solid var(--line);
+  /* Measured 500 (inherited) beside the chosen one's 700: too close to tell apart. */
+  font-weight: 400;
+  padding: 2px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+/* The chosen one: a vermilion line and bold, not the colour alone. */
+.wall__options li[data-on='true'] {
+  border-left-color: var(--alert);
+  font-weight: 700;
+}
+.wall__by {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.wall__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+}
+.wall__link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.wall__link:disabled {
+  color: var(--muted);
+  cursor: default;
+  text-decoration: none;
+}
+.wall__gone {
+  color: var(--muted);
+  font-size: 12px;
+}
+.wall__empty {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 3px dashed var(--edge);
+  padding: 20px;
+}
+.wall__veil {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+  z-index: 40;
+  display: flex;
+}
+.wall__filters--drawer {
+  position: static;
+  width: min(300px, 86vw);
+  height: 100%;
+  overflow-y: auto;
+  box-shadow: none;
+  border-width: 0 3px 0 0;
+}
+.wall__dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wall__old {
+  margin: 0;
+  background: var(--page);
+  border-left: 3px solid var(--rule);
+  padding: 6px 10px;
+}
+.wall__dialogButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.wall__toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--tag);
+  color: var(--surface);
+  padding: 8px 14px;
+  margin: 0;
+  z-index: 41;
+  animation: wall-toast 4s forwards;
+}
+@keyframes wall-toast {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall__toast {
+    animation-duration: 4s;
+    animation-timing-function: steps(1, end);
+  }
+}
+/* Stamped by LUDYN under YOLO: mint with words on it, unlike the user's vermilion stamp. */
+.wall__seal--yolo {
+  border-color: var(--petrol);
+  background: var(--mint);
+  color: var(--ink);
+}
+.wall__yolo {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}

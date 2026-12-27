@@ -1,0 +1,100 @@
+/* Resizable panels: each page's side column takes its drawn width from --panel-w (set by PanelColumn.tsx on the
+   container, marked data-panelcol). When the two do not fit, the container has data-stacked and shows one column: the
+   columns' own width decides, not the window's. The settings and the run sheet keep their own narrow rule (by window
+   width) as well, which comes first. */
+
+.git__body[data-panelcol],
+.wiki[data-panelcol] {
+  grid-template-columns: var(--panel-w) minmax(0, 1fr);
+}
+.tree__body[data-panelcol],
+.sysmap__body[data-panelcol] {
+  grid-template-columns: minmax(0, 1fr) var(--panel-w);
+}
+.tree__body[data-panelcol] {
+  grid-template-rows: minmax(0, 1fr);
+}
+.sysmap__body[data-panelcol] > .sysmap__side:not(.sysmap__side--slim) {
+  width: auto;
+}
+.graph__stage[data-panelcol] > .graph__detail {
+  flex: 0 0 var(--panel-w);
+}
+@media (min-width: 1000px) {
+  .settings__body[data-panelcol] {
+    grid-template-columns: var(--panel-w) minmax(0, 1fr);
+  }
+}
+@media (min-width: 1280px) {
+  .runsheet__body[data-panelcol] {
+    grid-template-columns: var(--panel-w) minmax(0, 1fr);
+  }
+}
+.questlog__body[data-panelcol]:has(.questlog__detail) {
+  grid-template-columns: minmax(0, 1fr) var(--panel-w);
+}
+
+/* One column: no room for both. */
+.git__body[data-stacked],
+.wiki[data-stacked],
+.sysmap__body[data-panelcol][data-stacked],
+.settings__body[data-stacked],
+.runsheet__body[data-stacked],
+.questlog__body[data-stacked]:has(.questlog__detail) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.tree__body[data-stacked] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(220px, 1fr) auto;
+}
+.sysmap__body[data-panelcol][data-stacked] {
+  grid-template-rows: minmax(220px, 1fr) auto;
+}
+.sysmap__body[data-panelcol][data-stacked] > .sysmap__side {
+  max-height: 45vh;
+}
+.graph__stage[data-stacked] {
+  flex-direction: column;
+}
+.graph__stage[data-stacked] > .graph__canvasWrap,
+.graph__stage[data-stacked] > .graph__detail {
+  flex: none;
+  width: auto;
+}
+/* The quest log: an open quest takes the page; closing it brings the list back. */
+.questlog__body[data-stacked]:has(.questlog__detail) > :not(.questlog__detail) {
+  display: none;
+}
+/* The Bench: every pile one width; 一口氣說's two columns. */
+.bench__piles[data-panelcol] > .bench__pile {
+  flex-basis: var(--panel-w);
+}
+.intake__columns[data-panelcol] {
+  grid-template-columns: var(--panel-w) minmax(0, 1fr);
+}
+/* 美術參考's columns: they have a 12px margin of their own, so the splitter moves over it to the column's edge; the style
+   book's column is put last by its order, and its splitter goes with it; under 1100px they lie over each other (art.css). */
+.planart > .sideedge {
+  left: 12px;
+}
+.planart > .sideedge:has(+ .sbside) {
+  order: 2;
+}
+@media (max-width: 1099px) {
+  .planart > .sideedge {
+    display: none;
+  }
+}
+/* The system maps: the list of maps beside the map, or above it when the map would be left under 400 px (at 860 it was
+   left 26 px and nothing on it could be clicked). */
+.wiki[data-testid='system-maps'] {
+  display: flex;
+  flex-wrap: wrap;
+}
+.wiki[data-testid='system-maps'] > .wiki__pages {
+  flex: 0 1 240px;
+}
+.wiki[data-testid='system-maps'] > :not(.wiki__pages) {
+  flex: 1 1 400px;
+  min-width: 0;
+}

@@ -1,0 +1,628 @@
+/* "I'm away for a while" (Away.tsx). Colours only from tokens.css. */
+
+/* The top bar: left of Stop all; gold while away or when the time ran out, ivory otherwise. */
+.awaychip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border: 2px solid var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 900;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.awaychip--off {
+  background: var(--paper);
+  color: var(--print);
+}
+.awaychip i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+/* The setup: the box scrolls when the window is short, its buttons stay below. */
+.dialog.away {
+  width: min(600px, calc(100vw - 32px));
+  max-height: calc(100vh - 24px);
+  display: flex;
+  flex-direction: column;
+}
+.away__scroll {
+  overflow-y: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.away__h {
+  margin: 6px 0 0;
+  font-size: 13px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.away__h small {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 12px;
+}
+.away__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.away__chip {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1.5px solid var(--rule);
+  background: var(--surface);
+  color: var(--print);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.away__chip[aria-pressed='true'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.away__chip[aria-pressed='true']) {
+  color: var(--ink);
+}
+.away__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.away__can {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.away__can ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.away__can b {
+  font-size: 12px;
+}
+.away__can .away__limit {
+  display: inline-block;
+  height: 28px;
+  width: 64px;
+  min-width: 64px;
+  padding: 0 4px;
+  margin: 0 4px;
+  vertical-align: middle;
+}
+.away__quiet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+.away__quiet--members {
+  border-top: 1.5px solid var(--line);
+  padding-top: 4px;
+}
+.away__quiet label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 28px;
+  font-size: 13px;
+}
+.away__quiet small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+.away__note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+@media (max-width: 700px) {
+  .away__can,
+  .away__quiet {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* On top of My desk while away, or when the time ran out. */
+.awaycard {
+  margin: 0 0 10px;
+  background: var(--paper);
+  color: var(--print);
+  border: 2.5px solid var(--rule);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.awaycard h3 {
+  margin: 0;
+  font-size: 14px;
+}
+.awaycard p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.awaycard__row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.awaycard__row small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* The report. */
+.dialog.awayreport {
+  width: min(900px, calc(100vw - 28px));
+  max-height: calc(100vh - 20px);
+  display: flex;
+  flex-direction: column;
+}
+.awayreport__foot {
+  flex: none;
+  align-items: center;
+}
+.awayreport__foot > .away__note {
+  flex: 1 1 auto;
+  margin-right: auto;
+}
+.awayreport__span {
+  margin: -6px 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.awayreport__sum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.awayreport__sum > span {
+  font-size: 12px;
+  font-weight: 900;
+  padding: 3px 10px;
+  border: 2px solid var(--rule);
+  background: var(--surface);
+}
+.awayreport__sec {
+  margin-bottom: 10px;
+}
+.awayreport__sec h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.awayreport__sec h3 small {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 12px;
+}
+.awayreport__sec ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.awayline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  border: 0;
+  border-bottom: 1.5px solid var(--line);
+  background: none;
+  text-align: left;
+  padding: 4px;
+  color: var(--print);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.awayline:hover {
+  background: var(--surface);
+}
+.awayline__urgency {
+  flex: none;
+  min-width: 38px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 1px 7px;
+  border: 1.5px solid var(--rule);
+  background: var(--surface);
+}
+.awayline__urgency[data-urgency='3'] {
+  background: var(--vermilion);
+  color: var(--ivory);
+}
+.awayline__urgency[data-urgency='2'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.awayline__urgency[data-urgency='2']) {
+  color: var(--ink);
+}
+.awayline__text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.awayline__gone {
+  margin-left: 8px;
+  color: var(--muted);
+}
+.awayline[data-gone='true'] .awayline__text {
+  color: var(--muted);
+}
+/* Kind and time keep to the right, also narrow. */
+.awayline__kind {
+  flex: none;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border: 1.5px solid var(--edge);
+}
+.awayline__at {
+  flex: none;
+  min-width: 40px;
+  text-align: right;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* The top bar's step 3: off, a moon drawn in CSS (a circle and its shadow, no picture file) in a 26 px square;
+   away, the short words. */
+.awaychip[data-short='true'] {
+  padding: 0 8px;
+}
+.awaychip--off[data-short='true'] {
+  width: 26px;
+  justify-content: center;
+  padding: 0;
+}
+.awaychip__moon {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset -4px -2px 0 0 var(--ink);
+  transform: rotate(-20deg);
+}
+
+/* ---- the setup without boxes to tick: a ticket, stickers that change trays, faces --------- */
+.dialog.away {
+  width: min(720px, calc(100vw - 32px));
+}
+.away__scroll {
+  gap: 10px;
+  padding: 2px 8px 10px 2px;
+}
+.away__h {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 900;
+}
+.awayticket {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  border: var(--gf-big);
+  background: var(--petrol);
+  background-image: radial-gradient(color-mix(in srgb, var(--gold) 45%, transparent) 1.2px, transparent 1.7px);
+  background-size: 22px 22px;
+  box-shadow: var(--gf-big-shadow);
+  color: var(--ivory);
+}
+.awayticket__moon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: inset -10px -5px 0 0 var(--gold);
+  transform: rotate(-20deg);
+}
+.awayticket__time {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.awayticket__time small {
+  font-size: 12px;
+  font-weight: 700;
+}
+.awayticket__time b {
+  font-size: 30px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.awayticket__time:last-child b {
+  color: var(--gold);
+}
+.awayticket__path {
+  flex: 1;
+  min-width: 20px;
+  height: 0;
+  border-top: 3px dashed color-mix(in srgb, var(--ivory) 60%, transparent);
+}
+.away .away__lengths {
+  gap: 10px;
+}
+.away .away__chip {
+  flex: 1 1 92px;
+  min-height: 44px;
+  border: var(--gf-ctl);
+  background: var(--paper);
+  box-shadow: var(--gf-ctl-shadow);
+  font-size: 15px;
+  font-weight: 900;
+  transition: transform 160ms cubic-bezier(0.3, 1.7, 0.45, 1);
+}
+.away .away__chip:hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+.away .away__chip:active {
+  transform: translate(2px, 2px);
+}
+.away .away__chip[aria-pressed='true'] {
+  background: var(--gold);
+  transform: rotate(-2deg) scale(1.03);
+}
+.away .away__time {
+  flex: 1 1 100%;
+  font-weight: 700;
+}
+.away .away__can {
+  gap: 16px;
+  margin-top: 6px;
+}
+.away__note3 {
+  padding: 10px 14px 12px;
+  border: var(--gf-ctl);
+  background: color-mix(in srgb, var(--mint) 26%, var(--paper));
+  box-shadow: var(--gf-ctl-shadow);
+}
+.away__note3[data-kind='never'] {
+  background: color-mix(in srgb, var(--coral) 24%, var(--paper));
+}
+.away__note3 > b {
+  font-size: 14px;
+  font-weight: 900;
+}
+.away__note3 ul {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  display: grid;
+  gap: 6px;
+}
+.away__note3 li {
+  position: relative;
+  padding-left: 24px;
+}
+.away__note3 li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 16px;
+  height: 14px;
+  background: var(--print);
+  clip-path: polygon(8% 56%, 24% 44%, 40% 64%, 84% 6%, 100% 18%, 44% 96%);
+}
+.away__note3[data-kind='never'] li::before {
+  width: 13px;
+  height: 13px;
+  background: var(--alert-text);
+  clip-path: polygon(18% 0, 50% 32%, 82% 0, 100% 18%, 68% 50%, 100% 82%, 82% 100%, 50% 68%, 18% 100%, 0 82%, 32% 50%, 0 18%);
+}
+.away__stepper {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 6px;
+  vertical-align: middle;
+  border: var(--gf-ctl);
+  background: var(--paper);
+}
+.away__stepper button {
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: var(--gold);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+}
+.away__stepper button:disabled {
+  background: var(--page-deep);
+  color: var(--muted);
+  cursor: default;
+}
+.away__stepper output {
+  min-width: 34px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 900;
+  animation: away-drop 220ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.away__trays {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.away__tray {
+  min-height: 92px;
+  padding: 8px 12px 14px;
+  border: var(--gf-ctl);
+  background: var(--page-deep);
+  box-shadow: inset 0 5px 0 color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.away__tray[data-held='true'] {
+  background: var(--petrol);
+  background-image: radial-gradient(color-mix(in srgb, var(--gold) 40%, transparent) 1px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+.away__tray h4 {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  font-weight: 900;
+}
+.away__tray[data-held='true'] h4 {
+  color: var(--ivory);
+}
+.away__stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.away__sticker {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 2px solid var(--ink);
+  background: var(--gold);
+  box-shadow: 2px 3px 0 var(--ink);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  rotate: -2deg;
+  animation: away-drop 280ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition: transform 140ms cubic-bezier(0.3, 1.7, 0.45, 1);
+}
+.away__sticker:nth-child(even) {
+  rotate: 2deg;
+}
+.away__sticker[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--mint) 45%, var(--ivory));
+}
+.away__sticker:hover {
+  transform: translate(-1px, -2px);
+}
+.away__sticker:active {
+  transform: translate(2px, 3px);
+  box-shadow: none;
+}
+.away__crew {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 12px;
+}
+.away__project {
+  flex: 1 0 100%;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.away__who {
+  width: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--print);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.away__face {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  box-sizing: border-box;
+  border: 2px solid var(--rule);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--gold) 45%, var(--paper));
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 160ms cubic-bezier(0.3, 1.7, 0.45, 1);
+}
+.away__face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: contain;
+}
+.away__face i {
+  position: absolute;
+  right: -7px;
+  bottom: -5px;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 34%, var(--petrol) 0 6px, transparent 6.5px), radial-gradient(circle at 50% 50%, var(--gold) 0 7px, transparent 7.5px), var(--petrol);
+  transform: scale(0) rotate(-90deg);
+  transition: transform 260ms cubic-bezier(0.3, 1.7, 0.45, 1);
+}
+.away__who:hover .away__face {
+  transform: rotate(-4deg) scale(1.05);
+}
+.away__who[aria-pressed='true'] .away__face {
+  background: var(--petrol);
+}
+.away__who[aria-pressed='true'] .away__face img {
+  filter: saturate(0.35) brightness(0.75);
+}
+.away__who[aria-pressed='true'] .away__face i {
+  transform: none;
+}
+.away :is(.away__chip, .away__sticker, .away__who, .away__stepper button):focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 2px;
+}
+@keyframes away-drop {
+  0% {
+    transform: translateY(-9px) scale(1.12);
+    opacity: 0.4;
+  }
+}
+html[data-motion='off'] .away :is(.away__chip, .away__sticker, .away__face, .away__face i, .away__stepper output) {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .away :is(.away__chip, .away__sticker, .away__face, .away__face i, .away__stepper output) {
+    animation: none;
+    transition: none;
+  }
+}
+@media (max-width: 700px) {
+  .away__trays {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,25 @@
+# The phone mailbox Worker (cloud/mailbox). Deployed by hand, never by a script. Nothing here is a secret. PROXY_KEY,
+# if ever needed, is set with `wrangler secret put PROXY_KEY`, never written here.
+name = "ludyn-mailbox"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+# No workers.dev address or preview addresses: the mailbox is reached only at the user's own domain.
+workers_dev = false
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "BOXES"
+class_name = "MailboxBox"
+
+[[durable_objects.bindings]]
+name = "GATE"
+class_name = "MailboxGate"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MailboxBox", "MailboxGate"]
+
+[observability]
+# Cloudflare's request logs would keep addresses and paths (box ids). Off: a log would keep where each request
+# came from.
+enabled = false

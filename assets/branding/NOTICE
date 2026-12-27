@@ -1,0 +1,17 @@
+The name "LUDYN" and LUDYN's logos
+==================================
+
+Copyright (c) 2026 The LUDYN authors. All rights reserved.
+
+LUDYN's program is under the MIT License (LICENSE). The name "LUDYN" and LUDYN's logos are not: the MIT License gives
+no right to them. The logos are the files in these folders:
+
+- assets/branding/
+- resources/browser-extension/icons/
+- mobile/assets/ (the phone app's icon, made from assets/branding/icon.png)
+
+You may change LUDYN and pass your version on, as the MIT License says. A changed version must have another name and may
+not use LUDYN's logos. You may say in words that it is based on LUDYN.
+
+LUDYN 的程式用 MIT 授權，但「LUDYN」這個名稱和 LUDYN 的標誌（上面三個資料夾裡的檔案）不在內，保留所有權利。
+你可以修改 LUDYN，也可以散布改過的版本；改過的版本要換名稱，不可以叫 LUDYN，也不可以使用 LUDYN 的標誌。可以用文字說明它是從 LUDYN 改來的。

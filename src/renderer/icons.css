@@ -1,0 +1,30 @@
+/* The drawn icons (icons.tsx). In front of words they sit on the text's middle with a small gap; alone they are centred. */
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -0.2em;
+  line-height: 0;
+}
+.icon > svg {
+  display: block;
+}
+.icon--lead {
+  margin-right: 5px;
+}
+.icon--tail {
+  margin-left: 5px;
+}
+.icon--solo {
+  vertical-align: middle;
+}
+/* The small marks before a number (time, cost, context, model): a little quieter than the number. */
+.icon--badge {
+  margin-right: 3px;
+  opacity: 0.85;
+  vertical-align: -0.15em;
+}
+.stamp__dot .icon {
+  --accent: var(--alert);
+}

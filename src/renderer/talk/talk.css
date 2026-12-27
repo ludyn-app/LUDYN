@@ -1,0 +1,995 @@
+/* The conversation page and what is on hand. The bubbles are the messenger's (outside/outside.css); this file only adds
+   what a member's conversation needs. Colours from tokens.css; the six kinds of the context have their own, checked for
+   both looks (light on --paper, dark on its own paper). */
+:root {
+  --ctx-mine: #b8860b;
+  --ctx-member: #1f9a7d;
+  --ctx-file: #8a5cc2;
+  --ctx-output: #d9472b;
+  --ctx-tool: #2a78d6;
+  --ctx-brief: #c2528f;
+}
+:root[data-theme='dark'] {
+  --ctx-mine: #c98a1c;
+  --ctx-member: #2c9c82;
+  --ctx-file: #9a78d4;
+  --ctx-output: #e0603f;
+  --ctx-tool: #4a8fe0;
+  --ctx-brief: #cf5f96;
+}
+
+/* ---- the three pages ---- */
+.sheet__pages {
+  display: inline-flex;
+  flex: none;
+  border: 2px solid var(--rule);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.sheet__pages button {
+  padding: 3px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--print);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.sheet__pages button:hover {
+  background: color-mix(in srgb, var(--gold) 30%, transparent);
+}
+.sheet__pages button[aria-selected='true'] {
+  background: var(--gold);
+  color: var(--ink);
+}
+.sheet__pages button:focus-visible {
+  outline: 2px solid var(--print);
+  outline-offset: -4px;
+  border-radius: 999px;
+}
+.sheet__head > .sheet__stamp {
+  white-space: nowrap;
+  margin-left: auto;
+}
+.sheet__head > .sheet__tab--strip {
+  order: 1;
+  flex: 1;
+}
+.sheet:has(> .sheet__page) {
+  container: sheet / inline-size;
+}
+@container sheet (max-width: 360px) {
+  .sheet__pages button {
+    padding: 3px 9px;
+    font-size: 12px;
+  }
+}
+.sheet__page {
+  container: talk / inline-size;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* The member's column, for what is measured by its height. */
+.pane__work {
+  container: column / size;
+  gap: 8px;
+}
+.pane__body[data-carry-narrow='true'][data-carry-shown='true'] > .pane__work {
+  container-type: normal;
+}
+/* The slips of all the pages, above the message box; the page above keeps enough to read what was asked about. Longer
+   than its share it scrolls, its buttons always in sight. */
+.sheet__dock {
+  flex: 0 0 auto;
+  max-height: 38.5cqh;
+  box-sizing: border-box;
+  overflow-y: auto;
+  /* What is written stays above the row of buttons, which keeps to the bottom. */
+  scroll-padding-bottom: 60px;
+  padding: 5px 12px 0;
+  border-top: 2px solid var(--rule);
+  background: var(--page);
+}
+/* Room under the last one, as part of it: what stays at the bottom while scrolling then sits on the edge itself. */
+.dockslip:last-child {
+  padding-bottom: 5px;
+}
+.dockslip + .dockslip {
+  margin-top: 5px;
+}
+/* The buttons stand at the right end: the line about holding comes on the button's left, so the button stays under the
+   pointer when the line shows and when it goes (it goes the moment the button is pressed again). */
+.dockslip__body .hold {
+  flex-direction: row-reverse;
+}
+.dockslip__body:focus {
+  outline: none;
+}
+.dockslip__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  font-size: 13px;
+}
+.dockslip__bar > b {
+  flex: none;
+  padding: 0 8px;
+  border-radius: 3px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 900;
+}
+.dockslip__bar > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.dockslip__bar > .button {
+  flex: none;
+  min-height: 26px;
+  padding: 1px 12px;
+  font-size: 12px;
+}
+.pane .sheet__dock :is(.slip--request, .slip--clearance, .slip--pass) {
+  margin: 4px 5px 6px 0;
+}
+.pane .sheet__dock .slip--clearance {
+  padding: 15px 12px 8px;
+}
+.sheet__dock .slip__head {
+  margin-bottom: 4px;
+}
+.pane .sheet__dock .slip--request {
+  padding: 6px 12px;
+}
+.pane .sheet__dock .slip__question {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+}
+.pane .sheet__dock .slip__question legend {
+  margin-bottom: 4px;
+  padding: 0;
+}
+.sheet__dock .slip__buttons {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 2px 0 4px;
+  background: var(--paper);
+}
+.sheet__dock .pass__end {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding: 2px 0 4px;
+  background: var(--paper);
+}
+@container sheet (min-width: 560px) {
+  /* What is asked and the answer side by side: a line less. */
+  .sheet__dock .slip--clearance {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+  }
+  .sheet__dock .slip--clearance > * {
+    grid-column: 1 / -1;
+  }
+  .sheet__dock .slip--clearance > .slip__what {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    margin: 0;
+  }
+  .sheet__dock .slip--clearance > .slip__buttons {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+  }
+  .sheet__dock .slip--clearance.slip--ink {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  /* Two choices beside each other, and one line to write on that grows. */
+  .sheet__dock .slip--request .slip__question {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px;
+  }
+  .sheet__dock .slip--request .choice {
+    margin: 0;
+    padding: 4px 10px;
+  }
+  .sheet__dock .slip--request .form__field .input {
+    field-sizing: content;
+    min-height: 1lh;
+    max-height: 4lh;
+  }
+  .sheet__dock .slip.slip--pass {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 5px 14px;
+    padding: 7px 10px 7px 16px;
+  }
+  .sheet__dock .slip--pass > :is(.pass__taint, .pass__robots, .pass__ink, .form__error) {
+    flex: 1 1 100%;
+  }
+  .sheet__dock .slip--pass > .pass__ask {
+    flex: 1 1 70%;
+  }
+  .sheet__dock .slip--pass > .pass__end {
+    margin-left: auto;
+  }
+  .sheet__dock .slip--pass > .pass__hold {
+    flex: 1 1 100%;
+    text-align: right;
+    font-size: 12px;
+  }
+}
+.pane .sheet:has(+ .drawer[data-lifted='true']) > :is(.sheet__page, .sheet__dock) {
+  visibility: hidden;
+}
+
+/* The notices above the sheet: one slim line each. */
+.pane__work > .carrystrip,
+.pane__work > .consent--folded {
+  box-sizing: border-box;
+  margin-block: 0;
+  padding-block: 2px !important;
+  min-height: 34px;
+}
+.pane__work > .consent--folded {
+  max-height: 34px;
+}
+.pane__work > :is(.carrystrip, .consent--folded) .button {
+  min-height: 26px;
+  padding: 1px 10px;
+  font-size: 12px;
+}
+
+.pane__work > .carrystrip > span {
+  font-size: 12.5px;
+  line-height: 1.15;
+}
+
+/* The terminal down: only its handle, the whole width of it. What runs in it keeps a size it can draw in, out of sight
+   (it cannot take the keyboard there). */
+.pane__work > .drawer:not([data-lifted='true']) {
+  height: auto;
+  border: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+.pane .drawer:not([data-lifted='true']) > .drawer__handle.button {
+  align-self: stretch;
+  min-height: 26px;
+  margin: 0;
+  padding: 0 12px !important;
+  background: var(--terminal) !important;
+  color: var(--terminal-text) !important;
+  font-size: 12px;
+  text-align: left;
+  justify-content: flex-start;
+}
+.pane .drawer:not([data-lifted='true']) > .drawer__handle.button:hover {
+  background: var(--gold) !important;
+  color: var(--ink) !important;
+}
+.drawer:not([data-lifted='true']) > .drawer__answer {
+  display: none;
+}
+.drawer:not([data-lifted='true']) > .terminal {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 260px;
+  visibility: hidden;
+}
+
+/* One line to write in, more as the words come, to eight; then the box scrolls and the buttons stay where they are. The
+   box is as large as its words want to be (field-sizing), and its column may never be wider than the page: without
+   minmax(0, …) one long word without a space pushed the whole page to the side. */
+.composer {
+  grid-template-columns: minmax(0, 1fr);
+}
+.composer .composer__box {
+  field-sizing: content;
+  box-sizing: content-box;
+  align-self: center;
+  min-height: 1lh;
+  max-height: 8lh;
+  padding-block: 2px;
+  line-height: 1.5;
+  resize: none;
+}
+/* Nothing written: one line, the hint cut with … in a narrow window. */
+.composer .composer__box:placeholder-shown {
+  max-height: 1lh;
+  overflow: hidden;
+}
+.composer .composer__box::placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.composer .composer__buttons {
+  flex-direction: row;
+  align-items: flex-end;
+  align-self: flex-end;
+  gap: 8px;
+}
+:is(.pane, .crew__composer) .composer {
+  padding-block: 10px 8px;
+}
+
+/* One line at a time over the work: what the context says comes before how typing works. */
+.stage:has([data-testid='carry-strip']) > .viewbar--hint {
+  display: none;
+}
+
+/* ---- the conversation ---- */
+.talk {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 18px;
+  overflow-anchor: none;
+}
+.talk:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -3px;
+}
+.talk__entry {
+  border-radius: 12px;
+}
+/* The tail and the shadow of a bubble lie outside its box. */
+.talk__entry {
+  padding: 0 4px 4px;
+  margin: 0 -4px -4px;
+}
+[data-found='true'] {
+  animation: talk-found 2.2s ease-out;
+}
+@keyframes talk-found {
+  from {
+    background: color-mix(in srgb, var(--gold) 65%, transparent);
+  }
+}
+.talk__day {
+  margin: 4px 0 12px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.talk__none {
+  margin: auto;
+  color: var(--muted);
+}
+.talk__older {
+  align-self: center;
+  padding: 4px 14px;
+  border: 2px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--print);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.talk__face {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+.talk__face > * {
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 2px solid var(--rule);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--gold) 55%, var(--paper));
+  object-fit: contain;
+  overflow: hidden;
+}
+.talk .chat__stack {
+  padding-right: 0;
+  max-width: min(680px, 100%);
+}
+.talk .chat--me {
+  padding-left: 12%;
+}
+.talk__words {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.65;
+  user-select: text;
+}
+.outside__msg--me.talk__words {
+  white-space: pre-wrap;
+}
+.talk__picture {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  margin-top: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+}
+.talk__cut {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+.talk__aside {
+  flex: none;
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.chat--me .talk__aside {
+  align-items: flex-end;
+}
+/* Copy is the one thing a message can do; it shows with the pointer or the keyboard on the message. */
+.talk__copy {
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  opacity: 0;
+}
+.chat:hover .talk__copy,
+.talk__copy:focus-visible,
+.talk__copy[data-copied='true'] {
+  opacity: 1;
+}
+.talk__copy:hover {
+  background: color-mix(in srgb, var(--print) 12%, transparent);
+  color: var(--print);
+}
+.talk__ludyn {
+  max-width: 82%;
+  margin: 0 auto;
+  padding: 3px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--print) 9%, transparent);
+  color: var(--print);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.talk__brief {
+  width: fit-content;
+  max-width: 82%;
+  margin: 0 auto;
+  font-size: 12px;
+  color: var(--print);
+}
+.talk__brief summary {
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--print) 9%, transparent);
+  cursor: pointer;
+}
+.talk__brief p {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+.talk__quest {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: min(420px, 100%);
+  padding: 10px 14px 12px;
+  border: 2px solid var(--ink);
+  border-left: 10px solid var(--gold);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--print);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: left;
+  cursor: pointer;
+}
+.talk__quest small {
+  color: var(--muted);
+  font-weight: 800;
+}
+.talk__quest strong {
+  font-size: 15px;
+}
+.talk__quest:hover,
+.talk__did:hover,
+.talk__older:hover {
+  background: color-mix(in srgb, var(--gold) 26%, var(--paper));
+}
+/* What was done between two things said: one line, in line with the member's words. */
+.talk__did {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 3px;
+  margin-left: 52px;
+  padding: 3px 12px;
+  border: 1.5px dashed var(--edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--print);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.talk__did svg {
+  color: var(--muted);
+}
+.talk__did b {
+  color: var(--alert-text);
+}
+.talk__ruling {
+  margin-left: 52px;
+}
+.talk__ruling .slip {
+  margin: 0;
+}
+.talk__doing code {
+  overflow-wrap: anywhere;
+}
+.talk__doing small {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.talk__new {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  padding: 6px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--gold);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.talk__unread {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 460px;
+  margin: auto;
+  padding: 16px 18px;
+  border: 2px dashed var(--edge);
+  border-radius: 14px;
+  color: var(--print);
+}
+.talk__unread h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+.talk__unread p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.talk :is(button, summary):focus-visible,
+.hand :is(button, pre, summary):focus-visible {
+  outline: 2px solid var(--print);
+  outline-offset: 2px;
+}
+
+/* A narrow column (a small window, members side by side): the time and Copy go under the bubble. */
+@container talk (max-width: 440px) {
+  .talk {
+    padding: 12px 10px 14px;
+  }
+  .talk .chat {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .talk .chat--hers .chat__stack {
+    flex: 1 1 0;
+  }
+  .talk .chat--me {
+    padding-left: 8%;
+  }
+  .talk__face,
+  .talk__face > * {
+    width: 30px;
+    height: 30px;
+  }
+  .talk__aside {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding-left: 40px;
+  }
+  .chat--me .talk__aside {
+    order: 1;
+    justify-content: flex-end;
+  }
+  .talk__did,
+  .talk__ruling {
+    margin-left: 40px;
+  }
+}
+
+/* ---- a member's words as they were meant ---- */
+.prose > * {
+  margin: 0 0 8px;
+}
+.prose > :last-child {
+  margin-bottom: 0;
+}
+.prose p {
+  white-space: pre-wrap;
+}
+.prose h4 {
+  font-size: 15px;
+}
+.prose > h4:not(:first-child) {
+  margin-top: 14px;
+}
+.prose :is(ul, ol) {
+  padding-left: 22px;
+}
+.prose li {
+  margin: 2px 0;
+}
+.prose code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--print) 10%, transparent);
+  font-size: 0.9em;
+}
+.talk .round__code {
+  margin: 8px 0;
+}
+.talk .round__code pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ---- what is on hand: one stack of papers, a divider per round ---- */
+.sheet__list.hand {
+  padding: 0 12px 16px;
+}
+.hand [data-kind='mine'] {
+  --kind: var(--ctx-mine);
+}
+.hand [data-kind='member'] {
+  --kind: var(--ctx-member);
+}
+.hand [data-kind='file'] {
+  --kind: var(--ctx-file);
+}
+.hand [data-kind='output'] {
+  --kind: var(--ctx-output);
+}
+.hand [data-kind='tool'] {
+  --kind: var(--ctx-tool);
+}
+.hand [data-kind='brief'] {
+  --kind: var(--ctx-brief);
+}
+.hand [data-kind='summary'] {
+  --kind: var(--edge);
+}
+.hand__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0 4px;
+}
+.hand__top .hand__used {
+  margin: 0;
+  color: var(--print);
+  font-size: clamp(11.5px, 4.2cqw, 14px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+@container sheet (min-width: 460px) {
+  .hand__top .hand__used {
+    white-space: nowrap;
+  }
+}
+.hand__about {
+  position: relative;
+  flex: none;
+}
+.hand__about > button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--print);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+}
+.hand__about > button:is(:hover, [aria-expanded='true']) {
+  background: var(--gold);
+  color: var(--ink);
+}
+.hand__note:not([hidden]) {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: -60px;
+  z-index: 4;
+  display: grid;
+  gap: 6px;
+  width: 320px;
+  max-width: 70cqw;
+  padding: 10px 12px;
+  border: 2px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 4px 14px #0005;
+  color: var(--print);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.hand__why {
+  margin: 24px 0;
+  color: var(--muted);
+  text-align: center;
+}
+/* Finding something stays at hand however far down the stack is turned. */
+.hand__ask {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -12px;
+  padding: 2px 12px 4px;
+  background: var(--page);
+}
+.hand__ask .input {
+  min-height: 32px;
+  padding-block: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.hand__kinds {
+  display: flex;
+  gap: 3px;
+  padding: 4px 1px 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.hand__pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 2px 12px;
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--print);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.hand__kinds .hand__pick {
+  flex: none;
+  gap: 4px;
+  padding: 1px 5px;
+  min-height: 26px;
+  font-size: 12px;
+}
+.hand__pick i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--kind);
+}
+.hand__pick:not(:disabled):hover {
+  background: color-mix(in srgb, var(--gold) 26%, var(--paper));
+}
+.hand__pick[aria-pressed='true'] {
+  background: var(--gold);
+  color: var(--ink);
+}
+.hand__pick:disabled {
+  color: var(--muted);
+  border-style: dashed;
+  cursor: default;
+}
+.hand__pick--big {
+  flex: none;
+  min-height: 34px;
+}
+.hand__round h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 5px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.hand__round h4::before,
+.hand__round h4::after {
+  content: '';
+  flex: 1;
+  border-top: 2px dashed var(--edge);
+}
+.hand__round em {
+  margin-left: 8px;
+  color: var(--muted);
+  font-style: normal;
+}
+.hand__round ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Each paper lies a little over the one before, so a round reads as one pile. */
+.hand__paper {
+  position: relative;
+  border: 2px solid var(--rule);
+  border-left: 8px solid var(--kind);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--print);
+}
+.hand__paper + .hand__paper {
+  margin-top: -2px;
+}
+.hand__paper[data-gone='true'] {
+  border-style: dashed;
+  border-left-style: solid;
+}
+.hand__face {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto 108px;
+  align-items: center;
+  gap: 4px 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.hand__face:hover,
+.hand__paper[data-open='true'] > .hand__face {
+  background: color-mix(in srgb, var(--gold) 22%, transparent);
+}
+.hand__face small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.hand__name {
+  grid-column: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hand__name[data-code='true'] {
+  font-family: var(--mono, LUDYNMono, monospace);
+  font-size: 12px;
+}
+.hand__big {
+  grid-column: 3;
+  padding: 1px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 900;
+  transform: rotate(-3deg);
+}
+.hand__size {
+  grid-column: 4;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.hand__text {
+  padding: 0 12px 10px;
+}
+.hand__text pre {
+  max-height: 320px;
+  margin: 4px 0 8px;
+  padding: 8px 10px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: var(--page);
+  font-size: 12px;
+  line-height: 1.5;
+  user-select: text;
+}
+.hand__text p {
+  margin: 4px 0 8px;
+  font-size: 13px;
+}
+.hand__text .hand__do {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+.hand__more {
+  margin-top: 10px;
+}
+.hand__gone {
+  margin-top: 22px;
+  padding: 8px 12px 12px;
+  border: 2px dashed var(--edge);
+  border-radius: 10px;
+}
+.hand__gone summary {
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+@container talk (max-width: 520px) {
+  .hand__face {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .hand__name {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .hand__big {
+    grid-column: 2;
+  }
+  .hand__size {
+    grid-column: 3;
+  }
+}
+
+html[data-motion='off'] [data-found='true'] {
+  animation: none;
+  outline: 2px solid var(--gold);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-found='true'] {
+    animation: none;
+    outline: 2px solid var(--gold);
+  }
+}

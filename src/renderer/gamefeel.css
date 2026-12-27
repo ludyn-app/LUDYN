@@ -1,0 +1,1023 @@
+/* The street-sticker game feel on every screen (the chosen version shots/chosen-*; the user's own words of
+   2026-11-22 and 2026-11-25, "1A": the look goes onto every page). Loaded last. The rule of the proposal: the frames
+   and the way things are laid out play the game; the content stays calm. Terminal text, worksheets, diffs, fields
+   and long documents are never turned and keep their own colours. Two tiers of frame: big blocks 3 px ink and a 5 px
+   hard shadow (3 px when the window is low); controls 2.5 px and 3 px. Nothing moves while idle; nothing under the
+   pointer moves while a button is held. */
+
+:root {
+  --gf-big: 3px solid var(--rule);
+  --gf-big-shadow: 5px 5px 0 var(--ink);
+  --gf-ctl: 2.5px solid var(--rule);
+  --gf-ctl-shadow: 3px 3px 0 var(--ink);
+  /* Only tokens.css colours, or mixes of them (tests/colors.test.ts): the proposal's two light tints and its note grey
+     are mixed here from the palette instead of being new colours. */
+  --gf-soft: color-mix(in srgb, var(--petrol) 70%, var(--ink));
+  --gf-gold-light: color-mix(in srgb, var(--gold) 55%, var(--ivory));
+  --gf-mint-light: color-mix(in srgb, var(--mint) 60%, var(--ivory));
+  --gf-ticket: var(--warm-soft);
+  /* one small dot tile, repeated (never a gradient over the whole area: background-size 12 px), and one faint band */
+  --gf-ground: linear-gradient(115deg, transparent 0 58%, color-mix(in srgb, var(--ivory) 4.5%, transparent) 58% 71%, transparent 71%),
+    radial-gradient(color-mix(in srgb, var(--gold) 28%, transparent) 1.2px, transparent 1.6px);
+  --gf-ground-size: 100% 100%, 12px 12px;
+  /* cut corners: 9 px off the top-left and the bottom-right */
+  --gf-cut: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  --gf-cut-small: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  --gf-hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+@media (max-height: 739px) {
+  :root {
+    --gf-big-shadow: 3px 3px 0 var(--ink);
+  }
+}
+
+/* ---- the ground: dark petrol with gold dots behind everything under the top bar ------------------- */
+
+.shell__body,
+.shell__main,
+.page--lobby {
+  background-color: var(--petrol);
+  background-image: var(--gf-ground);
+  background-size: var(--gf-ground-size);
+}
+
+/* ---- the crew column: no grey panel; cards stand on the ground -------------------------------------- */
+
+.lineup {
+  background: transparent;
+  border-right: 0;
+  color: var(--ivory);
+}
+.lineup-group__name {
+  align-self: flex-start;
+  width: fit-content;
+  margin: 4px 0 6px 4px;
+  padding: 1px 15px 3px 10px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 900;
+  border: var(--gf-ctl);
+  box-shadow: var(--gf-ctl-shadow);
+  clip-path: none;
+}
+.lineup__list {
+  padding: 6px 12px 10px 8px;
+}
+.lineup-group__members {
+  gap: 12px;
+}
+
+/* a member: a paper card with a thick ink line and a hard shadow; the one with the keyboard is gold. The button is a
+   plain hit box that never moves; only the colours inside change. */
+.member,
+.member[data-selected='true'] {
+  background: var(--paper);
+  border: var(--gf-big);
+  border-radius: 4px 14px 4px 14px;
+  box-shadow: var(--gf-big-shadow);
+  color: var(--print);
+}
+.member[data-selected='true'] {
+  background: linear-gradient(100deg, var(--gold), var(--gf-gold-light));
+}
+:where(:root[data-theme='dark']) :is(.member[data-selected='true']) {
+  color: var(--ink);
+}
+.member[data-selected='true'] .situation,
+.member[data-selected='true'] .usage-ticket {
+  color: var(--gf-soft);
+}
+.member__select {
+  padding: 8px 8px 8px 10px;
+  gap: 12px;
+}
+.member__name {
+  font-size: 15px;
+  font-weight: 900;
+}
+.member--invite {
+  background: none !important;
+  border: 2px dashed color-mix(in srgb, var(--ivory) 55%, transparent) !important;
+  box-shadow: none !important;
+  border-radius: 10px;
+  color: var(--ivory);
+}
+.member--invite .member__select {
+  justify-content: center;
+  color: var(--ivory);
+  font-weight: 900;
+}
+.member--invite .member__plus {
+  color: var(--ivory);
+}
+
+/* the portrait: a hexagon cut-out with an ivory die-cut edge and an ink line */
+.lineup .pose,
+.stage__header .pose {
+  width: 50px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  clip-path: var(--gf-hex);
+}
+.lineup .pose::before,
+.stage__header .pose::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: var(--paper);
+  clip-path: var(--gf-hex);
+}
+.lineup .pose__face,
+.stage__header .pose__face {
+  position: relative;
+  width: 40px;
+  height: 44px;
+  border-radius: 0;
+  border: 0;
+  clip-path: var(--gf-hex);
+  image-rendering: pixelated;
+}
+.lineup .pose__sign,
+.stage__header .pose__sign {
+  z-index: 2;
+}
+
+/* the CLI mark (CliLogo): the maker's logo on LUDYN's own round white base. The ink line and the hard shadow are the
+   base's; the logo on it is as its maker drew it: upright, no filter, no shadow. */
+.member__tool {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: calc(var(--mark, 22px) + 4px);
+  height: calc(var(--mark, 22px) + 4px);
+  border: 1px solid var(--ink) !important;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--logo-ground);
+  box-shadow: 1.5px 2px 0 var(--ink);
+}
+.member__tool .cli-logo {
+  display: block;
+  width: calc(var(--mark, 22px) - 4px);
+  height: calc(var(--mark, 22px) - 4px);
+}
+
+/* the context gauge: a wedge, thin at the start and thick at the end */
+.usage-bar {
+  height: 11px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 62%, 100% 100%, 0 100%);
+  overflow: hidden;
+}
+.usage-bar__fill {
+  border-radius: 0;
+  background: var(--gold) !important;
+}
+:where(:root[data-theme='dark']) :is(.usage-bar__fill) {
+  color: var(--ink);
+}
+.member[data-selected='true'] .usage-bar__fill {
+  background: var(--paper) !important;
+}
+
+/* the stamp on a card: square, turned a little; vermilion only for "needs you" */
+.stamp {
+  border: var(--gf-ctl);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* the team bar on top of the column (my desk, drawer, desk pet, hold): small paper controls */
+.teambar {
+  background: transparent;
+  border-bottom: 0;
+}
+.teambar__entry,
+.teambar__hold {
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-ctl);
+  border-radius: 0;
+  box-shadow: var(--gf-ctl-shadow);
+  clip-path: none;
+}
+.lineup__actions {
+  background: transparent;
+  border-top: 0;
+}
+
+/* ---- the top bar's usage: one coin per CLI with its logo, its quota as rings round it (no pointed shapes) --------
+   The outer ring is the 5 hours, the thin inner one the 7 days; each is a conic fill cut to a ring by a mask. */
+
+.usage-quota {
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  background: none;
+  padding: 0;
+  --ring-track: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.masthead .usage-quota {
+  --ring-track: color-mix(in srgb, var(--ivory) 22%, var(--petrol));
+}
+.usage-ring {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+.usage-ring__meter {
+  position: absolute;
+  border-radius: 50%;
+  --tone: var(--mint);
+  background: conic-gradient(var(--tone) 0 var(--used), var(--ring-track) var(--used) 100%);
+}
+:where(:root[data-theme='dark']) :is(.usage-ring__meter) {
+  color: var(--ink);
+}
+.usage-ring__meter[data-tone='warn'] {
+  --tone: var(--gold);
+}
+.usage-ring__meter[data-tone='full'] {
+  --tone: var(--vermilion);
+}
+.usage-ring__meter--fiveHour {
+  inset: 0;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), var(--ink) calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), var(--ink) calc(100% - 4px));
+}
+.usage-ring__meter--sevenDay {
+  inset: 5px;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), var(--ink) calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), var(--ink) calc(100% - 2px));
+}
+/* only one window reported: its ring is the outer one */
+.usage-ring__meter--sevenDay:first-child {
+  inset: 0;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), var(--ink) calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), var(--ink) calc(100% - 4px));
+}
+.usage-ring__coin {
+  position: absolute;
+  inset: 8px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  /* the same line as the top bar's buttons (找, 我暫時不在, YOLO) */
+  border: var(--gf-ctl);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.usage-quota[data-rings='false'] .usage-ring__coin {
+  inset: 4px;
+}
+.usage-ring__coin .cli-logo {
+  display: block;
+  width: 13px;
+  height: 13px;
+}
+.usage-quota[data-rings='false'] .usage-ring__coin .cli-logo {
+  width: 15px;
+  height: 15px;
+}
+/* used up: the coin goes grey, a red dot at its top right; the logo itself keeps its colours */
+.usage-quota[data-spent='true'] .usage-ring__coin {
+  background: color-mix(in srgb, var(--ink) 18%, var(--paper));
+}
+.usage-ring__dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--vermilion);
+}
+:where(:root[data-theme='dark']) :is(.usage-ring__dot) {
+  color: var(--ink);
+}
+/* crossing the warning line: one bounce */
+.usage-ring[data-bounce='true'] {
+  animation: usage-ring-bounce 420ms ease-out 1;
+}
+@keyframes usage-ring-bounce {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .usage-ring[data-bounce='true'] {
+    animation: none;
+  }
+}
+
+/* ---- buttons: cut corners, ink line, hard shadow; vermilion stays for the one main action ----------- */
+
+.shell .button:not(.button--quiet):not(.rail__item):not(.drawer__handle) {
+  border: var(--gf-ctl);
+  border-radius: 0;
+  box-shadow: var(--gf-ctl-shadow);
+}
+.shell .button--primary {
+  background: linear-gradient(100deg, var(--vermilion), var(--coral));
+  color: var(--ink);
+}
+.shell .button:disabled,
+.shell .button[disabled] {
+  box-shadow: none !important;
+  border-style: dashed !important;
+  border-width: 1.5px !important;
+}
+
+/* ---- the member at work: the turn header, the work face, the message box ----------------------------- */
+
+.workspace,
+.workspace > .stage,
+.crew,
+.pane {
+  background: transparent;
+}
+.pane {
+  border: 0;
+  padding: 10px 14px 12px 10px;
+  gap: 12px;
+}
+.pane[data-focused='true'] {
+  border-color: transparent;
+}
+.crew > .pane + .pane,
+.crew__cell-wrap .pane {
+  padding: 8px;
+}
+
+.pane .stage__header,
+.stage__header {
+  background: transparent;
+  border: 0;
+  color: var(--ivory);
+  padding: 2px 2px 0;
+  gap: 14px;
+  min-height: 62px;
+}
+.stage__header .pose {
+  transform: rotate(-5deg);
+  flex: none;
+}
+/* the name on a ribbon: gold while working or waiting on you, mint when the round is done, ivory when off duty; the
+   right end has one notch (the user's 3-2: the plate stands straight) */
+.stage__name {
+  display: inline-block;
+  padding: 0 30px 3px 16px;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.45;
+  color: var(--ink);
+  background: linear-gradient(100deg, var(--gold), var(--gf-gold-light));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%);
+  box-shadow: none;
+  margin: 0;
+}
+/* the ink line and the hard shadow follow the ribbon's cut shape: drawn by the wrapper around the name */
+.stage__plate {
+  align-self: flex-start;
+  display: inline-block;
+  filter: drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink)) drop-shadow(4px 4px 0 var(--ink));
+}
+.stage__line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.stage__line .stamp {
+  position: static;
+  font-size: 16px;
+  padding: 1px 12px 3px;
+  transform: rotate(-4deg);
+  box-shadow: var(--gf-ctl-shadow);
+}
+.stage__who {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.stage__header .usage-none,
+.stage__header .usage-details,
+.stage__role .usage-badge {
+  color: color-mix(in srgb, var(--ivory) 80%, transparent);
+  border-color: color-mix(in srgb, var(--ivory) 55%, transparent);
+}
+/* finished: the cut-out letters turn green; no block behind them */
+.pane[data-situation='finished'] .stage__name {
+  color: var(--gf-mint-light);
+}
+.stage__role {
+  color: var(--ivory);
+  font-weight: 700;
+}
+.stage__role .usage-ticket,
+.stage__now,
+.stage__now .situation {
+  color: var(--ivory);
+}
+.stage__now {
+  align-self: center;
+}
+.stage__now .situation {
+  display: inline-block;
+  padding: 1px 14px 1px 8px;
+  background: var(--ink);
+  font-family: var(--mono, LUDYNMono, monospace);
+  font-weight: 700;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%);
+}
+.stage__header .usage-bar {
+  max-width: 220px;
+}
+.stage__header .usage-details,
+.stage__header .usage-details summary {
+  color: var(--ivory);
+}
+.pane .stage__actions .button {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+.pane .stage__actions .button--danger {
+  background: var(--paper);
+}
+
+/* the worksheet: a big paper block */
+.pane .sheet {
+  background: var(--paper);
+  border: var(--gf-big);
+  border-radius: 0;
+  box-shadow: var(--gf-big-shadow);
+  margin: 0 5px 0 0;
+}
+
+/* the terminal: an ink block with a thick frame, two corners cut, and its "終端機" tag */
+.pane .drawer {
+  position: relative;
+  border: var(--gf-big);
+  box-shadow: var(--gf-big-shadow);
+  border-radius: 0;
+  margin: 0 5px 0 0;
+  background: var(--terminal);
+}
+.pane .drawer__handle {
+  color: var(--ink) !important;
+  background: var(--gold) !important;
+  border: var(--gf-ctl) !important;
+  border-radius: 0 !important;
+  align-self: flex-start;
+  margin: -12px 0 2px 16px;
+  padding: 0 12px 1px 10px !important;
+  font-weight: 900;
+  box-shadow: none !important;
+  z-index: 2;
+}
+.pane .drawer__handle kbd {
+  font-family: LUDYNMono, monospace;
+  font-weight: 400;
+  opacity: 0.8;
+}
+.pane .notice-panel,
+.dialog.ownsign {
+  background: var(--paper);
+  border: var(--gf-big);
+  border-radius: 0;
+  box-shadow: var(--gf-big-shadow);
+  color: var(--print);
+}
+.pane .endbar,
+.ownsign section {
+  background: var(--paper);
+  border: var(--gf-ctl);
+  color: var(--print);
+}
+
+/* the message box: a speech bubble with a point on the left, "你" on its edge, and the big send button */
+.pane .composer {
+  position: relative;
+  background: var(--paper);
+  border: var(--gf-big);
+  border-radius: 18px 4px 18px 4px;
+  box-shadow: var(--gf-big-shadow);
+  margin: 4px 5px 4px 18px;
+  padding: 12px 14px 12px 16px;
+  color: var(--print);
+}
+.pane .composer::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  bottom: 20px;
+  width: 18px;
+  height: 18px;
+  background: var(--paper);
+  border-left: var(--gf-big);
+  border-bottom: var(--gf-big);
+  transform: rotate(45deg);
+}
+.pane .composer__box {
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  box-shadow: none;
+}
+.pane .composer__box:focus-visible {
+  outline: 2px dashed var(--petrol);
+  outline-offset: 2px;
+}
+.pane .composer [data-testid='composer-send'] {
+  min-height: 44px;
+  padding: 0 24px !important;
+  font-size: 18px !important;
+  font-weight: 900;
+}
+.pane .composer--folded {
+  padding: 6px 12px;
+}
+
+/* the hint line above the members and other bars that sat on the old light page */
+.viewbar {
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-ctl);
+  margin: 8px 14px 0 10px;
+}
+
+/* ---- every other page: one big paper sheet on the dotted ground ------------------------------------ */
+
+.shell__main > .page:not(.page--lobby),
+.shell__view > .page:not(.page--lobby) {
+  width: auto;
+  margin: 12px 17px 17px 12px;
+  max-width: none;
+  background: var(--paper);
+  border: var(--gf-big);
+  border-radius: 0;
+  box-shadow: var(--gf-big-shadow);
+}
+
+/* ---- the project list: titles as gold tags on the ground; projects as tickets ------------------------ */
+
+.page--lobby {
+  color: var(--ivory);
+}
+.page--lobby .card,
+.page--lobby .crewcard,
+.page--lobby .empty,
+.page--lobby .dialog {
+  color: var(--print);
+}
+.page--lobby .toolbar__title {
+  padding: 1px 30px 4px 14px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 900;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%);
+}
+.page--lobby .toolbar__count {
+  color: var(--print);
+}
+.page--lobby .lobby__title {
+  display: inline-block;
+  padding: 1px 15px 3px 10px;
+  background: var(--gold);
+  color: var(--ink);
+  border: var(--gf-ctl);
+  box-shadow: var(--gf-ctl-shadow);
+}
+.page--lobby .card--ticket {
+  border: var(--gf-big);
+  border-radius: 0;
+  box-shadow: var(--gf-big-shadow);
+}
+
+/* a main action that cannot be pressed now is flat, not vermilion */
+.shell .button--primary:disabled {
+  background: transparent;
+  color: var(--muted);
+}
+.page .button--primary:disabled {
+  background: var(--page);
+}
+
+/* ---- a low window (under 740 px high, e.g. 860x540): the decorations give way first ---- */
+@media (max-height: 739px) {
+  .lineup-group__members {
+    gap: 9px;
+  }
+  .member__select {
+    padding: 5px 6px 5px 8px;
+    gap: 9px;
+  }
+  .lineup .pose {
+    width: 40px;
+    height: 44px;
+  }
+  .lineup .pose__face {
+    width: 32px;
+    height: 35px;
+  }
+  .pane {
+    padding: 6px 10px 8px 8px;
+    gap: 8px;
+  }
+  .stage__header {
+    min-height: 44px;
+    gap: 10px;
+  }
+  .stage__header .pose {
+    width: 40px;
+    height: 44px;
+  }
+  .stage__header .pose__face {
+    width: 32px;
+    height: 35px;
+  }
+  .stage__name {
+    font-size: 18px;
+    padding: 0 24px 2px 12px;
+  }
+  .stage__header .usage-none,
+  .stage__header .usage-details {
+    display: none;
+  }
+  .pane .stage__actions .button {
+    padding: 3px 9px;
+    font-size: 12px;
+  }
+  .pane .drawer__handle {
+    margin-top: -10px;
+  }
+  .pane .composer {
+    padding: 6px 10px 6px 12px;
+    border-radius: 14px 4px 14px 4px;
+  }
+  .pane .composer::before {
+    bottom: 12px;
+  }
+  .pane .composer [data-testid='composer-send'] {
+    min-height: 36px;
+    font-size: 15px !important;
+    padding: 0 16px !important;
+  }
+  .viewbar {
+    margin: 6px 10px 0 8px;
+  }
+  .shell__main > .page:not(.page--lobby),
+  .shell__view > .page:not(.page--lobby) {
+    margin: 8px 13px 13px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp--fresh {
+    animation: none;
+  }
+}
+
+/* ---- the lobby's layout: one large crew member on the left, the project tickets on the right ------------ */
+
+.page--lobby {
+  display: grid;
+  grid-template-columns: minmax(0, 364px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  gap: 16px 28px;
+  max-width: none;
+  padding: 16px 24px 20px;
+}
+.page--lobby > .toolbar {
+  grid-column: 1 / -1;
+}
+.page--lobby > .lobby__crew {
+  grid-column: 1;
+  margin: 0;
+}
+.page--lobby > .cards,
+.page--lobby > .empty {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+}
+.page--lobby > .cards {
+  grid-template-columns: minmax(0, 1fr);
+}
+.page--lobby .lobby__cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 0 0;
+}
+.lobby__star {
+  flex-basis: 100%;
+}
+.crewcard--star {
+  width: 100%;
+  max-width: 352px;
+  padding: 0;
+  gap: 0;
+  align-items: flex-start;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.crewcard--star .crewcard__frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 10px 16px 16px 10px;
+  background: var(--gold);
+  border: var(--gf-big);
+  box-shadow: var(--gf-big-shadow);
+  transform: rotate(-2deg);
+}
+:where(:root[data-theme='dark']) :is(.crewcard--star .crewcard__frame) {
+  color: var(--ink);
+}
+.crewcard--star .crewcard__face {
+  width: 100%;
+  height: 100%;
+  border: var(--gf-ctl);
+  border-radius: 0;
+  image-rendering: pixelated;
+  object-position: center;
+}
+.crewcard--star .crewcard__line {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: -26px 0 0 16px;
+}
+.crewcard--star .crewcard__name {
+  padding: 0 30px 3px 14px;
+  font-size: 24px;
+  line-height: 1.45;
+  background: linear-gradient(100deg, var(--gold), var(--gf-gold-light));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%);
+  filter: drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink));
+}
+:where(:root[data-theme='dark']) :is(.crewcard--star .crewcard__name) {
+  color: var(--ink);
+}
+.crewcard--star .stamp {
+  position: static;
+  font-size: 16px;
+  transform: rotate(-4deg);
+  box-shadow: var(--gf-ctl-shadow);
+}
+.crewcard--star .crewcard__project {
+  margin: 10px 0 0 18px;
+  padding: 2px 10px;
+  background: var(--paper);
+  border: var(--gf-ctl);
+  color: var(--print);
+  font-weight: 700;
+}
+.crewcard--small {
+  width: 64px;
+  padding: 0;
+  gap: 2px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--ivory);
+}
+.crewcard--small .crewcard__frame {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 62px;
+  background: var(--ink);
+  clip-path: var(--gf-hex);
+}
+.crewcard--small .crewcard__face {
+  width: 46px;
+  height: 52px;
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--gf-hex);
+  image-rendering: pixelated;
+}
+.crewcard--small .crewcard__line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.crewcard--small .crewcard__name {
+  font-size: 12px;
+}
+.crewcard--small .stamp,
+.crewcard--small .crewcard__project {
+  display: none;
+}
+@media (max-width: 999px) {
+  .page--lobby {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page--lobby > .cards,
+  .page--lobby > .empty {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .crewcard--star {
+    max-width: 220px;
+  }
+}
+
+/* each page's title on a gold ribbon with one notch, like the names (the page's name and its project beside it) */
+.page:not(.page--lobby) > :first-child > h2,
+.page:not(.page--lobby) > h2:first-child {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  width: fit-content;
+  padding: 1px 30px 4px 14px;
+  background: linear-gradient(100deg, var(--gold), var(--gf-gold-light));
+  color: var(--ink);
+  font-weight: 900;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%);
+}
+.page:not(.page--lobby) > :first-child > h2 > span,
+.page:not(.page--lobby) > :first-child > h2 > small {
+  color: var(--gf-soft);
+}
+
+/* ---- the top bar is the window's title bar (no Windows frame) -----------------------
+   Its empty parts move the
+   window and a double click maximises it, as a title bar does; anything that can be pressed or typed in is left out
+   of the drag. The right end leaves room for Windows' own three buttons, drawn over it in the bar's colours (the
+   window-controls-overlay area the browser reports). */
+.masthead {
+  -webkit-app-region: drag;
+  app-region: drag;
+  padding-right: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw) + 12px);
+  user-select: none;
+}
+.masthead button,
+.masthead a,
+.masthead input,
+.masthead select,
+.masthead [role='button'],
+.masthead [role='menu'],
+.masthead [role='tab'],
+.masthead [tabindex],
+.masthead .usage-quotas,
+.masthead .connection {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+/* ---- scroll bars, check boxes and choosers in the same look (no grey Windows parts) ------------------------ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gf-gold-light);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+.page ::-webkit-scrollbar-thumb,
+.page::-webkit-scrollbar-thumb {
+  background: var(--petrol);
+  border-color: var(--ivory);
+}
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--petrol);
+}
+.shell select.input,
+.shell select {
+  border: var(--gf-ctl);
+  border-radius: 0;
+  background-color: var(--paper);
+}
+.shell .input:not(select):not(.composer__box) {
+  border: 2px solid var(--rule);
+  border-radius: 0;
+}
+
+/* ---- notices: a paper strip with an ink line, stuck on the ground; an error carries a vermilion edge ------- */
+.notice,
+.notice[data-kind='error'],
+.notice[data-kind='info'] {
+  margin: 8px 16px 0 12px;
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-ctl);
+  border-left: 10px solid var(--gold);
+  border-radius: 0;
+  box-shadow: var(--gf-ctl-shadow);
+  font-weight: 700;
+}
+.notice[data-kind='error'] {
+  border-left-color: var(--vermilion);
+}
+.shell > .notice {
+  position: relative;
+  z-index: 5;
+}
+
+/* an empty list on the ground: words in ivory, the dashed edge in ivory */
+.page--lobby > .empty {
+  color: var(--ivory);
+  border-color: color-mix(in srgb, var(--ivory) 55%, transparent);
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.page--lobby > .empty .empty__title {
+  color: var(--ivory);
+}
+.shell {
+  background-color: var(--petrol);
+}
+
+/* the line above a CLI just started by the first message: answer its own question in the terminal */
+.pane .drawer__answer {
+  margin: 0 0 4px 14px;
+  padding: 3px 10px;
+  width: fit-content;
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-ctl);
+  border-left: 8px solid var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.pane .drawer__answer .button {
+  flex: none;
+}
+
+/* the words behind a general "that did not work" sentence, folded (failure.tsx) */
+.failure-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 8px 16px 0 12px;
+  padding: 4px 12px;
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-ctl);
+  font-size: 13px;
+}
+.failure-details__open {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.failure-details__list {
+  flex-basis: 100%;
+  max-height: 120px;
+  margin: 0;
+  padding: 0 0 4px;
+  overflow: auto;
+  list-style: none;
+  overflow-wrap: anywhere;
+}

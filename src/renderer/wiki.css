@@ -1,0 +1,682 @@
+/* The project wiki on the Shelf (WikiPanel.tsx). Colours come from tokens.css only. */
+
+.wiki {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.wiki__pages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wiki__pagelist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wiki__pagebutton {
+  width: 100%;
+  text-align: left;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.wiki__pagebutton[aria-current='true'] {
+  background: var(--surface);
+  border-color: var(--line);
+  font-weight: 600;
+}
+
+.wiki__page {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wiki__notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--warm-soft);
+  color: var(--warm-text);
+}
+
+.wiki__blocks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wiki__block {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.wiki__block--changed {
+  border-left-color: var(--warm);
+  background: color-mix(in srgb, var(--warm-soft) 55%, var(--surface));
+}
+
+.wiki__block--missing {
+  border-left-color: var(--alert);
+}
+
+.wiki__block--editing {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wiki__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.wiki__badge {
+  cursor: pointer;
+}
+
+.wiki__badge--none {
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+.wiki__badge--changed {
+  border-color: var(--warm);
+  color: var(--warm-text);
+  background: var(--warm-soft);
+}
+
+.wiki__badge--missing {
+  border-color: var(--alert);
+  color: var(--alert-text);
+  background: var(--alert-soft);
+}
+
+.board__chip--warn {
+  border-color: var(--warm);
+  color: var(--warm-text);
+  background: var(--warm-soft);
+}
+
+.wiki__heading {
+  margin: 4px 0;
+}
+
+.wiki__text {
+  margin: 2px 0;
+  white-space: pre-wrap;
+}
+
+.wiki__list {
+  margin: 2px 0 2px 20px;
+  padding: 0;
+}
+
+.wiki__code {
+  margin: 4px 0;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: var(--page-deep);
+  white-space: pre-wrap;
+  font-family: var(--font-mono, monospace);
+}
+
+.wiki__body code {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--page-deep);
+}
+
+.wiki__table {
+  border-collapse: collapse;
+}
+
+.wiki__table th,
+.wiki__table td {
+  border: 1px solid var(--line);
+  padding: 3px 8px;
+  text-align: left;
+}
+
+.wiki__sources {
+  margin: 6px 0 0 18px;
+  color: var(--muted);
+}
+
+.wiki__sourceedit ul {
+  margin: 0 0 4px 18px;
+  padding: 0;
+}
+
+.lessonmap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lessonmap__stage {
+  position: relative;
+  height: 560px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.lessonmap__canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+.lessonmap__tip {
+  position: absolute;
+  max-width: 320px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.lessonmap__perf {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--tag);
+  color: var(--page);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+}
+
+.sysmap__body {
+  display: grid;
+  grid-template-columns: 1fr minmax(200px, 260px);
+  gap: 12px;
+}
+
+.sysmap__canvas {
+  height: 560px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--page-deep);
+}
+
+.sysmap__side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 560px;
+  overflow: auto;
+}
+
+.sysmap__node {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 96px;
+  max-width: 240px;
+  min-height: 46px;
+  padding: 6px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+.sysmap__node--glow {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--working) 55%, transparent), 0 0 14px color-mix(in srgb, var(--working) 70%, transparent);
+}
+
+.sysmap__node--missing {
+  border-color: var(--alert);
+}
+
+.sysmap__label {
+  font-weight: 600;
+}
+
+.sysmap__pin {
+  margin-left: auto;
+  fill: var(--vermilion);
+  stroke: var(--vermilion);
+  stroke-width: 1.5;
+}
+
+.sysmap__edge--glow path {
+  stroke: var(--working);
+  stroke-width: 3;
+}
+
+.wiki__embed {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px dashed var(--edge);
+  border-radius: 8px;
+  background: var(--page);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.roundtable__verdict h5 {
+  margin: 10px 0 2px;
+}
+
+.roundtable__verdict ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.roundtable__verdict li {
+  margin: 2px 0;
+}
+
+.wiki__three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* The knowledge graph. */
+.graph {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.graph__filter {
+  display: inline-flex;
+  flex: none;
+  white-space: nowrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.graph__swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.graph__results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.graph__stage {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.graph__canvasWrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 620px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--graph-sky-deep);
+}
+
+.graph__canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+.graph__perf {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ink) 60%, transparent);
+  color: var(--graph-star);
+  font: 12px ui-monospace, monospace;
+}
+
+.graph__mind {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--graph-sky-deep) 90%, transparent);
+  color: var(--graph-topic);
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  gap: 8px;
+  overflow: auto;
+}
+
+.graph__trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.graph__trail .button--quiet {
+  color: var(--graph-star);
+}
+
+.graph__mindBody {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: 'left center right';
+  gap: 16px;
+  align-items: center;
+  flex: 1;
+}
+
+.graph__side--left {
+  grid-area: left;
+  align-items: flex-end;
+}
+
+.graph__side--right {
+  grid-area: right;
+}
+
+.graph__side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.graph__group h5 {
+  margin: 0 0 4px;
+  color: var(--graph-star);
+}
+
+.graph__group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.graph__trail .button--quiet[aria-current='true'] {
+  color: var(--graph-topic);
+  text-decoration: underline;
+}
+
+.graph__side--left .graph__group {
+  align-items: flex-end;
+}
+
+.graph__mindNode {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--graph-star) 40%, transparent);
+  background: color-mix(in srgb, var(--graph-star) 8%, transparent);
+  color: inherit;
+  cursor: pointer;
+  max-width: 320px;
+  text-align: left;
+}
+
+.graph__more {
+  font-size: 11px;
+  color: var(--graph-star);
+}
+
+.graph__center {
+  grid-area: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 20px;
+  border: 2px solid var(--graph-star);
+  background: color-mix(in srgb, var(--graph-star) 18%, transparent);
+  font-weight: 700;
+  max-width: 280px;
+}
+
+.graph__detail {
+  flex: 0 0 300px;
+  max-height: 620px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  background: var(--surface);
+}
+
+.graph__detail h4 {
+  margin: 0;
+}
+
+.graph__text {
+  white-space: pre-wrap;
+}
+
+.graph__relations {
+  margin: 0;
+  padding-left: 16px;
+}
+
+/* The mind map's middle column: the shared group name above the centre. */
+.graph__middle {
+  grid-area: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.graph__sharedName {
+  margin: 0;
+  color: var(--graph-star);
+  white-space: nowrap;
+}
+
+/* The relation list: the kind never wraps; a long name is cut with an ellipsis (the whole name is in its title). */
+.graph__relation {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.graph__relationName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.graph__relationKind {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* The "?" that holds a page's long explanation. */
+.helpnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.helpnote__toggle {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--petrol);
+  background: var(--surface);
+  color: var(--print);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.helpnote__toggle:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.helpnote__text {
+  margin: 4px 0 0;
+}
+
+/* ---- folding lessons together: box, basket, proposal panel ----------------------- */
+
+.lessonmap__stage[data-box-mode='true'] .lessonmap__canvas {
+  cursor: crosshair;
+}
+
+.lessonmap__stage:focus {
+  outline: none;
+}
+
+.lessonmap__box {
+  position: absolute;
+  border: 1.5px dashed var(--vermilion);
+  background: color-mix(in srgb, var(--vermilion) 8%, transparent);
+  pointer-events: none;
+}
+
+.lessonmap__basket {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: calc(100% - 16px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.foldbasket {
+  padding: 6px 8px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+}
+
+.foldpanel {
+  width: min(640px, 55vw);
+}
+
+/* The map keeps out from under the proposal panel, so the dashed groups stay in sight: on a wide window only. Below
+   1200 px the room left would be a sliver (at 860 the tabs stood in one column), so the panel lies over the map. */
+@media (min-width: 1200px) {
+  .shelf[data-fold-open='true'] {
+    padding-right: calc(min(640px, 55vw) + 16px);
+  }
+}
+
+.foldpanel__group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.foldpanel__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .foldpanel__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.foldpanel__originals {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.foldpanel__new {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.foldpanel__new ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.foldpanel__mark {
+  color: var(--vermilion);
+  font-weight: 600;
+}
+
+.foldpanel__why {
+  font-style: italic;
+}
+
+.foldpanel__apart {
+  margin: 8px 0;
+  padding-left: 18px;
+}
+
+.foldpanel__actions {
+  position: sticky;
+  bottom: -20px;
+  padding: 8px 0;
+  background: var(--page);
+}
+
+/* The fold proposal named as a lesson's author: "你（fld_…）", the id a small inline button. */
+.button.board__link {
+  display: inline;
+  min-height: 0;
+  padding: 0 2px;
+  text-decoration: underline;
+}
+
+/* An embedded napkin shows its picture above its name. */
+.wiki__embedPicture {
+  display: block;
+  max-width: 100%;
+  max-height: 240px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}

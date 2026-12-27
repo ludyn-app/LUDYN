@@ -1,0 +1,1534 @@
+/*
+ * Teamwork: the entries at the top of the lineup, what a member has in hand, the Quest Log,
+ * My Desk, the drawer, the trail and the journal. Colours come only from tokens.css.
+ */
+
+/* ---- the top of the lineup: My Desk, the drawer, Hold all ----------------------------------- */
+
+.teambar {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 6px 6px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.teambar__entry {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  font: inherit;
+  font-size: 12.5px;
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--text);
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.teambar__entry:focus-visible {
+  outline: 2px solid var(--petrol);
+  outline-offset: 1px;
+}
+
+.teambar__count {
+  margin-left: auto;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  font-size: 12px;
+  text-align: center;
+  background: var(--page-deep);
+}
+
+.teambar__entry[data-count]:not([data-count='0']) .teambar__count {
+  color: var(--surface);
+  background: var(--petrol);
+}
+
+/* The pile of paper on the boss's desk: taller with more on it. */
+.teambar__pile {
+  flex: none;
+  width: 12px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(to top, var(--surface) 0 2px, var(--edge) 2px 3px);
+  border: 1px solid var(--edge);
+}
+
+.teambar__hold {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  font-size: 13px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.teambar__hold[data-on='true'] {
+  font-weight: 700;
+  color: var(--alert-text);
+  background: var(--alert-soft);
+}
+
+/* ---- how many stand in line, and the notes kept for a member ---- */
+
+.inhand__next {
+  flex: none;
+  font-weight: 700;
+  padding: 0 4px;
+  border: 1px dashed var(--edge);
+  border-radius: 3px;
+}
+
+.member__notes {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 4px;
+  padding: 1px 5px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--warm-soft);
+  border: 1px solid var(--warm);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ---- stamina: a bar of what is left, and words when it is gone ------------------------------- */
+
+.stamina {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.stamina__bar {
+  width: 34px;
+  height: 6px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  background: var(--surface);
+}
+
+.stamina__left {
+  display: block;
+  height: 100%;
+  background: var(--petrol);
+}
+
+.stamina[data-empty='true'] .stamina__bar {
+  border-color: var(--alert-text);
+}
+
+.stamina__empty {
+  color: var(--alert-text);
+}
+
+/* ---- a quest changing hands: a paper plane --------------------------------------------------- */
+
+.plane {
+  position: fixed;
+  z-index: 40;
+  font-size: 16px;
+  color: var(--print-petrol);
+  pointer-events: none;
+  animation: fly 1s ease-in-out forwards;
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(0, 0) rotate(-20deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(calc(var(--fly-x) / 2), calc(var(--fly-y) / 2 - 24px)) rotate(10deg);
+  }
+  100% {
+    transform: translate(var(--fly-x), var(--fly-y)) rotate(0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plane {
+    animation-duration: 0.01s;
+  }
+}
+
+/* ---- the Quest Log --------------------------------------------------------------------------- */
+
+.questlog {
+  max-width: none;
+}
+
+.questlog__tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.questlog__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.questlog__body:has(.questlog__detail) {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+}
+
+.questlog__list {
+  display: grid;
+  gap: 10px;
+}
+
+.questlog__projectname {
+  margin: 8px 0 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.questlog__project {
+  display: grid;
+  gap: 6px;
+}
+
+.questgroup {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+/* An outline, not a thicker border: the rows under the pointer do not move while a quest is dragged. */
+.questgroup[data-droppable='true'] {
+  outline: 2px dashed var(--petrol);
+  outline-offset: -1px;
+}
+
+/* Where a dragged quest would go in its own group (quest order): a line only; nothing moves until the release. */
+.questrow[data-drop='before'] {
+  box-shadow: 0 -5px 0 -1px var(--petrol), var(--sticker-shadow);
+}
+
+.questrow[data-drop='after'] {
+  box-shadow: 0 5px 0 -1px var(--petrol), var(--sticker-shadow);
+}
+
+/* Read out by screen readers after a quest is moved with the keyboard; not shown. */
+.questlog__said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.questgroup__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.questgroup__face {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.questgroup__count {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--page-deep);
+}
+
+.questgroup__list {
+  list-style: none;
+  margin: 0;
+  padding: 0 6px 6px;
+  display: grid;
+  gap: 3px;
+}
+
+.questrow {
+  border-radius: 7px;
+}
+
+.questrow[data-open='true'] {
+  background: var(--working-soft);
+}
+
+.questrow[data-part='true'] {
+  margin-left: 18px;
+}
+
+.questrow__open {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 13.5px;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.questrow__open:hover {
+  background: var(--page);
+}
+
+.questrow__open:focus-visible {
+  outline: 2px solid var(--petrol);
+  outline-offset: -2px;
+}
+
+.questrow__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.questrow--note {
+  display: flex;
+  gap: 10px;
+  padding: 6px 8px;
+  font-size: 13.5px;
+}
+
+.questrow__part,
+.questrow__next {
+  flex: none;
+  margin-right: 6px;
+  padding: 0 4px;
+  border: 1px dashed var(--edge);
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.questrow__parts {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.questrow__since {
+  flex: none;
+  min-width: 52px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--muted);
+}
+
+.questlog__detail {
+  position: sticky;
+  top: 0;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.questlog__detailhead {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.questlog__detailhead h3 {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+}
+
+.questlog__stamina {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.questlog__stamina .input {
+  flex: none;
+  width: auto;
+}
+
+/* ---- direct lines ---------------------------------------------------------------------------- */
+
+.lines {
+  padding: 2px 6px;
+}
+
+.lines__toggle {
+  padding: 3px 6px;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.lines__how {
+  margin: 4px 6px 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.lines__table {
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.lines__table th {
+  padding: 3px 12px 3px 6px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.lines__table .input {
+  width: auto;
+  padding: 3px 6px;
+}
+
+/* ---- side panels: My Desk and the drawer ----------------------------------------------------- */
+
+.sidepanel {
+  position: fixed;
+  top: 52px;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  width: min(460px, 100vw);
+  overflow-y: auto;
+  padding: 10px 14px 20px;
+  border-left: 1px solid var(--edge);
+  background: var(--page);
+  box-shadow: -12px 0 32px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.sidepanel__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.sidepanel__head h2 {
+  flex: 1;
+  font-size: 17px;
+}
+
+.desk__zone + .desk__zone {
+  margin-top: 16px;
+}
+
+.desk__zone h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.desk__none {
+  margin: 4px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.desk__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.deskitem,
+.noteitem {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+/* The update line: the sentence, then 重開並更新. */
+.desk__update {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.desk__update > .button {
+  flex: none;
+}
+
+.deskitem[data-kind='gate'] {
+  border-left: 4px solid var(--warm);
+}
+
+.deskitem[data-kind='reply'],
+.deskitem[data-kind='stopped'] {
+  border-left: 4px solid var(--alert);
+}
+
+.deskitem__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 4px;
+  font-size: 13.5px;
+}
+
+.deskitem__quest {
+  color: var(--muted);
+}
+
+.deskitem__age {
+  margin-left: auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.deskitem__why {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.deskitem__restated {
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--working-soft);
+}
+
+.deskitem__text,
+.trailentry__note {
+  margin: 0 0 6px;
+  max-height: 240px;
+  overflow: auto;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-family: 'LUDYN Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--terminal-text);
+  background: var(--terminal);
+}
+
+.deskitem__reply {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.deskitem__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.deskitem__actions .input {
+  width: auto;
+  max-width: 160px;
+  padding: 4px 6px;
+}
+
+/* Four choices beside it: the name stays readable, the buttons go to a second line. */
+.noteitem .deskitem__actions .input {
+  min-width: 140px;
+}
+
+.deskitem__stale {
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.deskitem__stale::before {
+  content: '▸ ';
+}
+
+.deskitem__stale[aria-expanded='true']::before {
+  content: '▾ ';
+}
+
+.noteitem__text {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  white-space: pre-wrap;
+}
+
+.noteitem__from {
+  margin: -4px 0 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.noteitem--given {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.drawer__add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.drawer__add .input:first-child {
+  flex: 1 1 100%;
+}
+
+.drawer__add select.input {
+  flex: 1;
+  width: auto;
+}
+
+.drawer__pile {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.drawer__given h3 {
+  margin: 16px 0 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---- the trail: one stamp per change ---------------------------------------------------------- */
+
+.trail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+/* One entry of a quest's trail. Its own class, not "stamp": that is the tilted rubber-stamp label in look.css, which
+   does not wrap (window run, 2026-11-29). */
+.trailentry {
+  display: grid;
+  grid-template-columns: 62px 22px minmax(0, 1fr);
+  gap: 8px;
+  padding: 6px 4px;
+  border-top: 1px solid var(--line);
+}
+
+.trailentry[data-kind='refused'] {
+  color: var(--muted);
+}
+
+.trailentry__time {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.trailentry__face {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.trailentry__face--none {
+  border: 1px dashed var(--edge);
+}
+
+.trailentry__body {
+  min-width: 0;
+  /* A long address or file name, or Chinese with no spaces, breaks anywhere rather than run past the entry. */
+  overflow-wrap: anywhere;
+}
+
+.trailentry__what {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 3px;
+  font-size: 13px;
+}
+
+.trailentry__route {
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--working-soft);
+}
+
+.trailentry__route--desk {
+  background: var(--warm-soft);
+}
+
+.trailentry__quest {
+  color: var(--muted);
+}
+
+.trailentry__reason {
+  margin: 0 0 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stamp__files,
+.trailentry__files {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+
+/* ---- today's journal -------------------------------------------------------------------------- */
+
+.journal__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.journal__filters .input {
+  width: auto;
+}
+
+.journal__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--edge);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---- development panel ------------------------------------------------------------------------ */
+
+.dev__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dev__tools .button[aria-pressed='true'] {
+  color: var(--ivory);
+  background: var(--petrol);
+  border-color: var(--petrol);
+}
+
+.dev__args {
+  font-family: 'LUDYN Mono', monospace;
+  font-size: 12.5px;
+}
+
+/* The two tabs of the Quest Log sit on the light page, not on the dark bar the window's tabs use. */
+.questlog__tabs .tab {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  opacity: 1;
+}
+
+.questlog__tabs .tab[aria-current='true'] {
+  color: var(--ivory);
+  background: var(--petrol);
+  border-color: var(--petrol);
+}
+
+/* The sign at the front of each desk item: what kind it is, by shape. */
+.deskitem__sign {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  color: var(--surface);
+  background: var(--petrol);
+}
+
+.deskitem[data-kind='stopped'] .deskitem__sign,
+.deskitem[data-kind='reply'] .deskitem__sign {
+  background: var(--alert-text);
+}
+
+.deskitem[data-kind='gate'] .deskitem__sign {
+  color: var(--text);
+  background: var(--warm);
+}
+
+.deskitem__stale .deskitem__sign {
+  display: inline-block;
+  margin-right: 6px;
+  color: var(--text);
+  background: var(--warm-soft);
+}
+
+/* By member / in order (quest order): the same look as the two tabs beside it. */
+.questlog__view {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.questlog__view .tab {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  opacity: 1;
+}
+
+.questlog__view .tab[aria-pressed='true'] {
+  color: var(--ivory);
+  background: var(--petrol);
+  border-color: var(--petrol);
+}
+
+.questlog__orderhint {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* In the "in order" view: whose hands the quest is in. */
+.questrow__holder {
+  flex: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Own tools: Settings › Own Tools and the fault slip on My Desk. */
+.owntools {
+  display: grid;
+  gap: 18px;
+}
+
+.owntools__columns {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .owntools__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.owntools__list {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.owntools__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.owntools__row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.owntools__row[aria-current='true'] {
+  border-color: var(--rule);
+}
+
+.owntools__name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.owntools__state {
+  flex: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.owntools__row[data-state='start_failed'] .owntools__state,
+.owntools__row[data-state='disconnected'] .owntools__state,
+.owntools__row[data-state='missing_secret'] .owntools__state,
+.owntools__row[data-state='partly_failing'] .owntools__state {
+  color: var(--alert);
+}
+
+.owntools__form,
+.owntools__server,
+.owntools__confirm,
+.owntools__issue,
+.owntools__caps {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.owntools__title {
+  margin: 0;
+  font-size: 15px;
+}
+
+.owntools__form .field,
+.owntools__choice {
+  display: grid;
+  gap: 4px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.owntools__choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+}
+
+.owntools__choice legend {
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+.owntools__secret {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  padding: 8px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+
+.owntools__command {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--page);
+  font-family: 'LUDYN Mono', monospace;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.owntools__gets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.owntools__gets li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: baseline;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.owntools__gets li[data-changed='true'] {
+  border: 2px solid var(--rule);
+}
+
+.owntools__label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.owntools__tools,
+.owntools__grants {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.owntools__tool {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.owntools__toolhead {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.owntools__new {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--warm);
+  font-size: 12px;
+  font-weight: 700;
+}
+:where(:root[data-theme='dark']) :is(.owntools__new) {
+  color: var(--ink);
+}
+
+.owntools__tooltext {
+  margin: 0;
+  font-size: 13px;
+}
+
+.owntools__marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.owntools__suggested {
+  color: var(--muted);
+}
+
+.owntools__issuerow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.owntools__hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.owntools__grant {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.owntools__table {
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.owntools__table th,
+.owntools__table td {
+  padding: 4px 12px 4px 0;
+  text-align: left;
+}
+
+.desk__fault {
+  display: grid;
+  gap: 6px;
+  border-left: 4px solid var(--alert);
+}
+
+.desk__faulthead {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.desk__faultline {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* The skill cabinet: Settings › Skill Cabinet. Built on the own-tools pieces above. */
+.skills {
+  display: grid;
+  gap: 18px;
+}
+
+.skills__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.skills .owntools__row {
+  flex-wrap: wrap;
+}
+
+.skills__marks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.skills__warn {
+  color: var(--alert);
+}
+
+.skills__card {
+  max-height: 360px;
+  overflow: auto;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.skills__text {
+  font-family: 'LUDYN Mono', monospace;
+  font-size: 13px;
+}
+
+.skills__enclosures {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.skills__hand {
+  display: grid;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.skills__bar select {
+  flex: none;
+  min-width: 120px;
+}
+
+.skills__card--short {
+  max-height: 180px;
+}
+
+/* Settings › Check Recipes. */
+.skills__full {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--page);
+  font-size: 13px;
+}
+
+.skills__full dt {
+  font-weight: 700;
+}
+
+.skills__full dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.skills__seat {
+  display: grid;
+  gap: 4px;
+  cursor: pointer;
+}
+
+/* #19 on the ticket and the desk. */
+.proof__slip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+.proof__stamp {
+  padding: 2px 10px;
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.proof__stamp[data-result='failed'],
+.proof__stamp[data-result='blocked'],
+.proof__stamp[data-result='stale'],
+.proof__stamp[data-result='disturbed'] {
+  border-color: var(--alert);
+  color: var(--alert);
+}
+
+.proof__mark {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.proof__items {
+  flex-basis: 100%;
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+
+.proof__item {
+  display: grid;
+  gap: 2px;
+}
+
+.proof__itemhead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+
+.proof__kind,
+.proof__label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.proof__label {
+  margin-right: 8px;
+}
+
+.proof__ruling[data-ruling='failed'],
+.proof__ruling[data-ruling='blocked'] {
+  color: var(--alert);
+}
+
+.proof__line {
+  margin: 0;
+  font-size: 13px;
+}
+
+.proof__also::before {
+  content: ' / ';
+  color: var(--muted);
+}
+
+.proof__exhibit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+}
+
+.proof__exhibit pre {
+  flex-basis: 100%;
+}
+
+.proof__form {
+  margin-top: 8px;
+}
+
+.proof__formrow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 6px 10px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.proof__desk {
+  display: grid;
+  gap: 6px;
+}
+
+.proof__desk p {
+  margin: 0;
+}
+
+.proof__who {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.proof__desk .desk__wokeLink {
+  justify-self: start;
+  text-align: left;
+}
+
+/* Quests on branches of their own. */
+.questrow__more {
+  flex: none;
+  margin-right: 8px;
+}
+.questlog__branch {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.ownbranches {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ownbranches__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+}
+.ownbranches__what {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ownbranches__what span {
+  font-size: 12px;
+}
+.ownbranches__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-height: 30vh;
+  padding: 8px 10px;
+  overflow: auto;
+  border: 1.5px solid var(--rule);
+  border-top: 0;
+  background: var(--paper);
+  color: var(--print);
+}
+.ownbranches code {
+  overflow-wrap: anywhere;
+}
+.questrow__more .moremenu__button {
+  min-height: 30px;
+  padding: 2px 10px;
+}
+
+/* Lessons kept from the work: the send-back box's 記住 and the used lessons, a turn-in's findings, the desk's gap
+   lines, a quest's estimates and the play note. */
+.workles {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.workles__line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.workles__kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding-left: 22px;
+}
+
+.workles__hint {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--warm-text);
+  font-size: 12.5px;
+}
+
+.workles__used {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 6px;
+  padding: 6px 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.workles__used legend {
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.workles__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.workles__finding {
+  display: grid;
+  gap: 2px;
+}
+
+.workles__sub {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.workles__kind {
+  justify-self: start;
+  margin-left: 22px;
+  min-height: 28px;
+  padding: 2px 8px;
+}
+
+/* one row: the sign, the sentence taking the room left (wrapping inside itself), then the buttons */
+.workles__deskline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+/* two classes: the base .button keeps its words on one line */
+.workles__deskline .workles__desktext {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: left;
+  white-space: normal;
+}
+
+.workles__deskline > .button:not(.workles__desktext) {
+  flex: none;
+}
+
+.workles__estimates {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.workles__estimate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.workles__add {
+  display: flex;
+  gap: 4px;
+}
+
+.workles__number {
+  width: 6em;
+}
+
+.workles__note {
+  color: var(--print);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+  font-size: 13px;
+}
+
+.workles__noteText {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.workles__noteQuest {
+  max-width: 14em;
+}
+
+.workles__note .workles__hint {
+  flex-basis: 100%;
+  padding-left: 0;
+}

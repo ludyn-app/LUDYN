@@ -1,0 +1,1545 @@
+/* The crew frame. Loaded after the game feel, so these win. Only tokens.css colours or mixes of them
+   (tests/colors.test.ts). Nothing moves while idle; nothing under the pointer moves while a button is held: the card
+   tilts are fixed, not hover effects. */
+
+/* ---- the top bar: hold all, then the three usage gauges, then the connection dot ----------------------------- */
+
+.masthead__right {
+  gap: 14px;
+}
+.holdall {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border: var(--gf-ctl);
+  box-shadow: var(--gf-ctl-shadow);
+  background: var(--alert-soft);
+  color: var(--alert-text);
+  font-weight: 900;
+  font-size: 13px;
+  clip-path: var(--gf-cut-small);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.holdall__box {
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+}
+.holdall[data-on='true'] {
+  background: var(--ink);
+  color: var(--coral);
+}
+.holdall[data-on='true'] .holdall__box {
+  background: currentColor;
+}
+.holdall:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.masthead .usage-quotas {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+/* the top bar's folding steps leave the quota alone: since 2026-12-18 it is one ring per maker, with no number on
+   screen, so there is nothing left to drop */
+/* step 3: Stop all off is its box alone (its name on hover and for screen readers); on, it always has words */
+.holdall[data-short='true'] {
+  padding: 0 7px;
+}
+.holdall[data-short='true']:not([data-on='true']) {
+  width: 26px;
+  justify-content: center;
+  padding: 0;
+}
+
+/* ---- the crew column's head: the "隊伍" label and the 名冊／足跡圖／辦公室 switch ----------------------------- */
+
+.crewhead {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 6px 12px;
+}
+.crewhead__label {
+  align-self: flex-start;
+  padding: 1px 16px 2px 8px;
+  background: var(--paper);
+  color: var(--print);
+  font-weight: 900;
+  font-size: 14px;
+  border: var(--gf-ctl);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
+}
+.crewhead__switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.crewhead__switch button {
+  height: 26px;
+  border: var(--gf-ctl);
+  box-shadow: var(--gf-ctl-shadow);
+  background: var(--paper);
+  color: var(--print);
+  font-weight: 900;
+  font-size: 13px;
+  clip-path: var(--gf-cut-small);
+  cursor: pointer;
+}
+.crewhead__switch button[aria-pressed='true'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.crewhead__switch button[aria-pressed='true']) {
+  color: var(--ink);
+}
+.crewhead__switch button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* the project's name over its members only when more than one project is open (the "隊伍" label says the rest) */
+.lineup:not([data-short='true']) .lineup-group:only-child .lineup-group__name {
+  display: none;
+}
+
+/* ---- the crew column's foot: continue all (only when there is someone to continue), custom roles, desk pet ---- */
+
+.lineup__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 2px solid color-mix(in srgb, var(--ivory) 25%, transparent) !important;
+}
+.lineup__foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.lineup__actions .button {
+  width: 100%;
+  background: var(--paper);
+  color: var(--print);
+  font-weight: 900;
+}
+.lineup__actions .button[aria-pressed='true'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.lineup__actions .button[aria-pressed='true']) {
+  color: var(--ink);
+}
+
+/* ---- a member's card: tilted a little, alternately; the words stay upright -------------------- */
+
+.lineup-group__members > .member:not(.member--invite) {
+  --card-tilt: -2deg;
+  transform: rotate(var(--card-tilt));
+}
+.lineup-group__members > .member:not(.member--invite):nth-child(even) {
+  --card-tilt: 2deg;
+}
+.lineup-group__members > .member:not(.member--invite) .member__select {
+  position: relative;
+}
+.lineup-group__members > .member:not(.member--invite) .member__text {
+  transform: rotate(calc(-1 * var(--card-tilt)));
+}
+.member__face {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+}
+/* the maker's mark: over the portrait's bottom-left corner, larger than the corner */
+.member__face .member__mark {
+  position: absolute;
+  left: -11px;
+  bottom: -9px;
+  --mark: 28px;
+  z-index: 3;
+}
+.member__top {
+  min-width: 0;
+}
+.member .situation {
+  font-size: 12px;
+}
+/* only "needs you" is a stamp on the card, on its top-right corner; working and done are said by the line under the name */
+.member .stamp {
+  display: none;
+}
+.member .stamp--needs-you {
+  display: inline-flex;
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  transform: rotate(4deg);
+  background: var(--vermilion);
+  color: var(--ivory);
+  z-index: 3;
+}
+/* the wedge context bar, always in its place */
+.cardctx {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.cardctx .usage-bar {
+  flex: 1;
+  max-width: 104px;
+}
+.cardctx__text {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--gf-soft);
+  white-space: nowrap;
+}
+.cardctx--empty .usage-bar {
+  background: color-mix(in srgb, var(--ink) 25%, var(--paper));
+}
+.member[data-selected='true'] .cardctx__text {
+  color: var(--print);
+}
+/* this CLI has no reminder before acting; a one-line card keeps it in its tooltip. One line that takes no height of its
+   own: the words move up by the 5px they had above them, and it sits in the room that leaves below */
+.member__noWarning {
+  height: 12px;
+  margin-bottom: -12px;
+  font-size: 11px;
+  line-height: 12px;
+  color: var(--gf-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lineup:not([data-short='true']) .lineup-group__members > .member:not(.member--invite) .member__text:has(> .member__noWarning) {
+  padding: 0 0 4px; /* and the row gap's 1px */
+  translate: 0 -5px; /* as much room below the line as above the name, so the tilted edge does not touch it */
+}
+/* where a CLI is chosen: as far from the choices as the fields are from each other (.form), so it reads as its own line */
+.form__group > .cli-no-warning {
+  margin: 14px 0 0;
+}
+.member[data-selected='true'] .member__noWarning {
+  color: var(--print);
+}
+
+/* ---- the short crew column on the other pages: the project's name and small cards ------------- */
+
+.lineup[data-short='true'] .lineup-group__name {
+  display: block;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 10px 0 6px 4px;
+  color: var(--ivory);
+  font-size: 12px;
+}
+.lineup[data-short='true'] .lineup-group__members {
+  gap: 8px;
+}
+.lineup[data-short='true'] .member {
+  border-width: 2.5px;
+  box-shadow: var(--gf-ctl-shadow);
+  border-radius: 0;
+}
+.lineup[data-short='true'] .member__select {
+  padding: 4px 8px 4px 4px;
+  gap: 8px;
+}
+/* The portrait is cut to 32×32 inside a 2px ink frame and never reaches the words; no status dot (b's sign is
+   replaced: the state is written on the card, and 需要你 marks the most urgent one). */
+.lineup[data-short='true'] .pose {
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+  overflow: hidden;
+  clip-path: none;
+}
+.lineup[data-short='true'] .pose::before {
+  content: none;
+}
+.lineup[data-short='true'] .pose__face {
+  width: 100%;
+  height: 100%;
+  clip-path: none;
+  object-fit: contain;
+  object-position: center;
+}
+.lineup[data-short='true'] .pose__sign {
+  display: none;
+}
+.lineup[data-short='true'] .member__mark {
+  display: none;
+}
+.lineup[data-short='true'] .member__name {
+  font-size: 13px;
+}
+.lineup[data-short='true'] .member .stamp--needs-you {
+  top: -8px;
+  font-size: 11px;
+}
+
+/* the "on screen" switch sits in the card's bottom-right corner, so the words get the width */
+.lineup-group__members > .member:not(.member--invite) {
+  position: relative;
+}
+.lineup-group__members > .member .member__shown {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  margin: 0;
+  z-index: 3;
+}
+.member .situation {
+  flex-wrap: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.member .guessed {
+  font-size: 11px;
+  padding: 0 3px;
+}
+/* the short column's cards: the name, then the sentence and clock */
+.lineup[data-short='true'] .member__text {
+  display: grid;
+}
+
+/* ---- the member's work area: the body under the head (work + "手上的差事" ticket) ------------------------------ */
+
+.pane__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 16px;
+}
+.pane__work {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* the head's row: ribbon, flag, round, clock; the second line with the maker's mark and model */
+.stage__header {
+  align-items: flex-start;
+  flex-wrap: nowrap !important;
+}
+.stage__who {
+  flex: 1;
+}
+.stage__line {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+/* the situation as a flag and the clock as a black box (the words stay the Situation's own, for screen readers) */
+.stage__now .situation {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  background: none;
+  clip-path: none;
+  font-family: inherit;
+}
+.stage__now [data-testid='member-sentence'] {
+  padding: 1px 16px 2px 10px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 15px;
+  border: var(--gf-ctl);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
+}
+.stage__now .situation[data-situation='asking'] [data-testid='member-sentence'],
+.stage__now .situation[data-situation='crashed'] [data-testid='member-sentence'] {
+  background: var(--vermilion);
+  color: var(--ivory);
+}
+.stage__now .situation[data-situation='finished'] [data-testid='member-sentence'] {
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.stage__now .situation[data-situation='finished'] [data-testid='member-sentence']) {
+  color: var(--ink);
+}
+.stage__now .situation[data-situation='away'] [data-testid='member-sentence'],
+.stage__now .situation[data-situation='fresh'] [data-testid='member-sentence'],
+.stage__now .situation[data-situation='idle'] [data-testid='member-sentence'] {
+  background: color-mix(in srgb, var(--ivory) 80%, var(--petrol));
+}
+.stage__now .situation__clock {
+  padding: 1px 10px;
+  background: var(--tag);
+  color: var(--ivory);
+  font-family: LUDYNMono, monospace;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%);
+}
+.stage__now .situation__clock::before {
+  content: none;
+}
+/* the clock and 推測 moved to the second line, before the model */
+.stage__now--moved {
+  margin-right: 8px;
+  font-size: 12px;
+}
+.roundcells {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.roundcells__name {
+  padding: 1px 10px;
+  background: var(--tag);
+  color: var(--ivory);
+  font-weight: 900;
+  font-size: 13px;
+}
+.roundcells__cell {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  background: var(--mint);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 12px;
+  transform: skewX(-12deg);
+}
+.roundcells__cell[data-open='true'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.roundcells__cell[data-open='true']) {
+  color: var(--ink);
+}
+.stage__role {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+.stage__model {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ivory);
+  font-weight: 900;
+}
+/* in the head the model is plain words after the CLI's name, not chips */
+.stage__model .member__tool {
+  display: none;
+}
+.stage__model .usage-badge {
+  border: 0 !important;
+  padding: 0;
+  background: none;
+  color: var(--ivory) !important;
+  font-weight: 900;
+}
+.stage__model .usage-badge[data-source='setting'] {
+  opacity: 0.85;
+}
+.stage__model .usage-badge + .usage-badge::before {
+  content: '· ';
+}
+.headctx {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.headctx .usage-bar {
+  width: 48px;
+  background: color-mix(in srgb, var(--ivory) 35%, var(--petrol));
+}
+.headctx__text {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--ivory);
+}
+.stage__actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: none;
+}
+.stage__actions .button {
+  background: var(--paper);
+  color: var(--print);
+  font-weight: 900;
+}
+
+/* "⋯": the secondary actions */
+.moremenu {
+  position: relative;
+  display: inline-flex;
+}
+.moremenu__button {
+  min-width: 40px;
+  font-weight: 900;
+}
+.moremenu__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: 6px 0;
+  background: var(--paper);
+  border: var(--gf-ctl);
+  box-shadow: var(--gf-ctl-shadow);
+}
+.moremenu__list button {
+  padding: 7px 14px;
+  border: 0;
+  background: none;
+  color: var(--print);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.moremenu__list button:hover,
+.moremenu__list button:focus-visible {
+  background: var(--pick);
+}
+.moremenu__list button[aria-pressed='true']::after {
+  content: ' ✓';
+}
+.moremenu__list hr {
+  margin: 4px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.moremenu__list .moremenu__danger {
+  color: var(--alert-text);
+}
+
+/* ---- "手上的差事": a ticket at the right; side by side, one line under the head ----------------- */
+
+.questticket {
+  flex: none;
+  box-sizing: border-box;
+  width: 300px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  padding: 16px 6px 8px;
+  margin: 8px 6px 4px 0;
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-big);
+  box-shadow: var(--gf-big-shadow);
+  transform: rotate(0.4deg);
+  position: relative;
+  overflow: visible;
+}
+.questticket__label {
+  position: absolute;
+  top: -10px;
+  left: 18px;
+  margin: 0;
+  padding: 0 14px 1px 8px;
+  background: var(--gold);
+  border: var(--gf-ctl);
+  font-size: 12px;
+  font-weight: 900;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%);
+}
+:where(:root[data-theme='dark']) :is(.questticket__label) {
+  color: var(--ink);
+}
+.openquest {
+  display: inline;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.openquest:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.questticket__parts,
+.questticket__files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+.questticket__parts li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.questticket__box {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--rule);
+}
+.questticket__parts li[data-done='true'] .questticket__box {
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.questticket__parts li[data-done='true'] .questticket__box) {
+  color: var(--ink);
+}
+.questticket__files {
+  padding-top: 8px;
+  border-top: 1px dashed var(--edge);
+  font-family: LUDYNMono, monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+.questticket__none {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.inhandstrip {
+  margin: 0 5px 0 0;
+  padding: 3px 10px;
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-ctl);
+  font-size: 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+.inhandstrip__title {
+  font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.inhandstrip__none {
+  color: var(--muted);
+}
+
+/* ---- side by side ---------------------------------------------------------- */
+
+/* the pane with the keyboard has a gold frame and the "鍵盤在這裡" tag (words, not colour alone) */
+.crew[data-many='true'] .pane {
+  position: relative;
+  border: 3px solid var(--rule) !important;
+  background: color-mix(in srgb, var(--petrol) 80%, var(--ivory));
+}
+.crew[data-many='true'] .pane[data-focused='true'] {
+  border-color: var(--gold) !important;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.pane__keyboard {
+  position: absolute;
+  top: 0;
+  left: 60px;
+  z-index: 4;
+  padding: 0 12px 1px 8px;
+  background: var(--gold);
+  color: var(--ink);
+  border: var(--gf-ctl);
+  font-size: 11px;
+  font-weight: 900;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%);
+}
+.stage__header[data-split='true'] .stage__name {
+  font-size: 18px;
+  padding: 0 22px 2px 12px;
+}
+.stage__header[data-split='true'] .pose {
+  width: 44px;
+  height: 48px;
+}
+/* the one message box under the crew */
+.crew__composer {
+  flex: none;
+  padding: 0 14px 10px 10px;
+}
+.crew__composer .composer {
+  position: relative;
+  background: var(--paper);
+  border: var(--gf-big);
+  border-radius: 18px 4px 18px 4px;
+  box-shadow: var(--gf-big-shadow);
+  margin: 10px 5px 4px 18px;
+  padding: 12px 14px 12px 16px;
+  color: var(--print);
+}
+.crew__composer .composer__box {
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+}
+
+/* ---- the message box: "你" on its top-left, the key badge on the send button ------------------ */
+
+.composer {
+  position: relative;
+}
+.composer__you {
+  position: absolute;
+  top: -12px;
+  left: 18px;
+  z-index: 2;
+  padding: 0 14px 1px 8px;
+  background: var(--gold);
+  color: var(--ink);
+  border: var(--gf-ctl);
+  font-size: 12px;
+  font-weight: 900;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%);
+}
+.composer--folded .composer__you {
+  display: none;
+}
+.composer__buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.composer__sendwrap {
+  position: relative;
+  display: inline-flex;
+}
+.composer__key {
+  position: absolute;
+  top: -12px;
+  right: -6px;
+  z-index: 2;
+  padding: 0 7px;
+  background: var(--tag);
+  color: var(--ivory);
+  font-family: LUDYNMono, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  clip-path: var(--gf-cut-small);
+}
+.composer__small {
+  display: inline-flex;
+  gap: 8px;
+}
+.composer [data-testid='composer-send']:not(:disabled) {
+  background: var(--vermilion) !important;
+  color: var(--ivory) !important;
+}
+
+/* ---- the CLI not started yet: one paper in the middle, a plain start button --------------------- */
+
+.pane [data-testid='not-started'] {
+  max-width: 460px;
+  margin: auto;
+  padding: 16px 18px;
+  transform: rotate(-1deg);
+  font-weight: 900;
+}
+.pane [data-testid='not-started'] p {
+  margin: 0 0 12px;
+}
+
+.crew__composer .composer [data-testid='composer-send'] {
+  min-height: 44px;
+  padding: 0 24px !important;
+  font-size: 18px !important;
+  font-weight: 900;
+}
+
+/* ---- the system map filled in: the dotted petrol ground, one big paper, the title on a gold ribbon -- */
+
+.sysmap--fill {
+  background-color: var(--petrol) !important;
+  background-image: var(--gf-ground);
+  background-size: var(--gf-ground-size);
+  padding: 12px 17px 17px 12px;
+}
+.sysmap--fill .sysmap__tools {
+  margin-bottom: 10px;
+}
+.sysmap--fill .sysmap__body {
+  background: var(--paper);
+  border: var(--gf-big);
+  box-shadow: var(--gf-big-shadow);
+  padding: 10px;
+}
+.sysmap--fill > p,
+.sysmap--fill .board__small {
+  color: var(--ivory);
+}
+/* a notice there has its own pale ground (ivory on it could not be read) */
+.sysmap--fill > .wiki__notice {
+  color: var(--warm-text);
+}
+.sysmap__title {
+  margin: 0;
+  justify-self: start;
+}
+.sysmap--fill .sysmap__title {
+  flex: 0 1 auto;
+  padding: 1px 30px 4px 14px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 900;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%);
+}
+.sysmap--fill .sysmap__tools .sysmap__name {
+  margin-left: auto;
+}
+.sysmap__back {
+  font-weight: 900;
+  font-size: 16px;
+  min-width: 40px;
+}
+.sysmap__tools .sysmap__name {
+  flex: 0 1 240px;
+}
+.sysmap__canvas {
+  position: relative;
+}
+.sysmap__history {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 6;
+  display: inline-flex;
+  gap: 6px;
+}
+.sysmap__history .button {
+  padding: 2px 8px;
+  font-size: 12px;
+  background: var(--paper);
+}
+
+/* ---- the project list ------------------------------------------------------------------- */
+
+.page--lobby .card__actions {
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+.page--lobby .card__actions .button {
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 900;
+  background: var(--paper);
+  clip-path: var(--gf-cut-small);
+}
+.page--lobby .moremenu__list {
+  right: auto;
+  left: 0;
+}
+.lobby__star {
+  position: relative;
+}
+.lobby__ask {
+  position: relative;
+  margin: 14px 0 6px 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-big);
+  box-shadow: var(--gf-big-shadow);
+  border-radius: 14px 4px 14px 4px;
+  font-weight: 700;
+  max-width: 340px;
+}
+.lobby__ask::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 30px;
+  width: 16px;
+  height: 16px;
+  background: var(--paper);
+  border-left: var(--gf-big);
+  border-top: var(--gf-big);
+  transform: rotate(45deg);
+}
+.lobby__asktext {
+  line-height: 1.45;
+}
+
+.lineup-group__members > .member:not(.member--invite) .cardctx {
+  padding-right: 26px;
+}
+.crew[data-many='true'] .pane {
+  padding-top: 20px;
+}
+
+/* ---- the run sheet: two blocks even when empty, the list on paper and the terminal in ink; each says its own
+   sentence, so the two never run into one line ------------------------------------------------------ */
+
+.runsheet__body {
+  flex: 1;
+  min-height: 320px;
+}
+.runsheet__list {
+  padding: 12px;
+  border: var(--gf-ctl);
+  background: var(--surface);
+  min-height: 200px;
+}
+.runsheet__body > section:last-child:has(> .runsheet__note--pick) {
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+  background: var(--terminal);
+  border: var(--gf-big);
+  box-shadow: var(--gf-big-shadow);
+}
+.runsheet__note--pick {
+  color: var(--terminal-text) !important;
+  font-weight: 700;
+}
+
+/* ---- the "這輪完成！" banner and the slips' new frames ---------------- */
+
+.turndone {
+  padding: 2px 18px 3px 12px;
+  background: var(--mint);
+  color: var(--ink);
+  border: var(--gf-big);
+  box-shadow: var(--gf-ctl-shadow);
+  font-weight: 900;
+  font-size: 17px;
+  transform: rotate(-3deg);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
+  animation: turndone 1.6s ease-out both;
+}
+@keyframes turndone {
+  0% {
+    opacity: 0;
+    transform: translateX(-24px) rotate(-3deg) scale(0.9);
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(0) rotate(-3deg) scale(1.06);
+  }
+  25%,
+  80% {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-3deg) scale(1);
+  }
+}
+html[data-motion='off'] .turndone {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .turndone {
+    animation: none;
+  }
+}
+
+/* the slips: a big-block frame (3 px ink, hard shadow); the contents and buttons stay as they are */
+.pane .slip--request,
+.pane .slip--clearance {
+  position: relative;
+  margin: 12px 6px 12px 0;
+  padding: 12px 14px;
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-big);
+  border-radius: 0;
+  box-shadow: var(--gf-big-shadow);
+}
+/* the clearance slip is told apart without reading: a gold-and-black striped band on its top edge */
+.pane .slip--clearance {
+  padding-top: 20px;
+}
+.pane .slip--clearance::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(135deg, var(--gold) 0 10px, var(--ink) 10px 20px);
+}
+.pane .slip--request .slip__head strong,
+.pane .slip--clearance .slip__head strong {
+  font-size: 15px;
+  font-weight: 900;
+}
+.pane .slip--request .slip__question legend {
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+/* the options: control-tier cut-corner buttons, the chosen one gold */
+.pane .slip--request .choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border: var(--gf-ctl);
+  box-shadow: var(--gf-ctl-shadow);
+  background: var(--paper);
+  clip-path: var(--gf-cut-small);
+  cursor: pointer;
+}
+.pane .slip--request .choice[data-selected='true'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.pane .slip--request .choice[data-selected='true']) {
+  color: var(--ink);
+}
+.pane .slip--request .choice input {
+  accent-color: var(--ink);
+}
+.pane .slip--request .form__field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pane .slip--request .form__field > span {
+  font-weight: 900;
+  white-space: nowrap;
+}
+.pane .slip--request .form__field .input {
+  flex: 1;
+  border: 0;
+  border-bottom: 2px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+}
+
+/* the switch's segments take the width their words need (English "Stamp Map" stays on one line in 240 px) */
+.crewhead__switch {
+  display: flex;
+}
+.crewhead__switch button {
+  flex: 1 1 auto;
+  padding: 0 6px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+/* the foot's two buttons share the width; long English words wrap instead of pushing past the column */
+.lineup__foot {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.lineup__foot .button {
+  min-width: 0;
+  padding: 4px 6px;
+  white-space: normal;
+}
+
+/* narrower windows (crew-860-roster): the rings sit closer before the tabs have to fold into a menu */
+@media (max-width: 1100px) {
+  .masthead .usage-quotas {
+    gap: 6px;
+  }
+  .masthead__right {
+    gap: 8px;
+  }
+  .holdall {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+}
+.lineup__foot .button {
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 4px 4px;
+}
+
+/* the middle of the work area scrolls by itself, so the head stays on top and the message box at the bottom however
+   long the worksheet and the cards are */
+.pane__body {
+  overflow: hidden;
+  padding-top: 10px;
+}
+.pane__work {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pane__work > .drawer:not([data-lifted='true']) {
+  flex: none;
+}
+/* "這輪完成！" lies over the head's row instead of pushing it (it is there for 1.6 s; the row must not move) */
+.stage__line {
+  position: relative;
+}
+.turndone {
+  position: absolute;
+  left: 0;
+  top: -6px;
+  z-index: 5;
+  pointer-events: none;
+  white-space: nowrap;
+}
+/* the banner lies under the name (over the model line for its 1.6 s), never over the name itself */
+.turndone {
+  top: calc(100% - 4px);
+  left: 40px;
+}
+
+/* ---- smaller corrections ------------- */
+
+/* 1: the banner stands where the status flag is, the flag hidden meanwhile; never over the name */
+.turndone {
+  position: static !important;
+  top: auto;
+  left: auto;
+}
+.stage__now[data-done='true'] [data-testid='member-sentence'] {
+  display: none;
+}
+/* 7: the box itself has no red or dashed ring (it would read as a second vermilion); the bubble's frame turns gold */
+.composer__box,
+.composer__box:focus,
+.composer__box:focus-visible {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.composer:focus-within {
+  box-shadow: 5px 5px 0 var(--gold) !important;
+}
+
+/* 3: the card with the keyboard is gold (an older look.css rule with a longer selector kept it ivory), and the cards
+   tilt ±3°, enough to see; the words are turned back upright. */
+.lineup-group__members > .member[data-selected='true']:not(.member--invite) {
+  background: linear-gradient(100deg, var(--gold), var(--gf-gold-light));
+}
+:where(:root[data-theme='dark']) :is(.lineup-group__members > .member[data-selected='true']:not(.member--invite)) {
+  color: var(--ink);
+}
+.lineup-group__members > .member:not(.member--invite) {
+  --card-tilt: -3deg;
+}
+.lineup-group__members > .member:not(.member--invite):nth-child(even) {
+  --card-tilt: 3deg;
+}
+/* 2: the status words are never cut: "推測" is said in the head, not on the card; the clock moves to its own line */
+.member .guessed {
+  display: none;
+}
+.member .situation {
+  flex-wrap: wrap;
+  white-space: normal;
+  overflow: visible;
+  row-gap: 0;
+}
+.member .situation [data-testid='member-sentence'] {
+  white-space: nowrap;
+}
+.member .situation__clock {
+  white-space: nowrap;
+}
+/* 5: "the window is too small for N" is a strip of its own over the work area, as wide as it, covering nothing */
+.viewbar--warning {
+  position: static !important;
+  transform: none !important;
+  max-width: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 8px 14px 0 10px;
+  padding: 4px 10px;
+  border: var(--gf-ctl) !important;
+  background: var(--warm-soft);
+  color: var(--print);
+  font-weight: 700;
+}
+/* 13: no sideways scroll bar in the work area's middle */
+.pane__work {
+  overflow-x: hidden;
+}
+/* 13: the settings page's usage gauges wrap inside its sheet */
+.settings .usage-quotas {
+  flex-wrap: wrap;
+}
+/* 12: the worksheet keeps at least 200 px, so its source stamp ("工作紙完整／只有文字") is never covered by the
+   terminal drawer; the middle scrolls when there is less room */
+.pane .sheet {
+  flex: 1 0 200px;
+  min-height: 200px;
+}
+/* The terminal lifted: the worksheet is a strip, its head. */
+.pane .sheet:has(+ .drawer[data-lifted='true']) {
+  box-sizing: border-box;
+  flex: none;
+  height: 48px;
+  min-height: 48px;
+  overflow: hidden;
+}
+.pane .sheet:has(+ .drawer[data-lifted='true']) > .sheet__list {
+  visibility: hidden;
+}
+.sheet__tab--strip {
+  position: static;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pane__work > .drawer[data-lifted='true'] {
+  flex: 5 1 140px;
+  min-height: 140px;
+}
+/* 15: the play window's head on narrow windows */
+.play__more {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .play__head [data-testid='play-external'],
+  .play__head [data-testid='play-pin'],
+  .play__head .play__menuwrap {
+    display: none;
+  }
+  .play__more {
+    display: inline-flex;
+  }
+  .play__head {
+    flex-wrap: nowrap;
+  }
+}
+
+/* 16: the other pages in the same street-sticker hand: the quest log's title on a gold ribbon; tabs, rows and cards
+   square with an ink frame (as on the crew page and Git); selects and check boxes in the kit's look */
+.shell__main > .page .toolbar__title {
+  display: inline-block;
+  padding: 1px 30px 4px 14px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 900;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%);
+}
+.shell__main .questlog__tabs .tab,
+.shell__main .questlog__view .tab,
+.shell__main .settings__tab {
+  border: var(--gf-ctl) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--gf-ctl-shadow);
+  background: var(--paper);
+  color: var(--print);
+  font-weight: 900;
+}
+.shell__main .questlog__tabs .tab[aria-selected='true'],
+.shell__main .questlog__tabs .tab[aria-current='true'],
+.shell__main .questlog__view .tab[aria-pressed='true'],
+.shell__main .settings__tab[aria-current='page'],
+.shell__main .settings__tab[aria-current='true'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.shell__main .questlog__tabs .tab[aria-selected='true'], .shell__main .questlog__tabs .tab[aria-current='true'], .shell__main .questlog__view .tab[aria-pressed='true'], .shell__main .settings__tab[aria-current='page'], .shell__main .settings__tab[aria-current='true']) {
+  color: var(--ink);
+}
+.shell__main .questrow,
+.shell__main .setting,
+.shell__main .team-board .card,
+.shell__main .board .card {
+  border: var(--gf-ctl) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--gf-ctl-shadow);
+}
+.shell select,
+.shell .select {
+  border: var(--gf-ctl);
+  border-radius: 0;
+  background-color: var(--paper);
+  color: var(--print);
+  font-weight: 700;
+}
+.shell input[type='checkbox'] {
+  accent-color: var(--ink);
+
+
+}
+.shell__main .questgroup {
+  border: var(--gf-ctl) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--gf-ctl-shadow);
+}
+/* 17: no tab yet: one card in the middle, 開試玩分頁 the page's one vermilion */
+.play__empty {
+  align-self: center;
+  margin: auto;
+  max-width: 520px;
+  padding: 16px 18px;
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-big);
+  box-shadow: var(--gf-big-shadow);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+.play__empty h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 900;
+}
+.play__empty p {
+  margin: 0 0 10px;
+}
+.play__emptybuttons {
+  display: flex;
+  gap: 12px;
+}
+.play__emptynote {
+  color: var(--muted);
+  font-size: 13px;
+}
+/* send's words in ink on vermilion (ivory there is 3.24:1, under 4.5:1; smoke-look) */
+.composer [data-testid='composer-send']:not(:disabled) {
+  color: var(--print) !important;
+}
+
+/* The consent card folds to a 44 px bar; the middle scrolls; one vermilion ------- */
+.consent--folded {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  max-height: 44px;
+  padding: 0 10px !important;
+  overflow: hidden;
+  flex: none;
+}
+.consent--folded strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.consent--folded .consent__names {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  /* a block, not a flex row: the ellipsis only works on a line of text */
+  display: block;
+}
+.consent--folded .consent__names code + code {
+  margin-left: 8px;
+}
+.consent--folded .button {
+  flex: none;
+  padding: 2px 10px;
+}
+/* while a clearance slip waits, its 准這次 is the one vermilion: send turns plain */
+.workspace:has(.pane[data-focused='true'] [data-testid='clearance-slip']) [data-testid='composer-send']:not(:disabled) {
+  background: var(--paper) !important;
+  color: var(--print) !important;
+}
+/* the head's first line never wraps; useCellsFit drops the round's cells when it would not fit */
+.stage__line {
+  flex-wrap: nowrap !important;
+  overflow: hidden;
+}
+.stage__plate {
+  flex: none;
+}
+.stage__line {
+  padding-bottom: 5px;
+}
+/* rows laid out again when they do not fit: each row at least MIN_CELL_HEIGHT (312 px), scrolling */
+.crew[data-flow='true'] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.crew[data-flow='true'] > .crew__row-wrap {
+  flex: none;
+  min-height: 312px;
+  height: 312px;
+}
+.crew[data-flow='true'] .crew__cell-wrap {
+  flex: 1 1 0;
+}
+.roundcells,
+.roundcells__name,
+.stage__now,
+.stage__now .situation {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* ---- more corrections --------------------------- */
+
+/* the card's "put on screen" switch: right side, vertically centred, 26×26, ink frame and hard shadow; the card's button
+   leaves it 42 px so the switch never lies over it; never gold or vermilion */
+.lineup-group__members > .member:not(.member--invite) .member__select {
+  padding-right: 46px;
+}
+.lineup-group__members > .member .member__shown {
+  top: 50% !important;
+  bottom: auto !important;
+  right: 10px !important;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--rule);
+  border-radius: 0;
+  box-shadow: 2px 2px 0 var(--ink);
+  background: var(--paper);
+  transform: rotate(calc(-1 * var(--card-tilt, 0deg)));
+}
+.member__screen {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.member__shown[aria-checked='false'] .member__screen--second {
+  stroke-dasharray: 2 1.5;
+}
+.member__shown[aria-checked='true'] {
+  background: var(--chosen);
+}
+.member__shown[aria-checked='true'] .member__screen {
+  fill: var(--ivory);
+  stroke: var(--ivory);
+}
+.member__shown[aria-disabled='true'] {
+  cursor: default;
+}
+/* the card's clock wraps under the status words. On the same line a "·" stands between them; wrapped to the next line
+   it goes. Every part keeps a 12px left margin that the line pulls back (margin-left: -12px) and clips (overflow:
+   hidden): the dot sits in that margin, so at a line's start it is cut off. */
+.member .situation {
+  margin-left: -12px;
+  column-gap: 0;
+  overflow: hidden;
+  /* the pulled-back 12px are still inside this box, so overflow alone does not cut them (a dot hung before a
+     wrapped clock in the short column); the box's own left 12px are clipped off */
+  clip-path: inset(0 0 0 12px);
+}
+.member .situation > * {
+  margin-left: 12px;
+}
+.member .situation > .situation__clock {
+  position: relative;
+}
+.member .situation > .situation__clock::before,
+.member .situation > .situation__clock[data-warmth]::before {
+  content: '·';
+  position: absolute;
+  left: -9px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.lineup-group__members > .member:not(.member--invite) .cardctx {
+  padding-right: 0;
+}
+/* the project list under 1000 px: no hero, the cards start at the top left (crew-frame .win[data-narrow] .hero) */
+@media (max-width: 999px) {
+  .page--lobby .lobby__crew {
+    display: none;
+  }
+}
+.ticket__stub .stamp--needs-you {
+  display: inline-flex;
+  margin-top: 6px;
+  background: var(--vermilion);
+  color: var(--ivory);
+  font-size: 12px;
+  transform: rotate(-4deg);
+}
+.ticket__stub .stamp--needs-you {
+  color: var(--print);
+}
+/* The last round thin boxes become square ink frames (the board's sections, Git's diff box, the shelf's 整併籃) and
+   check boxes take the kit's look (an ink square, filled ink with an ivory tick when on) */
+.shell__main .board__section,
+.shell__main .git__diff,
+.shell__main .lessonmap__basket,
+.shell__main .foldbasket,
+.shell__main .lessonmap__box {
+  border: var(--gf-ctl) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--gf-ctl-shadow);
+}
+.shell input[type='checkbox']:not(.switch) {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0 4px 0 0;
+  border: 2px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  display: inline-grid;
+  place-items: center;
+  vertical-align: -3px;
+  cursor: pointer;
+}
+.shell input[type='checkbox']:not(.switch):checked {
+  background: var(--ink);
+}
+.shell input[type='checkbox']:not(.switch):checked::after {
+  content: '';
+  width: 4px;
+  height: 8px;
+  margin-top: -2px;
+  border: solid var(--ivory);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.shell input[type='checkbox']:not(.switch):focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+.shell input[type='checkbox']:not(.switch):disabled {
+  border-style: dashed;
+  cursor: default;
+}
+.lineup-group__members > .member .member__shown[aria-checked='true'] {
+  background: var(--chosen);
+}
+/* the card's needs-you stamp stays within 12 px of the card in both languages (smoke-motion judges it) */
+.lineup-group__members > .member .stamp--needs-you {
+  top: -9px;
+  right: 0;
+  max-width: calc(100% - 40px);
+}
+/* smoke root causes B: one side at a time, the conflict's explanation folds to one line */
+.drd__strip--short {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.drd__strip--short .drd__fold {
+  flex: 1;
+  min-width: 0;
+}
+.drd__strip--short .drd__fold summary {
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

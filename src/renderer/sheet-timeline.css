@@ -1,0 +1,128 @@
+/* What one round did, in order: a dot per kind, by colour and by the sign in it. */
+
+.timeline {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.timeline > li {
+  position: relative;
+  min-height: 34px;
+  padding: 4px 0 10px 38px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.timeline > li::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+.timeline > li:first-child::before {
+  top: 10px;
+}
+.timeline > li:last-child::before {
+  bottom: auto;
+  height: 12px;
+}
+.timeline__dot {
+  position: absolute;
+  left: 1px;
+  top: 3px;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--print);
+  background: var(--paper);
+  border: 2px solid var(--rule);
+  border-radius: 50%;
+}
+.timeline > li[data-kind='read'] .timeline__dot {
+  background: var(--graph-code);
+}
+:where(:root[data-theme='dark']) :is(.timeline > li[data-kind='read'] .timeline__dot) {
+  color: var(--ink);
+}
+.timeline > li[data-kind='change'] .timeline__dot {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.timeline > li[data-kind='change'] .timeline__dot) {
+  color: var(--ink);
+}
+.timeline > li[data-kind='run'] .timeline__dot {
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.timeline > li[data-kind='run'] .timeline__dot) {
+  color: var(--ink);
+}
+.timeline > li[data-kind='ask'] .timeline__dot {
+  background: var(--coral);
+}
+:where(:root[data-theme='dark']) :is(.timeline > li[data-kind='ask'] .timeline__dot) {
+  color: var(--ink);
+}
+.timeline > li[data-kind='report'] .timeline__dot {
+  background: var(--sheet-report);
+}
+:where(:root[data-theme='dark']) :is(.timeline > li[data-kind='report'] .timeline__dot) {
+  color: var(--ink);
+}
+.timeline > li[data-failed='true'] .timeline__dot {
+  box-shadow: 0 0 0 3px var(--alert-text);
+}
+.timeline__what {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.timeline__words {
+  display: -webkit-inline-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  vertical-align: top;
+}
+.timeline__code,
+.timeline__what ul {
+  font-family: LUDYNMono, monospace;
+  font-size: 12px;
+}
+.timeline__what ul {
+  margin: 2px 0 0;
+  padding-left: 18px;
+}
+.timeline__fold {
+  min-height: 24px;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.timeline__bad {
+  color: var(--alert-text);
+  font-weight: 900;
+}
+.timeline__last {
+  display: block;
+  font-size: 12px;
+}
+.timeline time {
+  flex: none;
+  padding-top: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}

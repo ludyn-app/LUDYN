@@ -1,0 +1,823 @@
+/* The system map filled in (SystemMapPanel.tsx; priority 3-1). Colours only from tokens.css. */
+
+/* Filling the window: over the main area, the left rail and the top bar staying. */
+.sysmap--fill {
+  position: fixed;
+  inset: 44px 0 0 80px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  background: var(--page);
+  overflow: hidden;
+}
+.sysmap--fill .sysmap__body {
+  flex: 1;
+  min-height: 0;
+}
+.sysmap--fill .sysmap__canvas,
+.sysmap--fill .sysmap__side {
+  height: auto;
+  max-height: none;
+  min-height: 0;
+}
+.sysmap__tools {
+  flex-wrap: wrap;
+}
+/* The new node's name: wide enough to read what is typed (it was cut to two characters at 1366). */
+.sysmap__tools .input {
+  flex: 1 1 180px;
+  min-width: 160px;
+}
+/* The map first: the side is as wide as what it shows; with nothing chosen and the changes folded, only the toggle. */
+.sysmap__body {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.sysmap__side {
+  width: 260px;
+}
+.sysmap__side--slim {
+  width: auto;
+}
+.sysmap__changesToggle {
+  align-self: flex-start;
+  white-space: nowrap;
+}
+
+/* The breadcrumb of boards under nodes. */
+.sysmap__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+/* A sticky note: gold paper; a text: words only. */
+.sysmap__sticky {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 110px;
+  max-width: 220px;
+  min-height: 70px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--rule);
+  background: var(--warm-soft);
+  color: var(--text);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 30%, transparent);
+  box-sizing: border-box;
+  white-space: pre-wrap;
+}
+.sysmap__text {
+  padding: 4px 6px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 900;
+  white-space: pre-wrap;
+  background: transparent;
+}
+.sysmap__text .react-flow__handle {
+  opacity: 0;
+}
+/* A node's scrap link: a small label under the node, outside its box, so the node keeps its size and place. */
+.sysmap__node:has(.sysmap__scrap) {
+  position: relative;
+}
+.sysmap__scrap {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  pointer-events: none;
+}
+.sysmap__note {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+.sysmap__enter {
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1.5px solid var(--rule);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* A group: a dashed frame with its title, behind its nodes; folded, one node. */
+.sysmap__frame {
+  width: 100%;
+  height: 100%;
+  border: 2px dashed var(--edge);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--petrol) 6%, transparent);
+  box-sizing: border-box;
+}
+.sysmap__frameTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  font-size: 13px;
+}
+.sysmap__frameTitle small {
+  color: var(--muted);
+}
+.sysmap__fold {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.sysmap__frame--folded {
+  width: auto;
+  height: auto;
+  min-width: 140px;
+  padding: 6px 4px;
+  border-style: solid;
+  border-color: var(--rule);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--edge);
+}
+
+/* Two kinds of line: flow solid, influence dashed with its sign; a loop's back edge dotted, over the top. */
+.sysmap__edge--influence path {
+  stroke-dasharray: 7 5;
+}
+.sysmap__edge--loop path {
+  stroke-dasharray: 2 5;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.sysmap__arcLabel {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: all;
+  font-size: 12px;
+}
+.sysmap__badge {
+  padding: 1px 8px;
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  font-weight: 900;
+}
+.sysmap__badge[data-kind='reinforcing'] {
+  background: var(--coral);
+  color: var(--ink);
+}
+.sysmap__badge[data-kind='balancing'] {
+  background: var(--mint);
+  color: var(--ink);
+}
+.sysmap__badge[data-kind='loop'] {
+  background: var(--surface);
+  color: var(--text);
+}
+.sysmap__sign {
+  font-size: 16px;
+  font-weight: 900;
+}
+.sysmap__arcWords {
+  padding: 0 4px;
+  background: var(--surface);
+}
+
+/* Far away: names only (no chips, notes, pins or words on the lines). */
+.sysmap__canvas[data-far='true'] .sysmap__detail,
+.sysmap__canvas[data-far='true'] .react-flow__edge-textwrapper,
+.sysmap__canvas[data-far='true'] .react-flow__edge-text {
+  display: none;
+}
+.sysmap__canvas[data-far='true'] .sysmap__label {
+  font-size: min(44px, calc(13px / var(--map-zoom, 1)));
+  line-height: 1.1;
+}
+.sysmap__canvas[data-far='true'] .sysmap__node,
+.sysmap__canvas[data-far='true'] .sysmap__sticky {
+  max-width: none;
+}
+
+/* Batch 2: a chosen node's neighbours stay lit, the rest fade. */
+.react-flow__node.sysmap--dim,
+.react-flow__edge.sysmap--dim {
+  opacity: 0.25;
+}
+/* The right-click menu, where the click was (the look of the ⋯ menus). */
+.sysmap__canvas {
+  position: relative;
+}
+.sysmap__menu {
+  position: absolute;
+  right: auto;
+  z-index: 20;
+}
+/* The small map in the corner. */
+.sysmap__minimap {
+  border: 1.5px solid var(--rule);
+  background: var(--surface);
+}
+.sysmap__minimap .sysmap__mini--node {
+  fill: var(--ink);
+}
+.sysmap__minimap .sysmap__mini--sticky {
+  fill: var(--gold);
+}
+.sysmap__minimap .sysmap__mini--text,
+.sysmap__minimap .sysmap__mini--group {
+  fill: var(--line);
+}
+/* The check: what has no way out, nothing coming in, or no lines. */
+.sysmap__check h4 {
+  margin: 8px 0 2px;
+  font-size: 13px;
+}
+.sysmap__checkList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Batch 2: a node's shape. A rounded pill for a start or an end; a diamond for a choice (its outline drawn by two
+   clipped layers, as a border would be cut off by the clip). */
+.sysmap__node--round {
+  border-radius: 999px;
+  padding: 6px 18px;
+}
+.sysmap__node--diamond {
+  position: relative;
+  isolation: isolate;
+  justify-content: center;
+  min-width: 120px;
+  min-height: 60px;
+  padding: 8px 28px;
+  border: none;
+  background: transparent;
+}
+.sysmap__node--diamond::before,
+.sysmap__node--diamond::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.sysmap__node--diamond::before {
+  inset: 0;
+  background: var(--edge);
+}
+.sysmap__node--diamond::after {
+  inset: 1.5px;
+  background: var(--surface);
+}
+.sysmap__node--diamond .sysmap__note {
+  display: none;
+}
+/* Words on an ordinary line, and the handle that bends a chosen one. */
+.sysmap__edgeWords {
+  position: absolute;
+  padding: 0 4px;
+  font-size: 12px;
+  background: var(--surface);
+  pointer-events: all;
+}
+.sysmap__bend {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--gold);
+  cursor: grab;
+  pointer-events: all;
+}
+:where(:root[data-theme='dark']) :is(.sysmap__bend) {
+  color: var(--ink);
+}
+.sysmap__bend:active {
+  cursor: grabbing;
+}
+/* The card while the pointer rests on a node. */
+.sysmap__hover {
+  position: absolute;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 240px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--rule);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  pointer-events: none;
+}
+.sysmap__hoverName {
+  font-size: 13px;
+}
+.sysmap__hoverNote {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sysmap__hoverPaths {
+  margin: 0;
+  padding-left: 14px;
+  color: var(--muted);
+}
+.sysmap__hoverLines {
+  color: var(--muted);
+}
+
+/* On the shelf, the map takes the room that is left under the shelf's head, like the lesson map: at 1366x768 the
+   small map and the zoom buttons were below the bottom of the window. */
+.shelf:has(> .wiki > .sysmap) {
+  display: flex;
+  flex-direction: column;
+}
+.shelf > .wiki:has(> .sysmap) {
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+/* The list of maps and the map wrap onto lines (panels-pages.css), and a line is as tall as what is on it: the map is held
+   to the height of the room instead, so the canvas shrinks to fit (above it at 860, the list makes the page scroll). */
+.wiki > .sysmap:not(.sysmap--fill) {
+  height: 100%;
+  min-height: 0;
+}
+/* Stacked (the map over its side column, when the two do not fit side by side): as tall as both, the page scrolls. */
+.wiki > .sysmap:not(.sysmap--fill):has(> .sysmap__body[data-stacked]) {
+  height: auto;
+}
+.wiki > .sysmap:not(.sysmap--fill) .sysmap__body {
+  flex: 1;
+  min-height: 0;
+}
+.wiki > .sysmap:not(.sysmap--fill) .sysmap__body:not([data-stacked]) > :is(.sysmap__canvas, .sysmap__side) {
+  height: auto;
+  max-height: none;
+  min-height: 300px;
+}
+
+/* Batch 2 rest. The icon card: a big icon over the name. */
+.sysmap__node--card {
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 96px;
+  padding: 6px 10px 8px;
+}
+.sysmap__cardIcon {
+  display: flex;
+  justify-content: center;
+  min-height: 40px;
+  padding-top: 4px;
+}
+.sysmap__cardIcon .sticker__art {
+  margin: -4px 0;
+}
+/* A member's sticky, not adopted yet: a dashed frame, who suggested it, adopt or take away. */
+.sysmap__sticky--suggested {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--warm-soft) 60%, transparent);
+  box-shadow: none;
+}
+.sysmap__suggestedBy {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.sysmap__suggestedActions {
+  gap: 4px;
+}
+.sysmap__suggestedActions .button {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+.sysmap__hoverTerms {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+}
+.sysmap__hoverTerms dt {
+  display: inline;
+  font-weight: 700;
+}
+.sysmap__hoverTerms dd {
+  display: inline;
+  margin: 0 0 0 6px;
+  color: var(--muted);
+}
+.sysmap__icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.sysmap__iconPick {
+  padding: 0;
+  line-height: 0;
+}
+.sysmap__iconPick .sticker__art {
+  margin: -6px;
+}
+.sysmap__iconPick[aria-pressed='true'] {
+  outline: 2px solid var(--rule);
+}
+.sysmap__talkList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.sysmap__talkList p {
+  margin: 2px 0;
+  white-space: pre-wrap;
+}
+
+/* The whiteboard page: the whole window below the top bar, over the side rail and the crew column; the side column 300
+   px with four tabs. 300 px, the small map 180 × 120. */
+.sysmap--wall {
+  inset: 44px 0 0 0;
+  z-index: 45;
+}
+.sysmap--wall .sysmap__tools {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+}
+.sysmap--wall .sysmap__tools .sysmap__name {
+  flex: 0 1 160px;
+  min-width: 80px;
+  margin-left: 0;
+}
+.sysmap--wall .sysmap__crumbs {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--ivory);
+}
+.sysmap--wall .sysmap__crumbs .button--quiet {
+  color: var(--gold);
+}
+.sysmap--wall .sysmap__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 12px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.sysmap--wall .sysmap__canvas {
+  position: relative;
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  border: var(--gf-big);
+  box-shadow: var(--gf-big-shadow);
+}
+.sysmap--wall .sysmap__side .board__small {
+  color: var(--muted);
+}
+/* Something can be dropped here: the canvas's edge turns gold and dashed. */
+.sysmap--wall .sysmap__canvas[data-over='true'] {
+  outline: 3px dashed var(--gold);
+  outline-offset: -3px;
+}
+.sysmap--wall .sysmap__side {
+  width: auto;
+  max-height: none;
+  box-shadow: var(--gf-big-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  overflow: auto;
+  padding: 0 10px 10px;
+  background: var(--paper);
+  border: var(--gf-big);
+}
+.walltabs {
+  display: flex;
+  margin: 0 -10px;
+  border-bottom: 2px solid var(--rule);
+}
+.walltabs__tab {
+  flex: 1 1 auto;
+  padding: 8px 4px;
+  border: 0;
+  border-right: 2px solid var(--rule);
+  background: transparent;
+  color: var(--print);
+  font: inherit;
+  font-weight: 800;
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.walltabs__tab:last-child {
+  border-right: 0;
+}
+.walltabs__tab[aria-selected='true'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.walltabs__tab[aria-selected='true']) {
+  color: var(--ink);
+}
+.wallside__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wallside__head h4 {
+  margin: 0;
+}
+.wallside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.wallside__picture {
+  display: block;
+  max-width: 100%;
+  max-height: 200px;
+  border: 2px solid var(--rule);
+}
+.wallside__paper {
+  width: 100%;
+  min-height: 80px;
+  background: var(--surface);
+  border: 2px solid var(--rule);
+}
+.wallside__facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 13px;
+}
+.wallside__facts dt {
+  font-weight: 800;
+}
+.wallside__facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.wallside__gone {
+  margin: 0;
+  color: var(--alert-text);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* The cards on the map: a tag, a picture, a name. They are never joined by a line. */
+.wallcard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 140px;
+  padding: 6px;
+  background: var(--paper);
+  border: 3px solid var(--rule);
+  box-shadow: var(--gf-ctl-shadow);
+  font-size: 12px;
+}
+.react-flow__node.selected > .wallcard {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.wallcard__tag {
+  align-self: flex-start;
+  padding: 0 6px;
+  background: var(--tag);
+  color: var(--ivory);
+  font-weight: 800;
+  font-size: 11px;
+}
+.wallcard__picture {
+  display: grid;
+  place-items: center;
+  height: 84px;
+  overflow: hidden;
+  background: var(--page-deep);
+}
+.wallcard__picture img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.wallcard__picture--paper {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.wallcard--gone .wallcard__picture {
+  background: var(--alert-soft);
+  border: 1px dashed var(--alert);
+}
+.wallcard__gone {
+  color: var(--alert-text);
+  font-weight: 800;
+}
+.wallcard__name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.wallcard__site {
+  color: var(--muted);
+  font-size: 11px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sysmap__mini--ref,
+.sysmap__mini--napkin {
+  fill: var(--gold);
+}
+
+/* The References tab: one row per reference; one already on this whiteboard is faded. */
+.wallrefs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wallrefs__board {
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+}
+.wallrefs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wallrefs__item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 8px;
+  padding: 6px;
+  background: var(--surface);
+  border: 2px solid var(--rule);
+  cursor: grab;
+}
+.wallrefs__item--placed {
+  opacity: 0.5;
+  cursor: default;
+}
+.wallrefs__thumb {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 52px;
+  overflow: hidden;
+  background: var(--page-deep);
+}
+.wallrefs__thumb img {
+  max-width: 100%;
+  max-height: 100%;
+}
+.wallrefs__words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.wallrefs__words strong {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* A napkin opened on the page: its drawing fills what the map had. */
+.sysmap--wall .sysmap__body--napkin {
+  display: flex;
+  background: var(--paper);
+  border: var(--gf-big);
+  flex-direction: column;
+  min-height: 0;
+  padding: 10px;
+}
+.sysmap__body--napkin .napkin {
+  flex: 1;
+  min-height: 0;
+}
+
+/* The Shelf's 結構圖 tab: the list of whiteboards. */
+.walllist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.walllist__head h3 {
+  margin: 0;
+}
+.walllist__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.walllist__card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: var(--paper);
+  border: var(--gf-big);
+  box-shadow: var(--gf-ctl-shadow);
+}
+.walllist__picture {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 92px;
+  overflow: hidden;
+  background: var(--page-deep);
+  border: 2px solid var(--rule);
+}
+.walllist__picture img {
+  max-width: 100%;
+  max-height: 100%;
+}
+.walllist__picture--paper {
+  background: var(--surface);
+}
+.walllist__box {
+  fill: var(--ink);
+}
+.walllist__box--sticky {
+  fill: var(--gold);
+}
+.walllist__box--text {
+  fill: var(--muted);
+}
+
+/* 新的白板: a map with a template, or a napkin. */
+.wallnew {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(600px, calc(100vw - 40px));
+}
+.wallnew h3 {
+  margin: 0;
+}
+.wallnew [role='radio'][aria-checked='true'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.wallnew [role='radio'][aria-checked='true']) {
+  color: var(--ink);
+}
+.wallnew__templates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.wallnew__templates legend {
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+.wallnew__template {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px;
+  background: var(--paper);
+  border: 2px solid var(--rule);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}

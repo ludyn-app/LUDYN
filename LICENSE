@@ -1,0 +1,36 @@
+MIT License
+
+Copyright (c) 2026 The LUDYN authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+
+What the MIT License above does not cover:
+
+- The name LUDYN and its logos: assets/branding/NOTICE.
+- The pictures and models of LUDYN's characters: assets/heads/NOTICE.
+- What belongs to others, each under its own terms: the logos of other companies (assets/vendor-logos/), the fonts under
+  the SIL Open Font License (assets/fonts/), and the third-party licences and what they cover (licenses/).
+
+PROVENANCE.md says where everything came from and under which terms.
+
+上面的 MIT 授權不包含：LUDYN 的名稱和標誌（assets/branding/NOTICE）；LUDYN 角色的圖和 3D 模型（assets/heads/NOTICE）；
+其他公司的標誌（assets/vendor-logos/）、OFL 字型（assets/fonts/）和 licenses/ 裡的第三方授權，各照它們自己的授權。
+各項的來源和授權見 PROVENANCE.md。

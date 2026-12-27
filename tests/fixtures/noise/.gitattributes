@@ -1,0 +1,2 @@
+# Keep the vector files byte for byte, so their SHA-256 matches README.md.
+* -text

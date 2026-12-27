@@ -1,0 +1,30 @@
+/* 美術相關 in the dialogs that open a quest (art/y6.html): a quiet block above the send button. */
+.artrel {
+  border: 2px solid var(--rule);
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.artrel__tick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+.artrel__tick input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.artrel__book {
+  border: 1px solid var(--ink);
+  padding: 0 6px;
+  background: var(--mint);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.artrel__hint {
+  margin: 4px 0 0 26px;
+  font-size: 12px;
+}

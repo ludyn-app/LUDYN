@@ -1,0 +1,44 @@
+/* The suggestion and the one reminder in the dialogs that open a quest. */
+.advice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-height: 32px;
+  font-size: 13px;
+}
+.advice__text {
+  flex: 1 1 220px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.advice .button {
+  max-width: 100%;
+}
+/* As high as the line that is kept free for it: what is below must not move when it comes. */
+.advice .button--small {
+  box-sizing: border-box;
+  min-height: 32px;
+  height: 32px;
+  padding-block: 0;
+  font-size: 13px;
+}
+.advice__stop {
+  border: 2px solid var(--ink);
+  padding: 12px;
+  background: color-mix(in srgb, var(--gold) 28%, var(--ivory));
+  color: var(--ink);
+}
+.advice__stop p {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+.advice__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.advice__buttons .button {
+  max-width: 100%;
+}

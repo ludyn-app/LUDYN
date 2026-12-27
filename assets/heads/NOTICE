@@ -1,0 +1,21 @@
+LUDYN's characters
+==================
+
+Copyright (c) 2026 The LUDYN authors. All rights reserved.
+
+LUDYN's program is under the MIT License (LICENSE). The pictures and models of its characters are not: the MIT License
+gives no right to them. They are the files in these places:
+
+- assets/heads/
+- assets/office/
+- assets/roles/
+
+You may keep them, unchanged, in a copy of LUDYN itself. Everything else is reserved: to change them, to use them in
+another program, game, product or publication, to sell them, to make other pictures or models from them, or to train
+a model on them. A changed version of LUDYN that you pass on must have other characters in their place.
+
+What the characters are described with in words (src/core/roles/data/) is part of the program, under the MIT License.
+
+LUDYN 的程式用 MIT 授權，但角色的圖和 3D 模型（上面三個地方的檔案）不在內，保留所有權利。
+可以原樣留在 LUDYN 的副本裡。其他用途都保留：修改、用在別的程式、遊戲、產品或刊物、販售、拿來做別的圖或模型、訓練模型。
+散布改過的 LUDYN 時，要換成別的角色。角色的文字說明（src/core/roles/data/）屬於程式，是 MIT。

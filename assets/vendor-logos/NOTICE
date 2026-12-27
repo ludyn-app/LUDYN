@@ -1,0 +1,52 @@
+Logos of the companies whose CLIs LUDYN can start
+=================================================
+
+The logos in this folder belong to their companies. LUDYN is not affiliated with, endorsed by or sponsored by any of
+them. LUDYN uses the logos for one thing only: to show which company's CLI a member uses.
+
+The logos are NOT covered by LUDYN's licence, and LUDYN gives nobody a right to use them. Whoever copies, changes or
+passes on LUDYN has to check each company's own brand rules.
+
+這個資料夾裡的標誌屬於各自的公司。LUDYN 和這些公司沒有關係，也沒有得到它們的認可或贊助；標誌只用來標出隊員用的是哪一家的 CLI。
+這些標誌不屬於 LUDYN 的授權條款，LUDYN 也沒有授權任何人使用它們。要複製、修改或散布 LUDYN 的人，請自己看各家公司的品牌規範。
+
+The files are kept as they were obtained: no other colours, no other proportions, no words added. The licence check
+(npm run licenses) compares each one with the sha256 below.
+
+File: claude-spark-clay.svg
+Shown for: Claude Code
+Logo: Claude Spark, clay
+Belongs to: Anthropic
+Obtained from: Anthropic's press kit, https://www.anthropic.com/press-kit (press-kit.zip, "Claude logos/3 Claude Spark/SVG/Claude Spark - Clay.svg")
+Obtained on: 2026-12-25
+sha256: 6d53db4be375e899c937c26cf16684a80d6e869b1928d72b37748bef2560e219
+Brand rules: https://www.anthropic.com/legal/trademark-guidelines
+
+File: openai.svg
+Shown for: Codex
+Logo: OpenAI
+Belongs to: OpenAI
+Obtained from: npm package @lobehub/icons-static-svg 1.107.0, icons/openai.svg (through jsDelivr)
+Obtained on: 2026-12-18
+sha256: a595df6b423920c67a7f8f73c063e4bfb72d415948097b6cac063a2366bb5186
+Brand rules: https://openai.com/brand/
+
+File: antigravity-symbol-full-color.svg
+Shown for: Antigravity CLI
+Logo: Google Antigravity, full-colour symbol
+Belongs to: Google
+Obtained from: Google Antigravity's press page, https://antigravity.google/press (https://antigravity.google/assets/brand/logos/antigravity-symbol-full-color.svg)
+Obtained on: 2026-12-25
+sha256: 5702c3b196363948b950b853f98d773c6cb37d34bef6dff8e54dd742a5101c1f
+Brand rules: https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/
+
+The Claude and Antigravity logos are the companies' own files; the blur in the Antigravity symbol is part of its drawing.
+The OpenAI logo comes from @lobehub/icons-static-svg, an icon collection by LobeHub (https://github.com/lobehub/lobe-icons),
+and has NOT been replaced by OpenAI's own file. The package's package.json, beside this file
+(lobehub-icons-static-svg-1.107.0.package.json), says "license": "MIT"; the package came without a licence text. That
+licence is about LobeHub's files and gives no right to the logos.
+
+None of the companies has given LUDYN permission. Anthropic's rules ask for its approval before its marks are used.
+
+Claude 和 Antigravity 的標誌是官方檔；OpenAI 的來自第三方圖示套件 @lobehub/icons-static-svg（套件標示 MIT，沒有附授權全文），尚未換成官方檔。
+三家公司都沒有給 LUDYN 許可；Anthropic 的規範要求使用前先取得同意。

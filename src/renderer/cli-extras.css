@@ -1,0 +1,138 @@
+/* Settings › MCP 和 skill (CliExtrasPanel.tsx). */
+.extras {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  max-width: 860px;
+}
+.extras__ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+}
+.extras__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.extras__card h4 {
+  margin: 4px 0 0;
+}
+.extras__look {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+.extras__look .form__field {
+  flex: 0 1 280px;
+}
+.extras__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.extras__list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  border: 2px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.extras .settings__frame > :is(p, ul) {
+  margin: 12px 16px 16px;
+}
+.extras__what {
+  flex: 1 1 260px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+label.extras__what {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  cursor: pointer;
+}
+.extras__what small {
+  display: block;
+  color: var(--muted);
+}
+.extras__about {
+  display: -webkit-box !important;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.extras__type {
+  padding: 0 6px;
+  border: 1.5px solid var(--rule);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.extras__cli {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.extras__what small.extras__no {
+  color: var(--alert-text);
+  font-weight: 700;
+}
+.extras__over {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.extras__over .input {
+  width: auto;
+}
+.extras__to {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.extras__to legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 900;
+}
+.extras__to label,
+.extras__follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+.extras__to small {
+  color: var(--muted);
+  font-weight: 500;
+}
+.extras__copied {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 16%, var(--paper));
+  font-weight: 700;
+}
+/* What is typed here may be a key: covered while the field is not being written in. */
+.extras__secret:not(:focus) {
+  -webkit-text-security: disc;
+}

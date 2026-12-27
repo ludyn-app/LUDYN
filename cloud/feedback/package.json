@@ -1,0 +1,6 @@
+{
+  "name": "ludyn-feedback",
+  "private": true,
+  "type": "module",
+  "description": "The service that takes fix notes. No dependencies: deploying needs wrangler, installed only with the user's own consent and without being written here (npm install --no-save --no-package-lock; README.md)."
+}

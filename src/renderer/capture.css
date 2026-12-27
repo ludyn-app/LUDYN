@@ -1,0 +1,48 @@
+@import './tokens.css';
+
+/* The screenshot overlay: a still picture of the screen, dimmed except for the dragged box. */
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  cursor: crosshair;
+  user-select: none;
+}
+
+#screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+.shade {
+  position: fixed;
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+  pointer-events: none;
+}
+
+#box {
+  position: fixed;
+  border: 2px solid var(--alert);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#hint {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 85%, transparent);
+  color: var(--ivory);
+  font: 700 14px "LUDYN UI", "Microsoft JhengHei UI", "Segoe UI", sans-serif;
+  pointer-events: none;
+}

@@ -1,0 +1,33 @@
+html[data-fill='true'] .shell__body > :is(.rail, .crewframe, .crewstrip),
+html[data-fill='true'] .shelf > :is(.board__head, .helpnote),
+html[data-fill='true'] .graph > .helpnote {
+  display: none;
+}
+html[data-fill='true'] .shell__body {
+  grid-template-columns: minmax(0, 1fr);
+}
+html[data-fill='true'] .shell__body.shell__body--outside {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.shelf:has(> :is(.graph, .lessonmap, .lessonmaps)) {
+  display: flex;
+  flex-direction: column;
+}
+/* The maps take the room that is left. */
+.shelf > :is(.graph, .lessonmap, .lessonmaps),
+.shelf > .lessonmaps > .lessonmap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.shelf :is(.graph__stage, .lessonmap__stage) {
+  flex: 1;
+  min-height: 300px;
+}
+.shelf :is(.graph__canvasWrap, .lessonmap__stage) {
+  height: auto;
+}
+.shelf .graph__detail {
+  overflow: auto;
+}

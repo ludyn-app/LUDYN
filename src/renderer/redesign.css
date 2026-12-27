@@ -1,0 +1,176 @@
+/*
+ * The crew view and the message box. What is shown about a member is in members.css. Colours
+ * come only from tokens.css.
+ */
+
+.guessed {
+  font-weight: 500;
+  padding: 0 5px;
+  border: 1px dashed var(--edge);
+  border-radius: 6px;
+  cursor: help;
+}
+
+.stage__now {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+/* ---- the crew view ----------------------------------------------------------------------------- */
+
+.stage {
+  background: var(--gap);
+}
+
+.viewbar {
+  flex: none;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 4px 12px;
+  background: var(--page-deep);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.viewbar strong {
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.viewbar span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viewbar--warning {
+  background: var(--warm-soft);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.crew {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.crew > .empty {
+  margin: auto;
+}
+
+.crew__row-wrap {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.crew__row {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.crew__cell-wrap {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+}
+
+.crew__divider {
+  flex: none;
+  background: var(--gap);
+}
+
+.crew__divider--between-cells {
+  width: 6px;
+  cursor: col-resize;
+}
+
+.crew__divider--between-rows {
+  height: 6px;
+  cursor: row-resize;
+}
+
+.crew__divider:hover {
+  background: var(--edge);
+}
+
+.pane {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--terminal);
+  /* The frame is always there, so giving the keyboard to a member moves nothing. */
+  border: 2px solid transparent;
+}
+
+.pane[data-focused='true'] {
+  border-color: var(--warm);
+}
+
+/* Alone on screen there is nothing to tell apart, so no frame. */
+.crew > .pane[data-focused='true'] {
+  border-color: transparent;
+}
+
+.pane .stage__header {
+  padding: 6px 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pane .stage__actions .button {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.pane .notice-panel {
+  margin: auto;
+}
+
+/* ---- the message box while its draft waits for the turn to end -------------------------------- */
+
+.composer[data-waiting='true'] .composer__box {
+  border-color: var(--working);
+  border-style: dashed;
+  background: var(--working-soft);
+}
+
+.composer__waiting {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.composer__waiting .button {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.composer__note {
+  margin-left: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.composer__note--waiting {
+  padding: 0 6px;
+  border: 1px dashed var(--working);
+  border-radius: 6px;
+  color: var(--text);
+}

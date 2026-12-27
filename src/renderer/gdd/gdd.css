@@ -1,0 +1,478 @@
+/* 企劃室's GDD tab: a bar, then contents | page | linking here. Tokens only. */
+
+.gddtab {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  flex: 1;
+  padding: 0 18px 18px;
+}
+
+.gddfirst {
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+  margin: 24px auto;
+  padding: 22px 24px;
+  border: 2px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.gddfirst h3,
+.gddfirst p {
+  margin: 0;
+}
+.gddfirst p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.gddbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 2px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.gddgap {
+  flex: 1;
+}
+.gddstate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.gddstate i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.gddstate i) {
+  color: var(--ink);
+}
+.gddstate[data-state='writing'] i {
+  background: var(--working);
+}
+.gddstate[data-state='waiting'] i {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.gddstate[data-state='waiting'] i) {
+  color: var(--ink);
+}
+.gddmenu button {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+}
+.gddmenu {
+  width: 300px;
+}
+
+.gddgrid {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+  flex: 1;
+}
+.gddgrid[data-side] {
+  grid-template-columns: 210px minmax(0, 1fr) 230px;
+}
+.gddgrid[data-narrow] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gddtree,
+.gddside {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px;
+  border: 2px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.gddtree h4,
+.gddbox h4 {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.gddti {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.gddti:hover {
+  background: var(--page);
+}
+.gddti[aria-current='page'] {
+  background: var(--gold);
+  font-weight: 700;
+}
+:where(:root[data-theme='dark']) :is(.gddti[aria-current='page']) {
+  color: var(--ink);
+}
+.gddti__t {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gddmk {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--gold);
+  flex: none;
+}
+:where(:root[data-theme='dark']) :is(.gddmk) {
+  color: var(--ink);
+}
+.gddmk[data-mark='conflict'] {
+  background: var(--vermilion);
+}
+:where(:root[data-theme='dark']) :is(.gddmk[data-mark='conflict']) {
+  color: var(--ink);
+}
+.gddlock {
+  font-size: 11px;
+  color: var(--muted);
+  flex: none;
+}
+.gddsmall {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.gddpage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 20px;
+  border: 2px solid var(--rule);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.gddback {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--print-petrol);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.gddhead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gddhead h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.gddkind {
+  padding: 2px 8px;
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 700;
+}
+.gddkind[data-read-only] {
+  background: var(--page-deep);
+}
+.gddmeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.gddstrip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 2px solid var(--rule);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  background: var(--surface);
+}
+.gddstrip > span {
+  flex: 1 1 260px;
+}
+.gddstrip[data-tone='mine'] {
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.gddstrip[data-tone='mine']) {
+  color: var(--ink);
+}
+.gddstrip[data-tone='mem'] {
+  background: var(--warm-soft);
+}
+.gddstrip[data-tone='ro'] {
+  background: var(--page-deep);
+}
+.gddstrip[data-tone='cf'] {
+  background: var(--alert-soft);
+}
+.gddfm summary {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gddfm pre {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--page);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+.gddbody {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.gddbody p,
+.gddbody ul,
+.gddbody ol {
+  margin: 0 0 10px;
+}
+.gddbody h4 {
+  margin: 14px 0 6px;
+  font-size: 15px;
+}
+.gddbody blockquote {
+  margin: 0 0 10px;
+  padding: 6px 12px;
+  border-left: 4px solid var(--line);
+  background: var(--page);
+  color: var(--muted);
+}
+.gddbody pre {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--page);
+  white-space: pre-wrap;
+}
+.gddtable {
+  margin: 0 0 10px;
+  overflow-x: auto;
+}
+.gddtable table {
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.gddtable th,
+.gddtable td {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.gddtable th {
+  background: var(--page);
+}
+.gddcite {
+  margin-left: 2px;
+  color: var(--print-petrol);
+  font-size: 11px;
+  line-height: 1;
+}
+.gddnotes {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.gddnotes__odd {
+  margin-left: 8px;
+  color: var(--alert-text);
+}
+.gddcf__mark {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  color: var(--alert-text);
+}
+.gddcf__a,
+.gddcf__b {
+  padding: 2px 10px;
+  border-left: 4px solid var(--alert);
+}
+.gddcf__a {
+  background: var(--alert-soft);
+}
+.gddcf__b {
+  background: var(--warm-soft);
+  border-left-color: var(--warm);
+}
+.gddlink {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--print-petrol);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.gddlink--gone {
+  color: var(--muted);
+  text-decoration: underline dashed;
+  cursor: default;
+}
+.gddembed {
+  font-size: 12px;
+  color: var(--muted);
+}
+.gddinart {
+  display: grid;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1.5px dashed var(--line);
+  font-size: 13px;
+}
+.gddinart div,
+.gddbox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 13px;
+}
+.gddbox {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  margin-bottom: 10px;
+}
+.gddbox .gddlink {
+  text-align: left;
+}
+
+.gdddrawer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  background: color-mix(in srgb, var(--ink) 35%, transparent);
+}
+.gdddrawer .gddtree {
+  width: 260px;
+  border-radius: 0 12px 12px 0;
+}
+
+.gddcreate,
+.gdddiff {
+  width: min(560px, calc(100vw - 28px));
+}
+.gddcreate p {
+  margin: 0 0 8px;
+}
+.gddtwo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.gddtwo > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+.gddtwo ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.gddcheck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.gdddiff__lines {
+  max-height: 50vh;
+  overflow: auto;
+}
+.gddputback {
+  max-height: 50vh;
+  overflow: auto;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--page);
+  white-space: pre-wrap;
+}
+.gddsteps {
+  display: grid;
+  gap: 10px;
+  padding-left: 22px;
+}
+.gddpathrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* 我來合併: one edit box, the git conflict markers shown as they are. */
+.gddmerge {
+  width: min(720px, calc(100vw - 28px));
+}
+.gddmerge__box {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40vh;
+  max-height: 60vh;
+  padding: 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--print);
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+}
+.gddmerge__why {
+  margin-right: auto;
+  align-self: center;
+}

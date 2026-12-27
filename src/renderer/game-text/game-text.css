@@ -1,0 +1,598 @@
+/* 企劃室's 遊戲文字: languages, lines, one line. Straight corners, ink frames, hard shadows; a status has a sign and a
+   word beside its colour. */
+.gtpage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 17px 12px 12px;
+}
+.gtmain {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 380px;
+  gap: 14px;
+}
+.gtmain[data-narrow='true'] {
+  grid-template-columns: 170px minmax(0, 1fr);
+}
+.gtmain .button,
+.gtpage .gtnotice .button {
+  height: 36px;
+  padding: 0 12px;
+}
+
+/* languages */
+.gtlangs {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 0 5px 5px 0;
+}
+.gtlang {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-ctl);
+  box-shadow: var(--gf-ctl-shadow);
+}
+button.gtlang {
+  flex-direction: column;
+  cursor: pointer;
+}
+.gtlang[aria-current='true'],
+.gtlang[data-current='true'] {
+  background: var(--pick);
+}
+.gtlang b {
+  font-size: 15px;
+}
+.gtlang__name {
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.gtlang__count {
+  height: 28px;
+  padding: 0 6px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  background: none;
+  color: var(--print);
+  border: 1.5px solid var(--rule);
+  cursor: pointer;
+}
+.gtbar {
+  display: flex;
+  height: 10px;
+  border: 1.5px solid var(--rule);
+  background: var(--surface);
+}
+.gtbar [data-status='done'] {
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.gtbar [data-status='done']) {
+  color: var(--ink);
+}
+.gtbar [data-status='outdated'] {
+  background: var(--warm);
+}
+:where(:root[data-theme='dark']) :is(.gtbar [data-status='outdated']) {
+  color: var(--ink);
+}
+.gtbar [data-status='unconfirmed'] {
+  background: var(--coral);
+}
+:where(:root[data-theme='dark']) :is(.gtbar [data-status='unconfirmed']) {
+  color: var(--ink);
+}
+
+/* the middle */
+.gtmiddle {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gttools {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gttools__search {
+  min-width: 80px;
+  height: 36px;
+}
+.gttools__group {
+  flex: 0 1 160px;
+  height: 36px;
+  padding: 0 8px;
+}
+.gtfilter {
+  height: 28px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+  background: var(--paper);
+  color: var(--print);
+  border: 1.5px solid var(--rule);
+  cursor: pointer;
+}
+.gtfilter--give {
+  margin-left: auto;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.gtfilter[aria-pressed='true'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.gtfilter[aria-pressed='true']) {
+  color: var(--ink);
+}
+.gtlist {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-big);
+  box-shadow: var(--gf-big-shadow);
+}
+.gtlist:focus-visible,
+.gtpage button:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
+}
+.gtlist__all {
+  position: relative;
+}
+.gtrow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+  border-left: 4px solid transparent;
+  cursor: pointer;
+}
+.gtrow:hover {
+  background: var(--page);
+}
+.gtrow[aria-selected='true'] {
+  background: var(--pick);
+  border-left-color: var(--rule);
+}
+.gtrow__head,
+.gtrow__texts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.gtrow__key {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: var(--muted);
+}
+.gtrow__bad,
+.gtrow__hint {
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--alert-text);
+}
+.gtrow__hint {
+  color: var(--muted);
+}
+.gtrow__text {
+  flex: 1 1 50%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+.gtrow__text--made {
+  font-weight: 700;
+}
+.gtstatus {
+  flex: none;
+  padding: 0 5px;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--print);
+  border: 1.5px solid var(--rule);
+}
+.gtstatus[data-status='done'] {
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.gtstatus[data-status='done']) {
+  color: var(--ink);
+}
+.gtstatus[data-status='outdated'] {
+  background: var(--warm);
+}
+:where(:root[data-theme='dark']) :is(.gtstatus[data-status='outdated']) {
+  color: var(--ink);
+}
+.gtstatus[data-status='unconfirmed'] {
+  background: var(--coral);
+}
+:where(:root[data-theme='dark']) :is(.gtstatus[data-status='unconfirmed']) {
+  color: var(--ink);
+}
+.gtstatus[data-status='missing'],
+.gtstatus[data-status='blank'] {
+  border-color: var(--edge);
+}
+.gtnone {
+  margin: 0;
+  color: var(--ivory);
+  font-weight: 700;
+}
+
+/* one line */
+.gtdetail {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px;
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-big);
+  box-shadow: var(--gf-big-shadow);
+}
+.gtdetail--none {
+  color: var(--muted);
+}
+.gtmain[data-narrow='true'] .gtdetail {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(460px, 100%);
+  z-index: 5;
+}
+.gtdetail__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gtdetail__head h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.gtdetail__part {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gtdetail__part h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.gtdetail p {
+  margin: 0;
+}
+.gtdetail__part .input {
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+}
+.gtdetail__text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.gtdetail__diff,
+.gtdetail__earlier {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px;
+  font-size: 13px;
+  background: var(--warm-soft);
+}
+.gtdetail__diff del {
+  color: var(--alert-text);
+}
+.gtdetail__diff ins {
+  font-weight: 900;
+}
+.gtdetail__count,
+.gtdetail__hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+.gtdetail__count[data-over='true'] {
+  font-weight: 900;
+  color: var(--alert-text);
+}
+.gtdetail__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.gtproblems {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+.gtproblems--bad {
+  font-weight: 900;
+  color: var(--alert-text);
+}
+.gtdetail__max {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.gtdetail__part .gtdetail__max .input {
+  width: 80px;
+}
+.gtdetail__others {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gtdetail__others button {
+  display: block;
+  width: 100%;
+  padding: 6px 0;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  background: none;
+  color: var(--print);
+  border: 0;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.gtdetail__others .gtdetail__text {
+  display: block;
+}
+
+/* said above the list */
+.gtnotice {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-height: 180px;
+  margin: 0;
+  padding: 8px 10px;
+  overflow-y: auto;
+  font-size: 13px;
+  background: var(--warm-soft);
+  color: var(--print);
+  border: 1.5px solid var(--rule);
+}
+.gtnotice--bad {
+  background: var(--alert-soft);
+}
+.gtnotice ul {
+  flex: 1 1 100%;
+  margin: 0;
+  padding-left: 18px;
+  overflow-wrap: anywhere;
+}
+.gtnotice__more {
+  padding: 0;
+  font: inherit;
+  font-weight: 900;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.gtnotice__row {
+  display: flex;
+  gap: 8px;
+}
+.gtfield {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  font-weight: 700;
+}
+.gtfield .input {
+  flex: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+.gtfield__bad {
+  color: var(--alert-text);
+}
+
+/* 匯入 and 匯出 */
+.gtstep {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.gtstep__file {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gtstep__title {
+  margin: 12px 0 6px;
+  font-size: 14px;
+}
+.gttry {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.gttry .button {
+  flex: 0 0 120px;
+}
+.gttry pre {
+  flex: 1;
+  min-width: 0;
+  max-height: 90px;
+  margin: 0;
+  padding: 6px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--page);
+}
+.gtcolumns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+.gtcolumns__head,
+.gtcolumns small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gtcolumns small {
+  min-height: 16px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.gtplan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1.5px solid var(--rule);
+}
+details.gtplan {
+  display: block;
+}
+.gtplan details {
+  flex: 1 1 100%;
+}
+.gtplan summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.gtplan__all {
+  display: flex;
+  gap: 8px;
+}
+.gtplan__line {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.4fr);
+  gap: 8px;
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  border-top: 1px solid var(--line);
+}
+.gtplan__line del {
+  color: var(--alert-text);
+}
+.gtplan__line ins {
+  font-weight: 700;
+  text-decoration: none;
+}
+.gtplace {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.gtplace .input {
+  flex: none;
+  height: 36px;
+  padding: 0 8px;
+}
+.gtplace .gtplace__to {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.gtplace__template {
+  flex: 1 1 100%;
+  margin: 0;
+}
+.gtplace__template small {
+  font-weight: 400;
+  color: var(--muted);
+}
+.gtfiles {
+  flex: 1 1 100%;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.gtfiles li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 28px;
+  overflow-wrap: anywhere;
+}
+.gtfiles [data-state='theirs'] {
+  padding: 0 6px;
+  background: var(--warm-soft);
+}
+.gtcheck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}

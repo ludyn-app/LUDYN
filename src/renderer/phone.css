@@ -1,0 +1,383 @@
+/* Settings › 手機 (src/renderer/PhonePanel.tsx): the same parts as Settings › 瀏覽器插件. */
+.phone {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 920px;
+}
+.phone__part {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+}
+.phone__part p {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.phone__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.phone__title {
+  flex: 1;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+}
+.phone__muted {
+  color: var(--muted);
+}
+.phone__small {
+  font-size: 13px;
+}
+.phone__buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.phone__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+  font-size: 13px;
+  padding: 3px 10px 4px;
+  border: 2px solid var(--rule);
+}
+.phone__pill[data-ok='1'] {
+  background: color-mix(in srgb, var(--mint) 45%, var(--ivory));
+}
+:where(:root[data-theme='dark']) :is(.phone__pill[data-ok='1']) {
+  color: var(--ink);
+}
+.phone__pill[data-ok='0'] {
+  background: var(--alert-soft);
+  color: var(--alert-text);
+  border-color: var(--alert-text);
+}
+/* Turned away: the mailbox answers, so not the red of 連不上; gold, a wait. */
+.phone__pill[data-ok='wait'] {
+  background: color-mix(in srgb, var(--gold) 35%, var(--ivory));
+  color: var(--ink);
+  border-color: var(--ink);
+}
+/* 找不到資料／整個換過了: the amber of the banner on top (its edge), stronger than the gold of a wait. */
+.phone__pill[data-ok='lost'] {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+/* No mailbox yet is not an error: neutral, dashed; only 連不上 is red. */
+.phone__pill[data-ok='none'] {
+  border-style: dashed;
+  border-color: var(--edge);
+  color: var(--muted);
+  background: transparent;
+}
+.phone__pill b {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.phone__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.phone__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1.5px dashed var(--line);
+  flex-wrap: wrap;
+}
+.phone__name {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  font-weight: 900;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.phone__icon {
+  flex: none;
+}
+.phone__meta {
+  flex: 1;
+  min-width: 260px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.phone__row > .button {
+  margin-left: auto;
+}
+.phone__proxy {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+}
+.phone__can {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 6px 8px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.phone__yes {
+  font-weight: 900;
+}
+.phone__no {
+  color: var(--alert-text);
+  font-weight: 900;
+}
+
+/* dialogs */
+.phone__dialog p,
+.phone__wrap {
+  overflow-wrap: anywhere;
+}
+.phone__qrdialog {
+  width: min(480px, 100%);
+}
+.phone__ask {
+  width: min(480px, 100%);
+}
+.phone__qrrow {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.phone__qrbox {
+  position: relative;
+  flex: none;
+}
+.phone__qr {
+  display: block;
+  width: 190px;
+  height: 190px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+}
+/* The palette's lightest and darkest (about 19:1): a phone's camera reads it as well as black on white. */
+.phone__qrlight {
+  fill: var(--ivory);
+}
+.phone__qrdark {
+  fill: var(--ink);
+}
+.phone__qr[data-dead] {
+  opacity: 0.18;
+}
+.phone__qrside {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.phone__qrside p {
+  margin: 0;
+  line-height: 1.55;
+  font-size: 14px;
+}
+.phone__left {
+  font-weight: 900;
+  font-size: 15px;
+}
+.phone__dead {
+  font-weight: 900;
+  color: var(--alert-text);
+}
+.phone__bar {
+  display: block;
+  height: 8px;
+  background: var(--line);
+  border: 1.5px solid var(--rule);
+}
+.phone__bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.phone__bar i) {
+  color: var(--ink);
+}
+.phone__pcode {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 2px dashed var(--line);
+  padding-top: 10px;
+}
+.phone__code {
+  font: 700 22px/1.2 'LUDYN Mono', monospace;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  user-select: all;
+}
+.phone__pcode[data-dead] .phone__code {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.phone__askbody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.phone__askbody p {
+  margin: 0;
+  line-height: 1.6;
+}
+.phone__kv {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.phone__code6 {
+  font: 900 28px/1.1 'LUDYN Mono', monospace;
+  letter-spacing: 0.08em;
+}
+.phone__finger {
+  font: 13px/1.4 'LUDYN Mono', monospace;
+}
+
+/* A short window (860x540): a smaller QR code so the dialog fits. */
+@media (max-height: 640px) {
+  .phone__qr {
+    width: 150px;
+    height: 150px;
+  }
+  .phone__qrrow {
+    gap: 12px;
+  }
+}
+/* The session's yes: under a dashed line, one grey line of small text at least 32px high; pressed, a dashed box in
+   its place. 確認代按 is a plain button, not the red one, so it does not draw the eye from 一樣，同意. */
+.phone__sessfoot {
+  margin: 0;
+  padding-top: 4px;
+  border-top: 1.5px dashed var(--line);
+}
+.phone__sesslink {
+  min-height: 32px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.phone__sesslink:hover,
+.phone__sesslink:focus-visible {
+  color: var(--text);
+}
+.phone__sessbox {
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 2px dashed var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.phone__sessbox p {
+  margin: 0;
+}
+.phone__sessbox p:focus-visible {
+  outline: 2px solid var(--rule);
+  outline-offset: 2px;
+}
+.phone__sessend {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* The drawer's pile of phone notes (AV105-AV107). */
+.phonepile__head,
+.phonepile__from {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.phonepile__give .input {
+  flex: 1 1 140px;
+  max-width: none;
+}
+.phonepile__more {
+  margin-top: 6px;
+}
+.phonepile__edit {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.phonepile__edit textarea {
+  width: 100%;
+  resize: vertical;
+}
+.phonepile__editend {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.phonepile__clash {
+  padding: 8px 10px;
+  border: 2px solid var(--warm-text);
+  background: var(--warm-soft);
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.phonepile__clash p {
+  margin: 0;
+}
+.phonepile__now {
+  padding: 6px 8px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  white-space: pre-wrap;
+}
+.phonepile__pick {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 2px solid var(--rule);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--ink);
+  display: grid;
+  gap: 4px;
+}
+.phonepile__pick h5 {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+}
+.phonepile__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.phonepile__project {
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 4px;
+}
+.phonepile__pickclose {
+  justify-self: end;
+}

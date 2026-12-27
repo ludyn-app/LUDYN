@@ -1,0 +1,815 @@
+/* What the user's pins of 2026-12-19 asked for. Colours only from tokens.css and night.css. */
+
+/* ---- the project list: the count beside the cut-out title, plain and sharp -------------------------------------------- */
+.page--lobby .toolbar__count {
+  align-self: center;
+  padding: 2px 10px 3px;
+  border: var(--gf-ctl);
+  background: var(--paper);
+  box-shadow: var(--gf-ctl-shadow);
+  color: var(--print);
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+  transform: rotate(-2deg);
+}
+
+/* ---- the rail: the assistant, with a face large enough to know her by -------------------------------------------------- */
+.rail__item--outside .rail__art {
+  height: 46px;
+}
+.rail__item--outside .rail__face {
+  width: 46px;
+  height: 46px;
+  border-width: 2px;
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 140ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.rail__item--outside:hover .rail__face {
+  transform: rotate(-5deg) scale(1.06);
+}
+.rail__item--outside[aria-pressed='true'] {
+  background: none;
+  box-shadow: none;
+  color: var(--gold);
+}
+.rail__item--outside[aria-pressed='true'] .rail__face {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--ink), 2px 3px 0 2px var(--ink);
+}
+.rail__item--outside[aria-pressed='true'] .rail__label {
+  padding-top: 4px;
+}
+.rail[data-low='true'] .rail__item--outside {
+  height: auto;
+}
+.rail[data-low='true'] .rail__item--outside .rail__art {
+  height: 40px;
+}
+.rail[data-low='true'] .rail__item--outside .rail__face {
+  width: 40px;
+  height: 40px;
+}
+.rail[data-low='true'] .rail__item--outside[aria-pressed='true'] {
+  box-shadow: none;
+}
+/* In a short window (860x540) her face is no higher than the other items' signs, so her size does not fold pages into 更多. */
+@media (max-height: 640px) {
+  .rail[data-low='true'] .rail__item--outside .rail__art {
+    height: 24px;
+  }
+  .rail[data-low='true'] .rail__item--outside .rail__face {
+    width: 24px;
+    height: 24px;
+  }
+}
+.rail__item--outside .rail__needs {
+  top: 1px;
+  right: 7px;
+  width: 15px;
+  height: 15px;
+}
+
+/* ---- YOLO: a slide switch ------------------------------------------------------------------------------------------------ */
+.yoloswitch {
+  gap: 8px;
+  height: 30px;
+  padding: 0 4px 0 10px;
+  border: var(--gf-ctl);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  letter-spacing: 0.04em;
+}
+.yoloswitch__track {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 22px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ivory) 22%, var(--ink));
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--ink) 60%, transparent);
+  overflow: visible;
+}
+.yoloswitch__knob,
+.yoloswitch[data-state='on'] .yoloswitch__knob {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 26px;
+  height: 26px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ivory);
+  box-shadow: 0 2px 0 var(--ink);
+  transition: transform 260ms cubic-bezier(0.3, 1.7, 0.45, 1), width 120ms ease-out, background 160ms;
+}
+.yoloswitch__knob::after {
+  content: none;
+}
+.yoloswitch__knob svg path {
+  fill: var(--ink);
+}
+.yoloswitch[data-state='off']:hover .yoloswitch__knob {
+  transform: translateX(4px) rotate(8deg);
+}
+.yoloswitch[data-state='off']:active .yoloswitch__knob {
+  width: 31px;
+}
+.yoloswitch[data-state='on'] {
+  padding: 0 12px 0 4px;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--gold);
+}
+.yoloswitch[data-state='on'] .yoloswitch__track {
+  background: repeating-linear-gradient(120deg, var(--gold) 0 6px, var(--vermilion) 6px 12px) 0 0 / 200% 100%;
+  animation: yolo-run 1.4s linear infinite;
+}
+.yoloswitch[data-state='on'] .yoloswitch__knob {
+  background: var(--gold);
+  transform: translateX(22px);
+}
+.yoloswitch[data-state='on']:hover .yoloswitch__knob {
+  transform: translateX(18px) rotate(-8deg);
+}
+.yoloswitch[data-state='paused'] {
+  border-style: solid;
+  color: var(--ivory);
+}
+.yoloswitch[data-state='paused'] .yoloswitch__knob {
+  background: color-mix(in srgb, var(--gold) 55%, var(--ink));
+  transform: translateX(11px);
+}
+@keyframes yolo-run {
+  to {
+    background-position: 27.7px 0;
+  }
+}
+
+/* ---- the maker's logos: always on white ----------------------------------------------------------------------------------- */
+.usage-ring,
+.usage-quota[data-spent='true'] .usage-ring {
+  background: var(--logo-ground);
+  --ring-track: var(--logo-track);
+}
+:where(:root[data-theme='dark']) .cli-logo {
+  box-sizing: content-box;
+  margin: -2px;
+  border-radius: 3px;
+  padding: 2px;
+  background: var(--logo-ground);
+}
+:where(:root[data-theme='dark']) :is(.usage-ring, .member__tool) .cli-logo {
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+/* ---- check boxes: a small sticker that is stamped ------------------------------------------------------------------------- */
+.shell input[type='checkbox']:not(.switch) {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  margin: 0 6px 0 0;
+  border: 2px solid var(--rule);
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: 2px 2px 0 var(--ink);
+  vertical-align: -6px;
+  transition: transform 160ms cubic-bezier(0.3, 1.7, 0.45, 1), box-shadow 120ms, background 120ms;
+}
+.shell :is(label:hover > input[type='checkbox'], input[type='checkbox']:hover):not(.switch, :disabled) {
+  background: color-mix(in srgb, var(--gold) 40%, var(--paper));
+  transform: translate(-1px, -1px) rotate(-4deg);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.shell :is(label:active > input[type='checkbox'], input[type='checkbox']:active):not(.switch, :disabled) {
+  transform: translate(2px, 2px) scale(0.9);
+  box-shadow: 0 0 0 var(--ink);
+}
+.shell input[type='checkbox']:not(.switch):checked {
+  border-color: var(--ink);
+  background: var(--mint);
+}
+/* the tick: one brush stroke, a little larger than its box */
+.shell input[type='checkbox']:not(.switch)::after,
+.shell input[type='checkbox']:not(.switch):checked::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -6px;
+  width: 25px;
+  height: 24px;
+  margin: 0;
+  border: 0;
+  background: var(--ink);
+  clip-path: polygon(8% 56%, 24% 44%, 40% 64%, 84% 6%, 100% 18%, 44% 96%);
+  transform: none;
+  opacity: 0;
+  pointer-events: none;
+}
+.shell input[type='checkbox']:not(.switch):checked::after {
+  opacity: 1;
+}
+.shell input[type='checkbox']:not(.switch):disabled {
+  border-style: dashed;
+  box-shadow: none;
+  opacity: 0.55;
+}
+/* pressed on: the box is stamped, the tick is drawn, and eight bits fly out */
+.shell input[type='checkbox'][data-tick='on']:not(.switch) {
+  animation: tick-stamp 360ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  z-index: 2;
+}
+.shell input[type='checkbox'][data-tick='on']:not(.switch)::after {
+  animation: tick-draw 260ms cubic-bezier(0.3, 0.9, 0.4, 1) both;
+}
+.shell input[type='checkbox'][data-tick='on']:not(.switch)::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: tick-burst 600ms cubic-bezier(0.1, 0.8, 0.3, 1) both;
+}
+.shell input[type='checkbox'][data-tick='off']:not(.switch) {
+  animation: tick-off 240ms ease-out;
+}
+@keyframes tick-stamp {
+  0% {
+    transform: scale(1.5) rotate(-14deg);
+  }
+  45% {
+    transform: scale(0.82) rotate(5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes tick-draw {
+  0% {
+    clip-path: polygon(8% 56%, 24% 44%, 24% 44%, 24% 44%, 24% 44%, 8% 56%);
+  }
+  40% {
+    clip-path: polygon(8% 56%, 24% 44%, 40% 64%, 44% 60%, 50% 86%, 44% 96%);
+  }
+  100% {
+    clip-path: polygon(8% 56%, 24% 44%, 40% 64%, 84% 6%, 100% 18%, 44% 96%);
+  }
+}
+@keyframes tick-burst {
+  0% {
+    opacity: 1;
+    box-shadow: 1px -3px 0 -1px var(--gold), 3px -2px 0 -2px var(--vermilion), 3px 1px 0 -1px var(--mint), 2px 3px 0 -2px var(--gold), -1px 3px 0 -1px var(--vermilion), -3px 2px 0 -2px var(--mint), -3px -1px 0 -1px var(--gold), -2px -3px 0 -2px var(--vermilion), 1px -3px 0 0.5px var(--ink), 3px -2px 0 -0.5px var(--ink), 3px 1px 0 0.5px var(--ink), 2px 3px 0 -0.5px var(--ink), -1px 3px 0 0.5px var(--ink), -3px 2px 0 -0.5px var(--ink), -3px -1px 0 0.5px var(--ink), -2px -3px 0 -0.5px var(--ink);
+  }
+  45% {
+    opacity: 1;
+    box-shadow: 4px -22px 0 1px var(--gold), 23px -15px 0 0px var(--vermilion), 22px 4px 0 1px var(--mint), 15px 23px 0 0px var(--gold), -4px 22px 0 1px var(--vermilion), -23px 15px 0 0px var(--mint), -22px -4px 0 1px var(--gold), -15px -23px 0 0px var(--vermilion), 4px -22px 0 2.5px var(--ink), 23px -15px 0 1.5px var(--ink), 22px 4px 0 2.5px var(--ink), 15px 23px 0 1.5px var(--ink), -4px 22px 0 2.5px var(--ink), -23px 15px 0 1.5px var(--ink), -22px -4px 0 2.5px var(--ink), -15px -23px 0 1.5px var(--ink);
+  }
+  100% {
+    opacity: 0;
+    box-shadow: 6px -28px 0 -3px var(--gold), 29px -19px 0 -4px var(--vermilion), 28px 6px 0 -3px var(--mint), 19px 29px 0 -4px var(--gold), -6px 28px 0 -3px var(--vermilion), -29px 19px 0 -4px var(--mint), -28px -6px 0 -3px var(--gold), -19px -29px 0 -4px var(--vermilion), 6px -28px 0 -1.5px var(--ink), 29px -19px 0 -2.5px var(--ink), 28px 6px 0 -1.5px var(--ink), 19px 29px 0 -2.5px var(--ink), -6px 28px 0 -1.5px var(--ink), -29px 19px 0 -2.5px var(--ink), -28px -6px 0 -1.5px var(--ink), -19px -29px 0 -2.5px var(--ink);
+  }
+}
+@keyframes tick-off {
+  40% {
+    transform: scale(0.84) rotate(6deg);
+  }
+}
+
+/* ---- the crew column off the crew page: whole cards, the face first --------------------------------------------------------- */
+.lineup[data-short='true'] .lineup-group__members {
+  gap: 14px;
+}
+.lineup[data-short='true'] .lineup-group__members > .member:not(.member--invite) {
+  --card-tilt: -1deg;
+}
+.lineup[data-short='true'] .lineup-group__members > .member:not(.member--invite):nth-child(even) {
+  --card-tilt: 1deg;
+}
+.lineup[data-short='true'] .member {
+  border: var(--gf-big);
+  box-shadow: var(--gf-big-shadow);
+}
+.lineup[data-short='true'] .lineup-group__members > .member:not(.member--invite) .member__select {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 8px 8px 0;
+}
+.lineup[data-short='true'] .member__face {
+  align-self: flex-start;
+}
+.lineup[data-short='true'] .pose {
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  background: color-mix(in srgb, var(--gold) 45%, var(--paper));
+}
+.lineup[data-short='true'] .member[data-situation='asking'] .pose {
+  background: color-mix(in srgb, var(--vermilion) 45%, var(--paper));
+}
+.lineup[data-short='true'] .member[data-situation='working'] .pose {
+  background: color-mix(in srgb, var(--mint) 60%, var(--paper));
+}
+.lineup[data-short='true'] .pose__face[data-art='expressions']:not([data-anchor='bottom']) {
+  padding: 2%;
+}
+.lineup[data-short='true'] .pose__face {
+  background: none;
+}
+/* the number is red and large; there is no room beside it for the burst */
+.lineup[data-short='true'] .cardctx .burst {
+  display: none;
+}
+.lineup[data-short='true'] .member__mark {
+  display: inline-grid;
+  left: -8px;
+  bottom: -7px;
+  --mark: 21px;
+}
+.lineup[data-short='true'] .lineup-group__members > .member:not(.member--invite) .member__text {
+  flex: 1 1 84px;
+  min-width: 0;
+  gap: 2px;
+  padding: 0;
+  transform: none;
+}
+.lineup[data-short='true'] .member__name {
+  font-size: 16px;
+}
+.member__who {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lineup[data-short='true'] .lineup__list {
+  padding: 8px 14px 14px 10px;
+}
+.lineup[data-short='true'] .lineup-group__members > .member .stamp--needs-you {
+  top: -10px;
+  right: -4px;
+  font-size: 12px;
+}
+
+html[data-motion='off'] :is(.yoloswitch__track, .yoloswitch__knob, .shell input[type='checkbox']) {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .yoloswitch__track,
+  .yoloswitch__knob,
+  .shell input[type='checkbox'],
+  .shell input[type='checkbox']::before,
+  .shell input[type='checkbox']::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---- the last going-over: the same thing looks the same on every page --------------------------------- */
+
+/* titles: 進度 wears the cut-out letters and the project's tag, as the other pages do */
+.shell__main .prog__head h1 {
+  display: flex;
+  align-items: center;
+  padding: 2px 6px 4px;
+  color: var(--gold);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+  filter: drop-shadow(1.5px 0 0 var(--ivory)) drop-shadow(-1.5px 0 0 var(--ivory)) drop-shadow(0 1.5px 0 var(--ivory)) drop-shadow(0 -1.5px 0 var(--ivory)) drop-shadow(2px 3px 0 var(--ink));
+}
+.shell__main .prog__head h1 > small {
+  margin-left: 12px;
+  padding: 1px 10px 1px 20px;
+  border: var(--line-ink);
+  border-radius: 999px 4px 4px 999px;
+  background: radial-gradient(circle at 10px 50%, var(--ink) 0 3px, transparent 3.5px) var(--paper);
+  color: var(--print);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  opacity: 1;
+  -webkit-text-stroke: 0;
+}
+.prog__head {
+  flex-wrap: wrap;
+}
+
+/* headings: a box 17, a group in it 15, always the heaviest weight */
+.shell__main .page :is(h3, h4):not([class*='small']) {
+  font-weight: 900;
+}
+.shell__main .page:is(.board, .bench, .runsheet, .team-board) :is(.board__section, .shelf__list, .bench__suggest, .studio__proposals) > h3,
+.shell__main .page :is(.board__grow, .wiki__heading, .runsheet__view h3),
+.numbers__first h3,
+.bench__empty h3 {
+  font-size: 17px;
+}
+.shell__main .settings :is(.settings__frame > h3, .owntools__title, .about h3, .bext__title, .phone__title, .setting > h3, .setting > h2),
+.shell__main .git__label {
+  font-size: 15px;
+  font-weight: 900;
+}
+.shell__main .settings .setting > :is(h2, h3) {
+  margin: 0;
+}
+
+/* settings: every box has the line and the corner of the groups of settings */
+.shell__main .settings :is(.phone__part, .bext__part, .owntools__form, .owntools__server, .owntools__confirm, .owntools__issue, .owntools__caps),
+.shell__main .settings .settings__panel > :is(section, div).board__section {
+  border: var(--line-ink) !important;
+  border-radius: 10px !important;
+  background: var(--paper);
+  box-shadow: none;
+}
+.owntools__confirm :is(.owntools__confirm, .owntools__issue),
+.shell__main .settings .owntools__row {
+  border: 1.5px solid var(--edge) !important;
+}
+.shell__main .settings .owntools__row[aria-current='true'] {
+  border-color: var(--rule) !important;
+}
+.shell__main .settings :is(.owntools__list, .owntools__issue, .owntools__form) > .button {
+  justify-self: start;
+}
+/* the search box stays by the title, whether or not the page has its switch at the right */
+:is(.settings, .questlog) > .toolbar {
+  justify-content: flex-start;
+}
+.settings .toolbar .toolbar__search {
+  margin-left: 0;
+}
+.settings :is(.phone, .bext):not(:last-child) {
+  margin-bottom: 18px;
+}
+
+/* buttons: the small one is small everywhere, not only on the run sheet; one that cannot be pressed keeps its size */
+.shell .button--small {
+  min-height: 28px;
+  padding: 2px 10px;
+  font-size: 13px;
+}
+.shell .button:disabled,
+.shell .button[disabled] {
+  border-width: 2px !important;
+}
+.shell .button--quiet:is(:disabled, [disabled]) {
+  border-width: 1px !important;
+}
+.page--lobby .card--ticket .button {
+  min-height: 28px;
+  clip-path: none;
+}
+
+/* tabs: where you are is gold on every page; the quest log's two tabs keep their place */
+.git__views button[aria-selected='true'] {
+  background: var(--gold);
+  color: var(--ink);
+}
+.questlog .questlog__tabs {
+  margin-left: 0;
+}
+.questlog .questlog__view {
+  margin-left: auto;
+}
+
+/* sliders and round choices in our own colours */
+.shell :is(input[type='range'], input[type='radio']) {
+  accent-color: var(--petrol);
+}
+:root[data-theme='dark'] .shell :is(input[type='range'], input[type='radio']) {
+  accent-color: var(--mint);
+}
+
+/* what went wrong, and what to know: one line round it, one corner, one size of words */
+.shell :is(.board__warning, .board__problem, .git__note--warn, .runsheet__warn, .form__error, .studio__changed, .office-view__failed, .rt__status--bad, .play__fail, .prog__failure, .fixnote__problem, p.updates__problem, .allow__warning, .consent) {
+  padding: 8px 12px;
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.git__note--warn {
+  margin-top: 8px;
+}
+
+/* nothing here yet: a line of soft words; the larger ones are a sheet of paper with a 17 px title */
+.shell__main :is(.board__none, .wall__none, .drd__none, .tray__empty, .questticket__none, .talk__none, .usage-none, .copies__empty, .origin__empty, .gtnone, .gtdetail--none, .sheet__none) {
+  color: var(--muted);
+  font-size: 14px;
+}
+.shell__main .wall__empty {
+  border: var(--gf-big);
+  background: var(--paper);
+  box-shadow: var(--gf-big-shadow);
+}
+.shell__main :is(.planempty__title, .play__empty h3, .wall__empty > :first-child) {
+  font-size: 17px;
+  font-weight: 900;
+}
+
+/* words straight on the ground are light */
+.shell__main .numbers > .numbers__target {
+  color: var(--ivory);
+}
+.shell__main .numbers > .numbers__target .button--quiet {
+  color: var(--ivory);
+}
+.gddti[aria-current='page'] .gddlock {
+  color: var(--ink);
+}
+
+/* 企劃室: its six tabs fold to a second line before they leave the window, and what is below keeps off them */
+.planhead__tabs {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.planhead:has(+ :is(.storepage, .gddtab)) {
+  margin-bottom: 10px;
+}
+.gttools {
+  flex-wrap: wrap;
+}
+
+/* the shelf: the books are as high as their names, and get thinner where there is little room */
+.books {
+  overflow-y: hidden;
+}
+html[lang='en'] .books__book {
+  height: calc(var(--high) + 66px);
+}
+html[lang='en'] .books__book:hover {
+  height: calc(var(--high) + 70px);
+}
+html[lang='en'] .books__book[aria-current='true'] {
+  height: calc(var(--high) + 78px);
+}
+@container shelf (max-width: 560px) {
+  .books {
+    gap: 3px;
+    padding-inline: 6px;
+  }
+  .books__book {
+    width: 48px;
+  }
+  .books__book[aria-current='true'] {
+    width: 62px;
+  }
+}
+.shelf .board__head {
+  container: shelf / inline-size;
+}
+
+/* the team's people: equal cards in a row */
+.board__photo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+
+/* a crew card's clock is never cut */
+.member .situation {
+  width: calc(100% + 12px);
+  max-width: none;
+  overflow: visible;
+  clip-path: inset(0 -24px 0 12px);
+}
+.member .situation > .situation__clock[data-warmth] {
+  padding-inline: 4px;
+}
+
+/* a question above the message box in a narrow column: its buttons leave room for what is asked */
+@container sheet (max-width: 420px) {
+  .sheet__dock {
+    max-height: 52cqh;
+  }
+  .sheet__dock .slip__head {
+    flex-wrap: wrap;
+    gap: 0 10px;
+  }
+  .sheet__dock .slip__buttons {
+    gap: 6px;
+  }
+  .sheet__dock .slip__buttons .button {
+    min-height: 32px;
+    padding: 2px 10px;
+    font-size: 13px;
+  }
+}
+
+/* an empty tab of the planning room: the same sheet on all of them */
+.numbers__first,
+.gddfirst {
+  width: auto;
+  max-width: 530px;
+  margin: 12px auto 0;
+  padding: 16px 20px 14px;
+  border: var(--gf-big);
+  border-radius: 0;
+  background: var(--paper);
+  box-shadow: var(--gf-big-shadow);
+  transform: rotate(-0.6deg);
+}
+.gddfirst h3 {
+  font-size: 17px;
+}
+
+/* nothing is smaller than 11px */
+.stage__header .usage-ticket,
+.usage-ticket,
+.stage__role .usage-badge,
+.play__logs small,
+.talk__quest small,
+.shell .usage-details,
+.shell .usage-none {
+  font-size: max(11px, 0.75em);
+}
+
+/* a card of the roster: the "on the stage" mark stands beside the name, so the status and its clock have the line to themselves */
+.lineup:not([data-short='true']) .lineup-group__members > .member:not(.member--invite) .member__shown {
+  top: 17px !important;
+  bottom: auto;
+  margin-top: 0;
+  translate: none;
+}
+.lineup:not([data-short='true']) .lineup-group__members > .member:not(.member--invite) .situation > [data-testid='member-sentence'] {
+  max-width: calc(100% - 14px);
+}
+
+/* a line under a box in a dialog does not touch it */
+.dialog > .form__hint {
+  margin-top: 8px;
+}
+
+/* red words on paper are the red that is dark enough to read */
+.shell :is(.storeitem__wait, .artcol__chosen, .skills__warn),
+.shell .owntools__row:is([data-state='start_failed'], [data-state='disconnected'], [data-state='missing_secret'], [data-state='partly_failing']) .owntools__state {
+  color: var(--alert-text);
+}
+
+/* a very narrow column: where the words come from goes under the three pages, not past the edge */
+@container sheet (max-width: 300px) {
+  .sheet__head {
+    flex-wrap: wrap;
+  }
+  .sheet__head > .sheet__stamp {
+    margin-left: 0;
+  }
+}
+
+/* the strips above a conversation stay thin: the words below keep their 65% of the column */
+.pane :is(.carrystrip, .consent--folded) .button {
+  height: 25px;
+  min-height: 25px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+.pane .consent--folded {
+  padding-block: 1px;
+}
+.stage__header .usage-details,
+.stage__header .usage-details summary {
+  line-height: 1.3;
+}
+
+/* the second line of a member's head runs on under the buttons, so it does not need a third; not further than the two
+   buttons there always are, or the page scrolls sideways (two members on screen, the column of the member outside) */
+@media (min-width: 1200px) {
+  .stage__who > .stage__role {
+    margin-right: -120px;
+  }
+}
+
+/* two drawn marks that kept the ink of the light look and went under in the dark one: "put on screen" on a card, and the
+   moon of "I'm away for a while" in a small window (check-icons.js) */
+.member__shown .member__screen {
+  stroke: var(--print);
+}
+.member__shown[aria-checked='true'] .member__screen {
+  fill: var(--chosen-text);
+  stroke: var(--chosen-text);
+}
+.awaychip--off .awaychip__moon {
+  box-shadow: inset -4px -2px 0 0 var(--print);
+}
+
+/* the play window in a small window: the head stays one line with Stop in it (in English Stop stood past the edge), and
+   the quest a note goes to can be read */
+@media (max-width: 1100px) {
+  .play__head {
+    gap: 6px;
+  }
+  .play__head .play__title {
+    font-size: 21px !important;
+  }
+  .play__head .play__gap {
+    width: 4px;
+  }
+  .workles__note .workles__noteQuest {
+    min-width: 130px;
+  }
+  .workles__note .workles__noteText {
+    flex: 1 1 100px;
+    min-width: 100px;
+  }
+}
+
+/* ---- the model and effort in a member's head: a button, and the card it opens ---------------- */
+/* taller to press than it looks, so the head keeps its height */
+.modelpick::after {
+  content: '';
+  position: absolute;
+  inset: -5px -2px;
+}
+.modelpick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 7px;
+  border: 1.5px solid color-mix(in srgb, var(--ivory) 60%, transparent);
+  border-radius: 6px;
+  background: none;
+  color: var(--ivory);
+  font: inherit;
+  cursor: pointer;
+}
+.modelpick:hover,
+.modelpick[aria-expanded='true'] {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 22%, transparent);
+}
+.modelpick:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.modelpick__more {
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+  border-top: 5px solid var(--gold);
+  border-bottom: 0;
+}
+.modelpick__next {
+  color: var(--gold);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.modelcard {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: min(360px, calc(100vw - 24px));
+  border: 2px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--text);
+  font-size: 13px;
+}
+.modelcard__scroll {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px 4px;
+}
+.modelcard__foot {
+  display: grid;
+  gap: 6px;
+  padding: 10px 14px 14px;
+  border-top: 1px solid var(--line);
+}
+.modelcard__foot p {
+  margin: 0;
+}
+.modelcard__warn {
+  color: var(--alert-text);
+  font-weight: 700;
+}
+.modelcard__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+/* a small window: the mark at the left says which CLI it is, so the head keeps its two lines */
+@media (max-width: 1100px) {
+  .stage__cli {
+    display: none;
+  }
+}

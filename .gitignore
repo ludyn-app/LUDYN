@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+dist/
+out/
+*.log
+.env*
+# Phone app: generated native project, and no signing keys anywhere in the repo
+mobile/android/
+mobile/.expo/
+*.keystore
+*.jks
+keystore.properties

@@ -1,0 +1,271 @@
+/* The splitter: a zero-width box at a panel's edge holding a 24px transparent hit area around a 2px line;
+   hovered, focused or dragged, a 4px gold bar outlined in ink and a grip; at the minimum the line turns red.
+   Colours only from tokens.css. */
+.splitter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  z-index: 6;
+}
+.splitter__hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -12px;
+  width: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+}
+.splitter__hit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 11px;
+  width: 2px;
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.splitter--dark .splitter__hit::before {
+  background: color-mix(in srgb, var(--ivory) 22%, transparent);
+}
+/* A side panel's splitter reaches 4px into the panel and 20px onto the page (it covers none of the panel's controls). */
+.splitter--panel .splitter__hit {
+  left: -4px;
+}
+.splitter--panel .splitter__hit::before {
+  left: 3px;
+}
+.splitter--panel.splitter--toleft .splitter__hit {
+  left: -20px;
+}
+.splitter--panel.splitter--toleft .splitter__hit::before {
+  left: 19px;
+}
+.splitter__hit:hover::before,
+.splitter__hit:focus-visible::before,
+.splitter[data-drag='true'] .splitter__hit::before {
+  width: 4px;
+  margin-left: -1px;
+  background: var(--gold);
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.splitter[data-stop='true'] .splitter__hit::before {
+  background: var(--vermilion);
+}
+.splitter__hit:focus-visible {
+  outline: none;
+}
+.splitter__grip {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 34px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  background: var(--gold);
+  border: 1.5px solid var(--ink);
+  pointer-events: none;
+}
+:where(:root[data-theme='dark']) :is(.splitter__grip) {
+  color: var(--ink);
+}
+.splitter--panel .splitter__grip {
+  left: 4px;
+}
+.splitter--panel.splitter--toleft .splitter__grip {
+  left: -4px;
+}
+.splitter__grip i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.splitter__hit:hover + .splitter__grip,
+.splitter__hit:focus-visible + .splitter__grip,
+.splitter[data-drag='true'] .splitter__grip {
+  display: flex;
+}
+.splitter__tip {
+  position: absolute;
+  top: 46%;
+  left: 14px;
+  display: none;
+  padding: 3px 8px 4px;
+  white-space: nowrap;
+  border: 1.5px solid var(--ivory);
+  background: var(--tag);
+  color: var(--ivory);
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.splitter--toleft .splitter__tip {
+  left: auto;
+  right: 14px;
+}
+.splitter[data-drag='true'] .splitter__tip,
+.splitter[data-tip='true'] .splitter__tip {
+  display: block;
+}
+:root[data-dragging='panel'],
+:root[data-dragging='panel'] * {
+  cursor: col-resize !important;
+  user-select: none;
+}
+/* Widths change with a 160 ms ease only on a double click, a fold or an unfold, never while dragging; never with
+   reduced motion (Windows' setting or LUDYN's own 動態 off). */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion='on'] .panel-ease {
+    transition: width 160ms ease-out, grid-template-columns 160ms ease-out;
+  }
+}
+
+:root[data-dragging='panel'] .panel-ease {
+  transition: none;
+}
+
+/* The crew column's frame: the column at its drawn width (the grid's column is auto), « at its top right; folded, the
+   44px strip: » on top, the members' 32px faces, one red dot for a member who needs you. */
+.crewframe {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* Its splitter at its right edge, facing the page: without a left it fell back to the column's left. */
+.crewframe > .splitter {
+  left: 100%;
+}
+.crewframe > .lineup {
+  flex: 1;
+  min-width: 0;
+}
+.crewframe__fold,
+.crewstrip__open {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+}
+.crewframe__fold {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 5;
+}
+.crewstrip {
+  width: 44px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-right: 1px solid color-mix(in srgb, var(--ivory) 22%, transparent);
+  background: transparent;
+  overflow-y: auto;
+}
+.crewstrip__who {
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1.5px solid var(--rule);
+  background: var(--surface) center / cover no-repeat;
+  cursor: pointer;
+}
+.crewstrip__who i {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--vermilion);
+}
+:where(:root[data-theme='dark']) :is(.crewstrip__who i) {
+  color: var(--ink);
+}
+/* A face's tip: the name with the job at its lower right. */
+.crewstrip__tip {
+  position: fixed;
+  z-index: 60;
+  top: var(--tip-y, 50%);
+  left: var(--tip-x, 72px);
+  display: none;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 5px 12px 7px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--ivory);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.crewstrip__who:is(:hover, :focus-visible) > .crewstrip__tip {
+  display: inline-flex;
+}
+.crewstrip__tip .jobtag {
+  max-width: none;
+  white-space: nowrap;
+}
+.crewstrip__auto {
+  writing-mode: vertical-rl;
+  font-size: 11px;
+  color: var(--ivory);
+}
+
+/* The Shelf and its lesson panel taking turns at any width (resizable panels): the lesson takes the content area,
+   the Shelf waits behind it (closing the lesson brings it back); the left edge is set from where the Shelf begins. */
+.shelf[data-panel-turns='true'] {
+  padding-right: 16px;
+}
+.shelf[data-panel-turns='true'] > :not(.sidepanel) {
+  visibility: hidden;
+}
+
+/* A page's splitter laid over the gap between its side column and its filling column (PanelColumn.tsx). */
+.panelcol__split {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  z-index: 6;
+}
+.panelcol__split > .splitter {
+  left: 0;
+}
+
+/* A side panel's splitter beside it in a flex row (PanelColumn.tsx useSidePanel): a zero-width box. */
+.sideedge {
+  position: relative;
+  flex: none;
+  width: 0;
+  align-self: stretch;
+}
+.sideedge > .splitter {
+  left: 0;
+}

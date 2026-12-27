@@ -1,0 +1,177 @@
+/* The desk pet (#48; since priority 1-3, the 3D office of src/renderer/office/office-scene.ts, whose boards
+   and name tags are styled in office.css). Colours only from tokens.css. The window itself is transparent:
+   where the scene draws nothing, the desktop shows through. */
+
+@font-face {
+  font-family: 'LUDYN UI';
+  src: url('@assets/fonts/LUDYNUI-700.ttf') format('truetype');
+  font-weight: 700;
+  font-display: block;
+}
+@font-face {
+  font-family: 'LUDYN Mono';
+  src: url('@assets/fonts/LUDYNMono-400.ttf') format('truetype');
+  font-weight: 400;
+  font-display: block;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'LUDYN UI', sans-serif;
+  font-weight: 700;
+  color: var(--print);
+  user-select: none;
+}
+
+#root,
+.pet {
+  height: 100%;
+}
+
+.pet {
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* The office fills the window; its scene is drawn with a transparent background (the pet's own pixel pass). */
+.pet__office {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* The project shown, a small plate at the bottom left. */
+.pet__name {
+  position: absolute;
+  left: 10px;
+  bottom: 6px;
+  max-width: 60%;
+  padding: 1px 7px;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  background: var(--gold);
+  font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+:where(:root[data-theme='dark']) :is(.pet__name) {
+  color: var(--ink);
+}
+
+/* Over the top right corner, the two buttons show; quiet otherwise. */
+.pet__bar {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.pet:hover .pet__bar,
+.pet__bar:focus-within {
+  opacity: 1;
+}
+
+.pet__button {
+  width: 22px;
+  height: 20px;
+  padding: 0;
+  border: 1.5px solid var(--rule);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--print);
+  font: inherit;
+  font-size: 11px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.pet__button:hover {
+  background: var(--pick);
+}
+
+/* The left edge: drag to make it wider or narrower (the height follows). */
+.pet__edge {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 8px;
+  cursor: ew-resize;
+}
+
+.pet__failed {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 28px;
+  margin: 0;
+  padding: 4px 8px;
+  background: var(--alert-soft);
+  color: var(--alert-text);
+  font-size: 11px;
+}
+
+/* The light: one dot in the stamp colour that needs looking at most. */
+.pet--light {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.pet__light {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2.5px solid var(--rule);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+}
+
+.pet__light[data-colour='vermilion'] {
+  background: var(--vermilion);
+}
+:where(:root[data-theme='dark']) :is(.pet__light[data-colour='vermilion']) {
+  color: var(--ink);
+}
+
+.pet__light[data-colour='mint'] {
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.pet__light[data-colour='mint']) {
+  color: var(--ink);
+}
+
+.pet__light[data-colour='gold'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.pet__light[data-colour='gold']) {
+  color: var(--ink);
+}
+
+.pet__light[data-colour='edge'] {
+  background: var(--edge);
+}
+
+.pet__tip {
+  position: fixed;
+  z-index: 20;
+  max-width: 180px;
+  padding: 3px 7px;
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}

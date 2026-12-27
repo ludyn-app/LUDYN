@@ -1,0 +1,119 @@
+/* The command palette. Colours only from tokens.css. */
+.palette__veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 10vh 16px 16px;
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.palette {
+  width: min(620px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--print);
+  border: 3px solid var(--rule);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.palette__box {
+  flex: none;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 2px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  font: inherit;
+  font-size: 16px;
+}
+.palette__list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px;
+}
+.palette__group {
+  padding: 6px 10px 2px;
+  font-size: 12px;
+  font-weight: 900;
+}
+.palette__entry {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+.palette__entry[aria-selected='true'] {
+  background: color-mix(in srgb, var(--gold) 45%, transparent);
+  box-shadow: inset 4px 0 0 var(--ink);
+}
+.palette__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.palette__kind {
+  flex: none;
+  max-width: 30%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.palette__foot {
+  flex: none;
+  margin: 0;
+  padding: 6px 12px;
+  border-top: 1.5px solid var(--rule);
+  font-size: 12px;
+}
+.findbutton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 10px;
+  border: var(--gf-ctl);
+  background: var(--paper);
+  color: var(--print);
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.findbutton:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.masthead[data-shapes='true'] .findbutton span + span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+@media (max-width: 1280px) {
+  .findbutton {
+    padding: 0 6px;
+  }
+}
+/* At 860 (844 inside) the top bar's right group was 22 px too wide beside the project's tab: narrower gaps. */
+@media (max-width: 900px) {
+  .masthead .masthead__right {
+    gap: 5px;
+  }
+}
+.findbutton__glass {
+  display: inline-flex;
+}
+.palette__none {
+  margin: 0;
+  padding: 12px;
+}

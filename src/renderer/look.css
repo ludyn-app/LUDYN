@@ -1,0 +1,1130 @@
+/*
+ * The look, first layer: sticker frames and three kinds of button. Loaded last, so it sets
+ * the look over the older stylesheets. Colours are tokens only (tokens.css).
+ */
+
+:root {
+  /* A 2.5px ink outline and a hard 3px 3px ink shadow, not blurred. */
+  --sticker-line: 2.5px solid var(--ink);
+  --sticker-shadow: 3px 3px 0 var(--ink);
+  --sticker-shadow-pressed: 1px 1px 0 var(--ink);
+}
+
+/* ---- buttons: three kinds ---------------------------------------------------------------- */
+
+/* Secondary: a dark outline. */
+.button {
+  border: 2px solid var(--petrol);
+  background: var(--raise);
+  color: var(--print);
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--rule);
+}
+
+/* Primary: a vermilion sticker with a hard shadow; at most one on a page. Ink text: ivory on
+   vermilion does not reach 4.5:1. */
+.button--primary {
+  background: var(--vermilion);
+  color: var(--ink);
+  border: var(--sticker-line);
+  box-shadow: var(--sticker-shadow);
+  transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+}
+
+.button--primary:hover:not(:disabled) {
+  border-color: var(--rule);
+}
+
+.button--primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: var(--sticker-shadow-pressed);
+}
+
+/* Danger: plain text in the danger colour; the action asks before it happens. */
+.button--danger {
+  border-color: transparent;
+  background: transparent;
+  color: var(--alert-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.button--danger:hover:not(:disabled) {
+  border-color: transparent;
+  color: var(--print);
+}
+
+/* Small text buttons inside lists stay quiet. Their border stays 1px: it is invisible, and a 2px one
+   made bars with such a button 2px taller, enough to tip the "window too small" check for four members
+   (scripts/smoke-p2.mjs step 54). */
+.button--quiet {
+  border-width: 1px;
+  border-color: transparent;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button--primary,
+  .button--primary:active:not(:disabled) {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ---- sticker frames on cards and portraits ------------------------------------------------ */
+
+.card,
+.bench__card {
+  border: var(--sticker-line);
+  box-shadow: var(--sticker-shadow);
+}
+
+.pose__face {
+  box-sizing: border-box;
+  border: var(--sticker-line);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* ---- contrast fixes found by scripts/smoke-look.mjs --------------------------------- */
+
+/* Placeholders were the browser's own grey (4.28:1); the secondary text colour reaches 4.5:1 even on
+   the darkest page colour. */
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* The × on a project tab was see-through (4.31:1 on the top bar). */
+.tab__close {
+  opacity: 1;
+}
+
+/* A note that something is wrong on a member's pane: the danger colours. */
+.endbar--alert {
+  background: var(--alert-soft);
+  color: var(--alert-text);
+}
+
+/* Sync status in its meaning's colour: failed in the danger colour, under way in the working colour,
+   the rest as secondary text. */
+.board__sync[data-state='failed'] {
+  color: var(--alert-text);
+  font-weight: 700;
+}
+
+.board__sync[data-state='syncing'] {
+  color: var(--working);
+}
+
+.board__sync[data-state='ok'],
+.board__sync[data-state='never'],
+.board__sync[data-state='unavailable'] {
+  color: var(--muted);
+}
+
+/* A raw message from below, folded away. */
+.board__details summary {
+  cursor: pointer;
+}
+
+.board__details code {
+  display: block;
+  margin-top: 4px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+}
+
+.board__syncWhy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* "Too small for everyone" floats over the top of the stage instead of taking a row of it, so its own
+   height never counts against the members. At the top, it cannot cover a terminal's input line, which
+   is at the bottom of a pane. */
+.stage {
+  position: relative;
+}
+
+.viewbar--warning {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  max-width: calc(100% - 32px);
+  border: var(--sticker-line);
+  border-radius: 10px;
+  box-shadow: var(--sticker-shadow);
+}
+
+/* ---- second layer ---------------------------------------------------------------------------- */
+
+/* A button that cannot be pressed is flat: no hard shadow, no outline, the "not allowed" pointer, so what
+   can and cannot be pressed tell apart at a glance. */
+.button:disabled,
+.button[aria-disabled='true'],
+.button--primary:disabled {
+  box-shadow: none;
+  border-color: transparent;
+  background: var(--page-deep);
+  color: var(--muted);
+  opacity: 1;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---- the lobby: the project list (heavy layer) ------------------------------- */
+
+/* Petrol with gold halftone dots. Text straight on it is ivory (11.24:1) or warm ivory. */
+.page--lobby {
+  background-color: var(--petrol);
+  background-image: radial-gradient(color-mix(in srgb, var(--gold) 24%, transparent) 1.3px, transparent 1.7px);
+  background-size: 14px 14px;
+}
+
+.page--lobby .toolbar__title {
+  color: var(--ivory);
+}
+
+.page--lobby .toolbar__count {
+  color: var(--warm-soft);
+}
+
+.page--lobby .empty {
+  color: var(--ivory);
+}
+
+/* The ticket: body, perforation, stub. Two half-circle punches sit on the perforation, in the lobby's colour. */
+.card--ticket {
+  position: relative;
+  flex-direction: row;
+  gap: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.ticket__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+.ticket__stub {
+  flex: none;
+  width: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-left: 2.5px dashed var(--rule);
+  background: var(--warm-soft);
+  border-radius: 0 10px 10px 0;
+}
+
+.card--ticket::before,
+.card--ticket::after {
+  content: '';
+  position: absolute;
+  right: 88px;
+  width: 18px;
+  height: 18px;
+  margin-right: -10px;
+  border-radius: 50%;
+  background: var(--petrol);
+  border: var(--sticker-line);
+}
+
+.card--ticket::before {
+  top: -11px;
+  clip-path: inset(50% 0 0 0);
+}
+
+.card--ticket::after {
+  bottom: -11px;
+  clip-path: inset(0 0 50% 0);
+}
+
+.ticket__count {
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--print);
+}
+
+.ticket__label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--print);
+}
+
+/* A status stamp: a slanted rubber stamp. */
+.stamp {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  transform: rotate(-8deg);
+  white-space: nowrap;
+}
+
+.stamp--alert {
+  color: var(--alert-text);
+  background: var(--surface);
+}
+
+/* ---- character cards in the left column (heavy layer) ------------------------ */
+
+.lineup-group__members > .member:not(.member--invite) {
+  background: var(--surface);
+  border: var(--sticker-line);
+  border-radius: 10px;
+  box-shadow: var(--sticker-shadow);
+  margin: 0 6px 8px 2px;
+}
+
+.member .member__select {
+  position: relative;
+}
+
+/* In the name row, after the CLI badge: the name gives way (ellipsis) to a longer stamp, as in
+   English, instead of the stamp covering it. */
+.member .stamp {
+  flex: none;
+  margin-left: auto;
+}
+
+.stamp--working {
+  color: var(--ink);
+  background: var(--gold);
+  border-color: var(--ink);
+}
+
+.stamp--needs-you {
+  color: var(--ink);
+  background: var(--vermilion);
+  border-color: var(--ink);
+}
+
+.stamp--done {
+  color: var(--ink);
+  background: var(--mint);
+  border-color: var(--ink);
+}
+
+/* "Needs you": the only vermilion dot with an exclamation mark. */
+.stamp__dot {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  margin-right: 3px;
+  border-radius: 50%;
+  background: var(--tag);
+  color: var(--ivory);
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* A member who needs you gives one small shake; none with reduced motion. */
+@keyframes member-shake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-2deg); }
+  40% { transform: rotate(2deg); }
+  60% { transform: rotate(-1.5deg); }
+  80% { transform: rotate(1deg); }
+}
+
+.member[data-situation='asking'] {
+  animation: member-shake 600ms ease-in-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member[data-situation='asking'] {
+    animation: none;
+  }
+}
+
+/* ---- the Bench's cards: drag, the "⋯" menu, "+" --------------------------- */
+
+.bench__card[draggable='true'] {
+  cursor: grab;
+}
+
+.bench__pile[data-dropping='true'] {
+  outline: 3px dashed var(--petrol);
+  outline-offset: 2px;
+}
+
+.bench__cardActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bench__menuWrap {
+  position: relative;
+}
+
+.bench__menuButton {
+  padding: 0 10px;
+  font-size: 18px;
+  line-height: 1.4;
+  border-radius: 999px;
+}
+
+.bench__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  padding: 4px;
+  background: var(--surface);
+  border: var(--sticker-line);
+  border-radius: 10px;
+  box-shadow: var(--sticker-shadow);
+}
+
+.bench__menu button {
+  font: inherit;
+  text-align: left;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--print);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bench__menu button:hover:not(:disabled),
+.bench__menu button:focus-visible {
+  background: var(--pick);
+  outline: none;
+}
+
+.bench__menu button:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.bench__plus {
+  align-self: flex-start;
+  font-weight: 700;
+}
+
+.bench__card--new textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+/* The Shelf's filters wrap rather than being cut off when the lesson panel takes room. */
+.shelf__filters {
+  flex-wrap: wrap;
+}
+
+.shelf__filters .board__grow {
+  min-width: 180px;
+}
+
+/* With the lesson panel open the Shelf no longer keeps out from under it: the panel lies over the page like My Desk's
+   drawer and does not squeeze it (closed with resizable panels). */
+
+/* Tab rows wrap when there is little room (the Shelf with its lesson panel open at 1024 px). */
+.questlog__tabs {
+  flex-wrap: wrap;
+}
+
+/* Filters keep a readable width and wrap to the next line instead of shrinking to an arrow. */
+.shelf__filters > select,
+.shelf__filters > .input {
+  flex: 0 1 auto;
+  min-width: 128px;
+}
+
+/* The click-wobble test entry: one big target. */
+.wobble__target {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  margin: 8px 0;
+  font: inherit;
+  font-weight: 700;
+  border: var(--sticker-line);
+  border-radius: 12px;
+  box-shadow: var(--sticker-shadow);
+  background: var(--warm-soft);
+  color: var(--print);
+  cursor: pointer;
+}
+
+/* ---- third layer ------------------------------------------------------------------------------ */
+
+/* Tickets in fixed-width columns; the date never breaks between its day part and its time. */
+.page--lobby .cards {
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+}
+
+.card--ticket [data-testid='project-last-opened'],
+.card--ticket [data-testid='project-members'] {
+  white-space: nowrap;
+}
+
+.card--ticket .card__path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The lobby's row of characters. */
+.lobby__crew {
+  margin-bottom: 18px;
+}
+
+.lobby__title {
+  margin: 0 0 8px;
+  color: var(--ivory);
+  font-size: 16px;
+}
+
+.lobby__cards {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.crewcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 150px;
+  padding: 12px 10px 10px;
+  font: inherit;
+  color: var(--print);
+  background: var(--surface);
+  border: var(--sticker-line);
+  border-radius: 14px;
+  box-shadow: var(--sticker-shadow);
+  cursor: pointer;
+}
+
+.crewcard:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 3px;
+}
+
+.crewcard__face {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 12px;
+  border: var(--sticker-line);
+  background: var(--page);
+}
+
+.crewcard__name {
+  font-weight: 900;
+  font-size: 15px;
+}
+
+.crewcard__project {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.crewcard .stamp {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.crewcard--empty {
+  width: auto;
+  max-width: 520px;
+  margin: 0;
+  cursor: default;
+  align-items: flex-start;
+  font-weight: 700;
+}
+
+.crewcard[data-situation='asking'] {
+  animation: member-shake 600ms ease-in-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crewcard[data-situation='asking'] {
+    animation: none;
+  }
+}
+
+/* Quests, commissions and shift notes as tickets with stamps (middle layer): a white card, an ink
+   outline, a hard shadow, and a dashed perforation near the right edge. */
+.ticket-card {
+  position: relative;
+  background: var(--surface);
+  border: var(--sticker-line);
+  border-radius: 12px;
+  box-shadow: var(--sticker-shadow);
+  padding-right: 96px;
+}
+
+.ticket-card::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  right: 84px;
+  border-left: 2px dashed var(--rule);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.questrow.ticket-card {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  list-style: none;
+}
+
+.questrow.ticket-card .questrow__open {
+  flex: 1;
+  min-width: 0;
+}
+
+.ticket-card > .stamp,
+.ticket-card h4 > .stamp {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%) rotate(-10deg);
+}
+
+.stamp--quest-working,
+.stamp--commission-accepted {
+  color: var(--ink);
+  background: var(--gold);
+  border-color: var(--ink);
+}
+
+.stamp--quest-to-accept,
+.stamp--commission-sent {
+  color: var(--ink);
+  background: var(--vermilion);
+  border-color: var(--ink);
+}
+
+.stamp--quest-accepted,
+.stamp--commission-done {
+  color: var(--ink);
+  background: var(--mint);
+  border-color: var(--ink);
+}
+
+.stamp--quest-dropped,
+.stamp--commission-declined,
+.stamp--commission-withdrawn {
+  color: var(--muted);
+  background: var(--surface);
+}
+
+/* Top-bar tabs as stickers. The words sit on the sticker, centred. */
+.tab--sticker {
+  padding: 0 2px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.tab--sticker[aria-current='true'] {
+  background: none;
+}
+
+.sticker {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.sticker__art {
+  display: block;
+}
+
+.sticker__text {
+  position: absolute;
+  /* The sticker art has a padding around the shape; the words go to the middle of the shape's body. */
+  left: var(--text-x);
+  top: var(--text-y);
+  transform: translate(-50%, -50%);
+  color: var(--print);
+  font-weight: 900;
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* 14px words on a solid plate the colour of the sticker's body, so the dots do not show under
+   them. The plate's colour is set on the element (the body's colour). */
+.sticker__text {
+  font-size: 14px;
+  line-height: 1.25;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+.tab--sticker:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 0;
+  border-radius: 10px;
+}
+
+.tab--sticker:hover .sticker__art {
+  transform: translateY(-1px);
+}
+
+/* The sticker's art has room around it for the shadow; in the top bar that room may overlap the bar's
+   padding, so the bar keeps its height (the side panels sit right under it). */
+/* Each art is cut back to 40px of layout height (the bar's 56px less its padding); the gear, drawn larger,
+   reaches into the bar's padding. */
+.tab--sticker .sticker__art {
+  margin: -8px -8px;
+}
+
+.tab--sticker .sticker[data-shape='gear'] .sticker__art {
+  margin: -15px -10px;
+}
+
+/* ---- reward motion --------------------------------------------------------------------
+   Only transform
+   and opacity move. html[data-motion='off'] (the setting) and the system's reduced motion leave only
+   fading. */
+
+/* Where a stamp comes to rest: the slant each place already had (layer 2), so landing moves nothing. */
+.stamp {
+  --stamp-tilt: rotate(-8deg);
+  transform: var(--stamp-tilt);
+}
+
+.ticket-card > .stamp,
+.ticket-card h4 > .stamp {
+  --stamp-tilt: translateY(-50%) rotate(-10deg);
+}
+
+.bench__stamp {
+  --stamp-tilt: none;
+}
+
+/* A stamp lands: from 2.6 times, turning by -12 degrees into its slant. */
+@keyframes stamp-land {
+  0% {
+    transform: var(--stamp-tilt) scale(2.6) rotate(12deg);
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: var(--stamp-tilt);
+    opacity: 1;
+  }
+}
+
+.stamp--fresh {
+  animation: stamp-land 420ms cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+
+/* The screen's small thud as it lands. */
+@keyframes screen-thud {
+  0%, 100% { transform: none; }
+  25% { transform: translate(2px, 1px); }
+  50% { transform: translate(-2px, -1px); }
+  75% { transform: translate(1px, -1px); }
+}
+
+html[data-thud='on'] #root {
+  animation: screen-thud 220ms ease-out 1;
+}
+
+/* Buttons: pressed to 0.86, springing back a little past their size on release (a bouncy curve). */
+.button,
+.tab--sticker,
+.crewcard {
+  transition: transform 300ms cubic-bezier(0.34, 1.8, 0.5, 1);
+}
+
+.button:active:not(:disabled),
+.tab--sticker:active,
+.crewcard:active {
+  transform: scale(0.86);
+  transition-duration: 70ms;
+  /* No spring on the way down: past 0.86, the edges would be outside what the layer below reaches. */
+  transition-timing-function: ease-out;
+}
+
+.button--primary:active:not(:disabled) {
+  transform: translate(2px, 2px) scale(0.86);
+}
+
+/* While pressed, what can be clicked stays the button's full size. The shrink moves the edges in by about 7%, so a
+   press near the edge used to end outside the shrunken button and no click happened. A transparent layer, scaled with
+   the button, reaches back out to the original box: 0.14 / 2 / 0.86 = 8.2% on each side, plus 3px for the primary
+   button's 2px shift and rounding. It exists only while pressed. :where() keeps the position rule at no weight, so a
+   button placed some other way keeps its own position. Stickers need none: their art is larger than the button. */
+:where(.button, .crewcard) {
+  position: relative;
+}
+
+:where(.button:active:not(:disabled), .crewcard:active)::after {
+  content: '';
+  position: absolute;
+  inset: calc(-8.2% - 3px);
+}
+
+/* A new card pops in from 0.6 with a little tilt. */
+@keyframes card-pop {
+  0% {
+    transform: scale(0.6) rotate(-5deg);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.bench__card[data-new='true'] {
+  animation: card-pop 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes fade-only {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Motion off: no scaling, springing or shaking; things only fade in. */
+html[data-motion='off'] .stamp--fresh,
+html[data-motion='off'] .bench__card[data-new='true'] {
+  animation: fade-only 200ms ease-out both;
+}
+
+html[data-motion='off'] #root,
+html[data-motion='off'] .member[data-situation='asking'],
+html[data-motion='off'] .crewcard[data-situation='asking'] {
+  animation: none;
+}
+
+html[data-motion='off'] .button,
+html[data-motion='off'] .tab--sticker,
+html[data-motion='off'] .crewcard {
+  transition: none;
+}
+
+html[data-motion='off'] .button:active:not(:disabled),
+html[data-motion='off'] .tab--sticker:active,
+html[data-motion='off'] .crewcard:active {
+  transform: none;
+}
+
+html[data-motion='off'] .button--primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+}
+
+/* Nothing shrinks, so nothing is added: pressing behaves exactly as it did. */
+html[data-motion='off'] :where(.button:active:not(:disabled), .crewcard:active)::after {
+  content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp--fresh,
+  .bench__card[data-new='true'] {
+    animation: fade-only 200ms ease-out both;
+  }
+
+  html[data-thud='on'] #root {
+    animation: none;
+  }
+
+  .button,
+  .tab--sticker,
+  .crewcard {
+    transition: none;
+  }
+
+  .button:active:not(:disabled),
+  .tab--sticker:active,
+  .crewcard:active {
+    transform: none;
+  }
+
+  .button--primary:active:not(:disabled) {
+    transform: translate(2px, 2px);
+  }
+
+  :where(.button:active:not(:disabled), .crewcard:active)::after {
+    content: none;
+  }
+}
+
+/* The Bench's "?" sits at the start of the one-line state; opened, its words take the whole row. */
+.bench__help {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.bench__help > .board__small {
+  margin: 0;
+}
+
+.bench__help .helpnote:has(.helpnote__text) {
+  flex-basis: 100%;
+  order: 1;
+}
+
+/* The name row: the name keeps about two characters before it gives way (ellipsis); when the stamp still
+   does not fit beside it, as with the longer English stamps, the stamp goes down to its own line instead of
+   covering the name or pushing the column sideways. */
+.member .member__top {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+.member .member__name {
+  flex: 0 1 auto;
+  min-width: min(2em, 100%);
+}
+
+/* The situation line: the sentence gives way, the clock stays whole. */
+.member .situation {
+  max-width: 100%;
+}
+
+.member .situation [data-testid='member-sentence'] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.member .situation__clock {
+  flex: none;
+}
+
+/* ---- the settings page when narrow ----------------------------------------------
+   Below 1200px each
+   setting puts its title and explanation on top and its control underneath, so neither is squeezed. The
+   "you changed this one" line wraps instead of standing one word to a line. */
+.setting__source {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1199px) {
+  .setting {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .setting__control {
+    justify-content: flex-start;
+  }
+
+  .setting__control > .input,
+  .setting__control > select {
+    max-width: 480px;
+  }
+}
+
+/* A stamp landing from 2.6 times, or the screen's thud, must not flash scroll bars: the lineup's list never
+   scrolls sideways, and the page does not scroll while it thuds. Something really too wide in the list is
+   still found by the look check (scripts/smoke-look.mjs counts hidden overflow too). */
+.lineup__list {
+  overflow-x: hidden;
+}
+
+html[data-thud='on'],
+html[data-thud='on'] body {
+  overflow: hidden;
+}
+
+/* The top bar without room for the stickers' words: the words leave the screen but stay for screen readers; the
+   sticker's title shows them on hover. Temporary, until the top bar becomes the side navigation rail. */
+.sticker[data-compact='true'] .sticker__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  padding: 0;
+}
+/* The top bar's step 1: the connection's words leave the screen, the dot stays. */
+.masthead[data-shapes='true'] .masthead__right .connection__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The project list's tab stays at the start of the tabs' strip, however it scrolls: opaque, so the project tabs that
+   scroll under it do not show through. Looks as before: the 0.75 see-through is a mixed colour. */
+.tabs > .tab--projects {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  flex: none;
+  opacity: 1;
+  color: color-mix(in srgb, var(--ivory) 75%, var(--petrol));
+  background: var(--petrol);
+}
+
+.tabs > .tab--projects[aria-current='true'] {
+  color: var(--ivory);
+  background: color-mix(in srgb, var(--ivory) 14%, var(--petrol));
+}
+
+/* Step 1 on: the right group's gaps narrower; step 2 on: the tabs closer to the logo (topbar.html). */
+.masthead[data-shapes='true'] .masthead__right {
+  gap: 8px;
+}
+.masthead[data-noname='true'] .tabs {
+  margin-left: 4px;
+}
+
+/* Step 2: no "LUDYN" word, the logo stays. Step 5 below: the project list as a shape, the tabs a menu. */
+.masthead[data-noname='true'] .masthead__name {
+  display: none;
+}
+
+.masthead[data-compact='true'] .tab--projects {
+  padding: 5px 8px;
+}
+
+.tab__shape {
+  display: block;
+}
+
+.masthead[data-compact='true'] span.tab {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.masthead[data-compact='true'] .tab__open {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.masthead[data-compact='true'] .tab__open {
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Crowded: the strip's own spacing is tightened so more of the project's name shows. */
+.masthead[data-compact='true'] .tabs {
+  margin-left: 0;
+}
+
+.masthead[data-compact='true'] .tabs > .tab--projects {
+  padding: 5px 6px;
+}
+
+.masthead[data-compact='true'] .tab__open {
+  padding: 5px 2px 5px 8px;
+}
+
+.masthead[data-compact='true'] .tab__close {
+  padding: 5px 7px 5px 3px;
+}
+
+.masthead[data-compact='true'] .masthead__right {
+  gap: 3px;
+}
+
+/* With only the shapes in the top bar, the tabs are one button with the project in front by name; the project list and
+   every open project are in its menu. */
+.tab__menuwrap {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: 12px;
+}
+
+.tab--current {
+  max-width: 100%;
+  min-width: 0;
+  gap: 4px;
+  color: var(--ivory);
+  background: color-mix(in srgb, var(--ivory) 14%, var(--petrol));
+}
+
+.tab__name {
+  min-width: 0;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  display: grid;
+  min-width: 220px;
+  padding: 4px;
+  border: 2px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+.tab__menurow {
+  display: flex;
+  align-items: center;
+}
+
+.tab__menu button[role='menuitem'] {
+  flex: 1;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--print);
+  font: inherit;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tab__menu button[role='menuitem'][aria-current='true'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.tab__menu button[role='menuitem'][aria-current='true']) {
+  color: var(--ink);
+}
+
+.tab__menu .tab__close {
+  color: var(--print);
+}

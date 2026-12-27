@@ -1,0 +1,57 @@
+/* The game engine: Settings › General at the project level, the tag on a member's card, the line beside a picture. */
+
+.engine p {
+  margin: 0;
+}
+
+.engine__line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+.engine__line > .owntools__command {
+  flex: 1 1 260px;
+}
+
+.engine__connect {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+
+.engine__connect > .owntools__command {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.engine__points {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 4px;
+}
+
+.member__engine {
+  flex: none;
+  padding: 0 5px;
+  border: 1.5px solid var(--rule);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.engine__origin {
+  margin: 4px 0 0;
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.engine__origin small {
+  color: var(--muted);
+}

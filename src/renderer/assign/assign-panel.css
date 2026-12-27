@@ -1,0 +1,404 @@
+/* 交辦: one panel beside the page, from every place that hands something over (AssignPanel.tsx). It covers the page's
+   right part only, never the crew column, and what is beside it still works. */
+.shell__body {
+  position: relative;
+}
+.assign__veil,
+.assign {
+  position: absolute;
+  /* under what asks something first: the cast screen, a question */
+  z-index: 9;
+  grid-column: -2 / -1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+}
+.assign__veil {
+  left: 0;
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
+  pointer-events: none;
+}
+.assign {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(460px, 100%);
+  border-left: var(--gf-big);
+  background: var(--paper);
+  box-shadow: -8px 0 0 color-mix(in srgb, var(--ink) 35%, transparent);
+  color: var(--print);
+  animation: assign-in 160ms ease-out;
+}
+@keyframes assign-in {
+  from {
+    translate: 40px 0;
+    opacity: 0;
+  }
+}
+html[data-motion='off'] .assign {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .assign {
+    animation: none;
+  }
+}
+.assign__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 8px;
+  border-bottom: 2px solid var(--line);
+}
+.assign__tag {
+  margin: 0;
+  padding: 3px 18px;
+  border: var(--gf-big);
+  border-radius: 6px;
+  background: var(--vermilion);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  rotate: -3deg;
+}
+.assign__from {
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.assign__x {
+  display: grid;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--raise, var(--ivory));
+  color: var(--print);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+.assign__scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 0;
+  padding: 5px 16px 12px;
+  overflow: hidden auto;
+}
+.assign__scroll > * {
+  flex: none;
+}
+.assign__step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 900;
+}
+.assign__step i {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--gold);
+  font-size: 12px;
+  font-style: normal;
+}
+.assign__step--ways {
+  justify-content: flex-start;
+}
+.assign__step--ways .assign__ways {
+  margin-left: auto;
+}
+.assign__ways {
+  display: inline-flex;
+  align-self: center;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+}
+.assign__ways button {
+  padding: 3px 14px;
+  border: 0;
+  background: var(--raise, var(--ivory));
+  color: var(--print);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.assign__ways button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--gold);
+}
+:root[data-theme='dark'] .assign__ways button[aria-pressed='true'] {
+  background: var(--gold);
+  color: var(--ink);
+}
+.assign .form__field {
+  margin: 0;
+  font-size: 12px;
+}
+.assign__board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0 6px;
+  max-height: 118px;
+  margin: 0 -6px;
+  padding: 6px 2px 0;
+  overflow: hidden auto;
+}
+.assign__board > .qc {
+  display: flex;
+  flex-direction: column;
+  margin: 4px 5px 10px;
+}
+.assign__board .qc__band {
+  box-sizing: border-box;
+  min-height: 18px;
+  padding: 0 7px;
+}
+.assign__board .qc__kind {
+  padding: 0 6px;
+  font-size: 10px;
+}
+.assign__board .qc__sign {
+  right: 34px;
+  font-size: 40px;
+}
+.assign__board .qc__body {
+  padding: 1px 8px 3px;
+}
+.assign__board .qc__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  font-size: 12.5px;
+}
+.assign__words summary {
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.assign__words small {
+  margin-left: 6px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.assign__words > .form__field {
+  margin-top: 6px;
+}
+.assign__said,
+.assign__has {
+  margin: 0;
+  padding: 5px 9px;
+  border-left: 4px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 15%, transparent);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.assign__said {
+  border-left-color: var(--vermilion);
+}
+.assign__who {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  margin: 0;
+}
+.assign__member {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 0 10px 0 4px;
+  border: 2px solid var(--line);
+  border-radius: 7px;
+  background: var(--raise, var(--ivory));
+  color: var(--print);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.assign__member[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--warm-soft);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+:root[data-theme='dark'] :is(.assign__member[aria-pressed='true'], .assign__order:has(input:checked)) {
+  border-color: var(--gold);
+}
+.assign__face {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--page-deep);
+}
+.assign__main {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.assign__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 900;
+}
+.assign__name > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.assign__name > * {
+  flex: none;
+}
+.assign__name > span:first-child {
+  flex: 0 1 auto;
+}
+.assign .jobtag {
+  align-self: center;
+  max-width: none;
+  margin: 0 3px;
+  transform: none;
+}
+/* Below the crew: when it comes, nobody's row moves under the pointer. */
+.assign .advice {
+  min-height: 0;
+}
+.assign__cli {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.assign__doing .qc__again {
+  padding: 0 4px;
+  font-size: 10px;
+}
+.assign__doing {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.assign__doing > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* When the panel is as high as a 768 window gives, the last choice is always in sight: what is above goes under it. */
+.assign__when {
+  display: grid;
+  gap: 6px;
+}
+@media (min-height: 740px) {
+  .assign__when {
+    position: sticky;
+    z-index: 4;
+    bottom: -12px;
+    margin: 0 -16px -12px;
+    padding: 6px 16px 12px;
+    background: var(--paper);
+    box-shadow: 0 -6px 8px -6px color-mix(in srgb, var(--ink) 35%, transparent);
+  }
+}
+.assign__orders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.assign__order {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 9px;
+  border: 2px solid var(--line);
+  border-radius: 7px;
+  background: var(--raise, var(--ivory));
+  cursor: pointer;
+}
+.assign__order:has(input:checked) {
+  border-color: var(--ink);
+  background: var(--warm-soft);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.assign__order input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  appearance: none;
+  border: 2px solid var(--print);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.assign__order input:checked {
+  background: radial-gradient(circle, var(--vermilion) 0 4px, transparent 4.5px) var(--paper);
+}
+:root[data-theme='dark'] .assign__order input {
+  border-color: var(--edge);
+}
+.assign__order b {
+  display: block;
+  font-size: 14px;
+}
+.assign__order small {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.assign__end {
+  flex: none;
+  padding: 10px 16px 12px;
+  border-top: 2px dashed var(--line);
+}
+.assign__end .form__error,
+.assign__end .advice__stop {
+  margin: 0 0 10px;
+}
+.assign__buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.assign__goes {
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.assign__buttons .button--primary {
+  padding: 8px 20px;
+  font-size: 15px;
+}

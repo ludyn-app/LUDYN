@@ -1,0 +1,120 @@
+/* ---- Accounts of the CLIs: settings › 登入, the sign-in terminal, and the strip in a member's pane ---- */
+.signins {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 860px;
+}
+.signins__cli {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.signins__cli h3 {
+  margin: 0;
+}
+.signins__cli ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.signins__cli li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  border: 2px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.signins__name {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 180px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.signins__name small {
+  color: var(--muted);
+}
+.signins__state {
+  font-weight: 700;
+  color: var(--muted);
+}
+.signins__state[data-state='out'] {
+  color: var(--alert-text);
+}
+.signins__add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.signins__add .input {
+  width: 220px;
+}
+.signins__add .setting__hint {
+  flex-basis: 100%;
+}
+.signins__terminal .runsheet__terminal {
+  height: 340px;
+}
+.signins__result {
+  margin: 0;
+  font-weight: 700;
+}
+.ownsign section {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.ownsign p {
+  margin: 0;
+}
+.ownsign section {
+  padding: 12px;
+}
+.ownsign label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.ownsign small {
+  color: var(--muted);
+}
+.ownsign__setting {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.signedout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 14px;
+  margin-bottom: 8px;
+  flex: none;
+  font-weight: 700;
+  border: var(--gf-ctl);
+  background: var(--alert-soft);
+  color: var(--alert-text);
+}
+.applicant__signin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 700;
+  color: var(--alert-text);
+}

@@ -1,0 +1,164 @@
+/* Portraits that lean out of their frame: the same picture twice, the lower half in the hexagon and the upper half over
+   its top edge. Only in the full crew column; the folded strip, the short cards and the rest keep theirs. */
+
+.lineup:not([data-short='true']) {
+  --face-w: 68px;
+  --face-h: 62px;
+  --face-hex: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.lineup:not([data-short='true']) .member__face {
+  width: var(--face-w);
+  height: var(--face-h);
+}
+.lineup:not([data-short='true']) .pose {
+  width: var(--face-w);
+  height: var(--face-h);
+  clip-path: var(--face-hex);
+}
+.lineup:not([data-short='true']) .pose::before {
+  clip-path: var(--face-hex);
+}
+.lineup:not([data-short='true']) .pose__face {
+  width: calc(var(--face-w) - 6px);
+  height: calc(var(--face-h) - 6px);
+  clip-path: var(--face-hex);
+}
+.lineup:not([data-short='true']) .lineup-group__members {
+  gap: 26px;
+}
+.lineup:not([data-short='true']) .lineup-group__members > .member:first-child {
+  margin-top: 26px;
+}
+
+/* The words begin further right beside the bigger portrait, so the stamp stays above them: on the card's edge, small. */
+.lineup:not([data-short='true']) .lineup-group__members > .member .stamp--needs-you {
+  top: -8px;
+  padding: 0 5px;
+  font-size: 12px;
+  line-height: 14px;
+  transform: rotate(calc(-1 * var(--card-tilt)));
+}
+
+.lineup:not([data-short='true']) .lineup-group__members > .member:not(.member--invite) .member__text {
+  padding-top: 5px;
+}
+
+.member__art {
+  display: none;
+}
+.lineup:not([data-short='true']) .member__face[data-out='true'] .member__art {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.lineup:not([data-short='true']) .member__face[data-out='true'] .pose__face {
+  visibility: hidden;
+}
+.lineup:not([data-short='true']) .member__face[data-out='true'] {
+  --art: 88px;
+  --side: calc((var(--art) - var(--face-w)) / 2);
+}
+.lineup:not([data-short='true']) .member__face[data-out='true'] .member__body,
+.lineup:not([data-short='true']) .member__face[data-out='true'] .member__hair {
+  display: block;
+  position: absolute;
+  left: calc(-1 * var(--side));
+  bottom: 0;
+  width: var(--art);
+  height: var(--art);
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  image-rendering: auto;
+  background: none;
+}
+/* The hexagon inside the ink line, where it lies on the whole picture. */
+.lineup:not([data-short='true']) .member__face[data-out='true'] .member__body {
+  clip-path: polygon(
+    calc(var(--side) + var(--face-w) * 0.25 + 2px) calc(var(--art) - var(--face-h) + 3px),
+    calc(var(--side) + var(--face-w) * 0.75 - 2px) calc(var(--art) - var(--face-h) + 3px),
+    calc(var(--side) + var(--face-w) - 3px) calc(var(--art) - var(--face-h) / 2),
+    calc(var(--side) + var(--face-w) * 0.75 - 2px) calc(var(--art) - 3px),
+    calc(var(--side) + var(--face-w) * 0.25 + 2px) calc(var(--art) - 3px),
+    calc(var(--side) + 3px) calc(var(--art) - var(--face-h) / 2)
+  );
+}
+.lineup .member__face[data-out='true'] .member__hair {
+  clip-path: inset(0 0 46% 0);
+  pointer-events: none;
+  z-index: 2;
+}
+.member__face[data-situation='working'] .member__art {
+  animation: typing 1.2s ease-in-out infinite;
+}
+.member__face:not([data-art])[data-situation='break'] .member__art {
+  opacity: 0.6;
+}
+
+@media (max-height: 739px) {
+  .lineup:not([data-short='true']) {
+    --face-w: 52px;
+    --face-h: 48px;
+  }
+  .lineup:not([data-short='true']) .member__face[data-out='true'] {
+    --art: 66px;
+  }
+  .lineup:not([data-short='true']) .lineup-group__members {
+    gap: 20px;
+  }
+  .lineup:not([data-short='true']) .lineup-group__members > .member:first-child {
+    margin-top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member__art {
+    animation: none !important;
+  }
+}
+
+/* Brought into view (Lineup.tsx) with the head that leans out of it, and clear of the "somebody waits above" lines, which
+   take their height from the list a moment later. */
+.lineup-group__members > .member {
+  scroll-margin: 52px 0 32px;
+}
+
+/* The column dragged to its narrowest (panels.ts: 180): a smaller portrait, and the "on screen" switch in the card's lower
+   corner beside the context wedge, so the name, the job and the sentence keep their lines. */
+.lineup__list {
+  container: crewcards / inline-size;
+}
+@container crewcards (max-width: 215px) {
+  .lineup:not([data-short='true']) .lineup-group__members > .member:not(.member--invite) {
+    --face-w: 48px;
+    --face-h: 44px;
+  }
+  .lineup:not([data-short='true']) .member__face[data-out='true'] {
+    --art: 60px;
+  }
+  .lineup:not([data-short='true']) .lineup-group__members > .member:not(.member--invite) .member__select {
+    gap: 6px;
+  }
+  .lineup:not([data-short='true']) .lineup-group__members > .member:not(.member--invite) .member__text {
+    min-width: 0;
+  }
+  .lineup:not([data-short='true']) .lineup-group__members > .member:not(.member--invite) .member__shown[role='switch'] {
+    top: auto !important;
+    bottom: 5px !important;
+    right: 6px !important;
+    margin: 0;
+    width: 26px;
+    height: 22px;
+  }
+  .lineup:not([data-short='true']) .lineup-group__members > .member:not(.member--invite) .cardctx {
+    box-sizing: border-box;
+    padding-right: 34px;
+  }
+  .lineup:not([data-short='true']) .cardctx__text,
+  .lineup:not([data-short='true']) .member__noWarning {
+    display: none;
+  }
+}

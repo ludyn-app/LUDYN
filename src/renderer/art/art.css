@@ -1,0 +1,1952 @@
+/* Art references, first version: the layouts row, directions side by side, cards with their source and licence, the
+   opened card (360 px), one direction at a time under 1100 px. */
+
+.art {
+  position: relative;
+}
+
+.art--over {
+  outline: 3px dashed var(--gold);
+  outline-offset: -6px;
+}
+
+.artlayouts {
+  display: inline-flex;
+  flex: none;
+  flex-wrap: wrap;
+}
+
+.artlayouts button {
+  height: 32px;
+  padding: 0 12px;
+  border: 1.5px solid var(--rule);
+  border-left-width: 0;
+  background: var(--lift);
+  color: var(--print);
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.artlayouts button:first-child {
+  border-left-width: 1.5px;
+}
+
+/* The one shown: gold, as for 卡片｜白板, with a 4px ink bar so it does not rest on colour alone. One rule for the three
+   groups (boards, directions, 卡片｜白板). */
+.artlayouts button[aria-pressed='true'] {
+  background: var(--gold);
+  box-shadow: inset 0 -4px 0 var(--ink);
+}
+:where(:root[data-theme='dark']) :is(.artlayouts button[aria-pressed='true']) {
+  color: var(--ink);
+}
+
+.artlayouts__name {
+  height: 32px;
+  width: 180px;
+  border: 2px solid var(--rule);
+  padding: 0 8px;
+  font: inherit;
+  font-weight: 800;
+  background: var(--paper);
+  color: var(--print);
+}
+
+.artlayouts__new {
+  min-width: 32px;
+}
+
+.artadd {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 2px dashed var(--rule);
+  background: var(--paper);
+  color: var(--print);
+}
+
+.artadd__url {
+  flex: 1 1 200px;
+  font-family: LUDYNMono, monospace;
+  font-size: 13px;
+}
+
+.artink {
+  color: var(--print);
+}
+
+.artmain {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+}
+
+.artcols {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 4px;
+}
+
+.artcols--one {
+  flex-direction: column;
+  overflow: visible;
+}
+
+.artcol {
+  flex: 1 0 240px;
+  min-width: 240px;
+  max-width: 340px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px 12px 10px;
+  border: 2.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+}
+
+.artcol--only {
+  max-width: none;
+}
+
+.artcol[data-chosen='true'] {
+  background: var(--pick);
+}
+
+.artcol__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 28px;
+}
+
+.artcol__head b {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.artcol__chosen {
+  padding: 1px 8px;
+  border: 2px solid var(--vermilion);
+  background: var(--paper);
+  color: var(--vermilion);
+  font-size: 12px;
+  font-weight: 900;
+  transform: rotate(-4deg);
+}
+
+.artpick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px 0 4px;
+  border: 1.5px solid var(--rule);
+  background: var(--lift);
+  color: var(--print);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.artpick::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.artpick[aria-pressed='true'] {
+  background: var(--pick);
+}
+
+.artpick[aria-pressed='true']::before {
+  background: var(--chosen);
+  box-shadow: inset 0 0 0 2px var(--chosen-text);
+}
+
+.artcol__colours {
+  display: flex;
+  height: 14px;
+  border: 1.5px solid var(--rule);
+}
+
+.artcol__colours i {
+  flex: 1;
+}
+
+.artcol__cards {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 2px;
+}
+
+.artcol__cards > * {
+  flex: none;
+}
+
+.artcard {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 4px 8px;
+  width: 100%;
+  padding: 6px;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  text-align: left;
+}
+
+.artcard[aria-pressed='true'] {
+  box-shadow: 0 0 0 3px var(--gold);
+}
+
+.artcard__thumb {
+  grid-row: span 3;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--rule);
+  background: center / cover no-repeat var(--page);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.artcard__thumb--link {
+  background: repeating-linear-gradient(-45deg, var(--page) 0 6px, var(--paper) 6px 10px);
+}
+
+.artcard__thumb--model,
+.artopen__big--model {
+  background: linear-gradient(135deg, #3b4d7a, #1f2a44);
+  color: #fff;
+}
+
+.artcard__take {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.artcard__take--none {
+  color: var(--alert-text);
+}
+
+.artcard__src {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.artcard__lic {
+  justify-self: start;
+  padding: 0 6px;
+  border: 1.5px solid var(--rule);
+  background: var(--mint-soft);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.artcard__lic[data-k='unknown'] {
+  border-color: var(--alert-text);
+  background: repeating-linear-gradient(-45deg, var(--alert-soft) 0 5px, var(--paper) 5px 9px);
+  color: var(--alert-text);
+}
+
+.artcard__lic[data-k='usable'] {
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.artcard__lic[data-k='usable']) {
+  color: var(--ink);
+}
+
+.artopen {
+  flex: none;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 16px 14px 12px;
+  border: 2.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+}
+
+.artopen--full {
+  flex: 1;
+}
+
+.artopen__big {
+  flex: none;
+  height: 180px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--rule);
+  background: center / contain no-repeat var(--page);
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.artopen__big--link {
+  background: repeating-linear-gradient(-45deg, var(--page) 0 8px, var(--paper) 8px 13px);
+}
+
+.artrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.artlbl {
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.artta {
+  width: 100%;
+  min-height: 64px;
+  resize: vertical;
+  padding: 6px 8px;
+  border: 2px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--print);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.artlic {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px 10px;
+  border: 2.5px solid var(--rule);
+  background: var(--page);
+}
+
+.artlic[data-k='unknown'] {
+  background: repeating-linear-gradient(-45deg, var(--alert-soft) 0 7px, var(--paper) 7px 11px);
+}
+
+.artsel {
+  height: 32px;
+  min-width: 0;
+  padding: 0 6px;
+  border: 2px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--print);
+}
+
+.artfld {
+  width: 100%;
+  flex: none;
+}
+
+.artchk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  font-weight: 700;
+}
+
+.artchk input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.artchk:has(input:disabled) {
+  color: var(--muted);
+}
+
+.artfacts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.artfacts dt {
+  font-weight: 900;
+}
+
+.artfacts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Part 2: the 3D view, a saved angle on the card, and the "not agreeing to AI use" mark. */
+.artmodel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.artmodel canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.artcard__thumb--model[style] {
+  background-size: cover;
+  background-position: center;
+}
+
+.artcard__noai {
+  grid-column: 2;
+  justify-self: start;
+  padding: 0 6px;
+  border: 1.5px dashed var(--rule);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.artcard__thumb {
+  grid-row: span 4;
+}
+
+.artopen__noai {
+  margin: 0;
+  padding: 4px 8px;
+  border: 1.5px dashed var(--rule);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Part 3: the hint that reference pictures might be packed into the game (art-1366-ignore.png). */
+.artstrip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  border: 2px solid var(--rule);
+  background: var(--warm-soft);
+  color: var(--print);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.artstrip b {
+  font-weight: 900;
+}
+
+.artstrip__why {
+  flex-basis: 100%;
+}
+
+/* ---- second version: the pin pane beside the page in the play window (340 px; the fields scroll, the buttons stay at
+   the bottom, so 釘上去 is seen at 860x540 without scrolling the page) ---------------------------- */
+.pinpane {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 10px 12px 12px;
+  border: 2.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  box-shadow: var(--sticker-shadow);
+}
+.pinpane__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+}
+.pinpane__fields {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pinpane__what {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pinpane__what legend,
+.pinpane__field > span,
+.pinpane__label {
+  font-weight: 900;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+.pinpane__field {
+  display: grid;
+  gap: 2px;
+}
+.pinpane__source {
+  display: grid;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--rule);
+}
+.pinpane__source label {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.pinpane__note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+/* the no-AI block: a striped band, words first (not colour alone) */
+.pinpane__noai {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1.5px solid var(--rule);
+  background: repeating-linear-gradient(135deg, var(--page-deep) 0 6px, var(--paper) 6px 12px);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.pinpane__buttons {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.pinpane__done {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.pinpane__done p {
+  margin: 0;
+  font-weight: 700;
+}
+/* the source as the design's compact table: one line a field, still a field to change (you can change it) */
+.pinpane__source .input {
+  height: 24px;
+  min-height: 0;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px dashed var(--rule);
+  background: transparent;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pinpane__source select.input {
+  padding: 0;
+}
+.pinpane .pinpane__field .input {
+  height: 34px;
+  min-height: 0;
+}
+
+/* ---- second version: the members' suggestions beside the board (320 px on the right; under 1100 px under the board,
+   the whole area scrolling) ------------------------------------------------------------------ */
+.planart {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+}
+.planart > .page:not(.page--lobby) {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  max-width: none;
+  margin: 12px 0 17px 12px;
+  background: var(--paper);
+  border: var(--gf-big);
+  border-radius: 0;
+  box-shadow: var(--gf-big-shadow);
+}
+.sugcol {
+  flex: none;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 17px 17px 12px;
+  padding: 12px;
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-big);
+  box-shadow: var(--gf-big-shadow);
+}
+.sugcol__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+}
+.sugcol__about,
+.sugcol__said {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.sugcol__said {
+  color: var(--print);
+  font-weight: 700;
+}
+.sugcard {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 2px dashed var(--rule);
+}
+.sugcard__who {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 13px;
+}
+.sugcard__who span {
+  color: var(--muted);
+}
+.sugcard__picture {
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  background: var(--page-deep);
+  border: 1.5px solid var(--rule);
+}
+.sugcard__source {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 2px 8px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1.5px solid var(--rule);
+  font-size: 13px;
+}
+.sugcard__source dt {
+  color: var(--muted);
+}
+.sugcard__source dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.sugcard__url {
+  font-family: LUDYNMono, monospace;
+  font-weight: 400 !important;
+  font-size: 12px;
+}
+.sugcard__why {
+  margin: 0;
+  padding-left: 8px;
+  border-left: 3px solid var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.sugcard__buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+@media (max-width: 1099px) {
+  .planart {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .planart > .page:not(.page--lobby) {
+    flex: none;
+    margin-right: 17px;
+  }
+  /* The board's header in two lines (the words stay): the boards' chips, 新增一張美術參考, 便利貼 and 加圖片 ▾ on the first, the
+     chips taking what is left, their names shortened with …; 卡片｜白板 and 新的方向 on the second, with ⋯, 蓋章 and ⤢ at its
+     right. At 860x700 the paper is about 401 high; ⤢ for more. */
+  .art--board:not(.art--big) > .board__head > .board__break {
+    display: block;
+    flex-basis: 100%;
+    height: 0;
+  }
+  .art--board:not(.art--big) > .board__head > .artchips {
+    flex: 1 1 0;
+    flex-wrap: nowrap;
+  }
+  .art--board:not(.art--big) > .board__head > .dsp {
+    display: none;
+  }
+  .art--board:not(.art--big) > .board__head > .board__break ~ .dmore {
+    margin-left: auto;
+  }
+  .art--board:not(.art--big) > .board__head > .button,
+  .art--board:not(.art--big) > .board__head > .dmore {
+    white-space: nowrap;
+  }
+  /* The board's page fills the height shown (at 860x700 the page took only what its content asked, so the paper stayed
+     at its 240 px minimum); the suggestions column comes below it. */
+  .planart > .page.art--board:not(.art--big) {
+    height: calc(100% - 29px);
+  }
+  .sugcol {
+    width: auto !important;
+    margin-top: 0;
+    overflow: visible;
+  }
+}
+
+/* A Sketchfab work in Sketchfab's own embed viewer (batch 3). The viewer is 16:9 (the site's oEmbed page); its own
+   watermark is left as the site draws it. The card's block says 3D 嵌入 until an angle is kept. */
+.artcard__thumb--embed {
+  background: linear-gradient(135deg, #3b4d7a, #1f2a44);
+  color: #fff;
+  text-align: center;
+  line-height: 1.2;
+}
+.artembed {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #3b4d7a, #1f2a44);
+}
+.artembed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.artrow--wrap {
+  flex-wrap: wrap;
+}
+.artrow__say {
+  flex: 1 1 12em;
+  min-width: 0;
+}
+
+/* The style book (third version; .book, .sw, .kw, .dd, .mk2, .vers). The side column (asking, or the versions) is
+   320 px at the right; under 1100 px the ask column goes on top and the versions under the book. Marks are a word on
+   a ground, not colour alone. */
+.sbfaces {
+  display: inline-flex;
+  gap: 6px;
+  margin-left: 6px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+.sbface {
+  font: inherit;
+  font-weight: 900;
+  padding: 4px 12px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  cursor: pointer;
+}
+.sbface[aria-pressed='true'] {
+  background: var(--chosen);
+  color: var(--chosen-text);
+}
+.sbface__state {
+  margin-left: 6px;
+  padding: 0 4px;
+  font-size: 11px;
+  border: 1.5px solid currentColor;
+}
+.sbside {
+  flex: none;
+  order: 2;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 17px 17px 12px;
+  padding: 12px;
+  background: var(--paper);
+  color: var(--print);
+  border: var(--gf-big);
+  box-shadow: var(--gf-big-shadow);
+}
+.sbside__title {
+  margin: 0;
+  font-size: 16px;
+}
+.sbside__end {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+}
+.sbfield {
+  display: grid;
+  gap: 4px;
+  font-weight: 900;
+}
+.sbfield ul {
+  margin: 0;
+  padding-left: 1.2em;
+  font-weight: 400;
+}
+.sbpage .sbbook {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 16px 16px;
+}
+.sbbook__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sbbook__head h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.sbver {
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 900;
+  border: 2px solid var(--ink);
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.sbver) {
+  color: var(--ink);
+}
+.sbver[data-state='live'] {
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.sbver[data-state='live']) {
+  color: var(--ink);
+}
+.sbver[data-state='old'] {
+  background: var(--page);
+}
+.sbsum {
+  padding: 8px 12px;
+  border: 2px solid var(--rule);
+  background: var(--warm-soft);
+  font-weight: 900;
+}
+.sbsendback {
+  display: flex;
+  gap: 8px;
+}
+.sbsendback input {
+  flex: 1;
+}
+.sbsec h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.sbsec h4 small {
+  margin-left: 8px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.sbswatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sbswatch {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  width: 82px;
+  font-size: 12px;
+}
+.sbswatch i {
+  display: block;
+  height: 36px;
+  border: 2px solid var(--rule);
+}
+.sbswatch .sbmark {
+  position: absolute;
+  right: -4px;
+  top: -6px;
+}
+.sbkeywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sbkeyword {
+  position: relative;
+  padding: 4px 10px;
+  border: 2px solid var(--rule);
+  font-weight: 900;
+}
+.sbkeyword .sbmark {
+  position: absolute;
+  right: -6px;
+  top: -10px;
+}
+.sbdd {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.sbdd > div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.sbdd__no {
+  color: var(--alert-text);
+}
+.sbitem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 2px solid var(--rule);
+}
+.sbitem--no {
+  border-style: dashed;
+}
+.sbitem i {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  background: center / cover no-repeat var(--page);
+  border: 1.5px solid var(--rule);
+}
+.sbtakes {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+.sbtakes > div {
+  display: grid;
+  grid-template-columns: minmax(8em, 30%) 1fr;
+  gap: 8px;
+}
+.sbtakes dt {
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+.sbtakes dd {
+  margin: 0;
+}
+.sbmark {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 900;
+  border: 1.5px solid var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+}
+.sbmark[data-mark='added'] {
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.sbmark[data-mark='added']) {
+  color: var(--ink);
+}
+.sbmark[data-mark='removed'] {
+  background: var(--page);
+}
+.sbgone {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.sbwas {
+  color: var(--muted);
+  text-decoration: line-through;
+  font-size: 11px;
+}
+.sbvline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  padding: 8px 10px;
+  font: inherit;
+  text-align: left;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  cursor: pointer;
+}
+.sbvline[aria-pressed='true'] {
+  background: var(--pick);
+}
+.sbvline i {
+  font-style: normal;
+  color: var(--muted);
+}
+@media (max-width: 1099px) {
+  .planart > .sbside[data-testid='sb-ask'] {
+    order: -1;
+  }
+  .planart > .sbside {
+    width: auto !important;
+    margin: 0 12px 12px;
+  }
+  .sbdd {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* What reads like an instruction in a draft: a note above it and a tag on each (shown, not blocked). */
+.sbflagged {
+  padding: 8px 12px;
+  border: 2px solid var(--alert);
+  background: repeating-linear-gradient(-45deg, var(--alert-soft) 0 6px, var(--paper) 6px 10px);
+  color: var(--alert-text);
+}
+.sbflagged ul {
+  margin: 4px 0 0;
+  padding-left: 1.2em;
+}
+.sbflag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 900;
+  border: 1.5px solid var(--alert);
+  background: var(--alert-soft);
+  color: var(--alert-text);
+}
+
+/* Batch 2: the draft's line about the quests citing the version in effect. */
+.sbsum__more {
+  display: block;
+  margin-top: 2px;
+  font-weight: 700;
+  color: var(--muted);
+}
+/* Batch 2: in the quest log's detail, a quest citing an older style book version. */
+.questlog__stylebook {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border: 2px solid var(--rule);
+  background: var(--warm-soft);
+}
+
+/* Batch 3: 和風格書的對照 on an art turn-in. No verdict: the marks are words on a ground. */
+.sbcompare {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 10px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+}
+.sbcompare h4,
+.sbcompare h5 {
+  margin: 0;
+}
+.sbcompare small {
+  margin-left: 8px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.sbcompare__pics {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 8px;
+}
+.sbcompare figure {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 900;
+}
+.sbcompare figure img,
+.sbcompare__none {
+  display: block;
+  width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+  background: var(--page);
+  border: 2px solid var(--rule);
+  min-height: 60px;
+}
+.sbcompare__refs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.sbcompare__used,
+.sbcompare__ticks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+.sbcompare__used li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+.sbcompare__used i {
+  display: inline-block;
+  width: 22px;
+  height: 14px;
+  border: 1.5px solid var(--rule);
+}
+.sbcompare__in,
+.sbcompare__far {
+  padding: 0 6px;
+  font-weight: 900;
+  border: 1.5px solid var(--rule);
+}
+.sbcompare__in {
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.sbcompare__in) {
+  color: var(--ink);
+}
+.sbcompare__far {
+  border-style: dashed;
+  border-color: var(--alert);
+  background: var(--alert-soft);
+  color: var(--alert-text);
+}
+.sbcompare__ticks b {
+  display: inline-block;
+  min-width: 3em;
+}
+
+/* Fourth version, part one: pasting. A pasted card wears a mint ring until the next act; one whose source is unknown
+   carries a small red-framed reminder; what a paste could not add is listed in a red-framed box until 知道了. */
+.artcard[data-fresh='true'] {
+  outline: 3px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.artcard__ask {
+  grid-column: 2;
+  justify-self: start;
+  padding: 1px 6px;
+  border: 1.5px solid var(--vermilion);
+  background: var(--paper);
+  color: var(--vermilion);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.artpaste {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: start;
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border: 2px solid var(--vermilion);
+  background: var(--paper);
+  color: var(--print);
+  font-size: 13px;
+}
+
+.artpaste b {
+  grid-column: 1;
+  color: var(--vermilion);
+  font-weight: 900;
+}
+
+.artpaste ul {
+  grid-column: 1;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.artpaste .button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.artsource {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0;
+  padding: 8px;
+  border: 2px solid var(--vermilion);
+  background: var(--paper);
+}
+
+/* Marks: a picture drawn whole in its box with LUDYN's own SVG layer over it. */
+.artmarked {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--page);
+}
+
+.artmarked__fit {
+  position: absolute;
+  display: block;
+}
+
+.artmarked__fit img,
+.artmarked__fit svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.artmarked__fit img {
+  object-fit: contain;
+  user-select: none;
+}
+
+.artcard__thumb--marked {
+  background: var(--page);
+}
+
+.artcard__marks {
+  grid-column: 2;
+  justify-self: start;
+  padding: 0 6px;
+  border: 1.5px solid var(--rule);
+  background: var(--warm-soft);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.artopen__bigbutton {
+  flex: none;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.artopen__big--marked {
+  width: 100%;
+  display: block;
+}
+
+.artopen__marks {
+  display: grid;
+  gap: 6px;
+}
+
+.artopen__marks > .button {
+  justify-self: start;
+}
+
+.artopen__notes {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.artopen__note {
+  width: 100%;
+  padding: 3px 6px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--print);
+  text-align: left;
+  font-size: 12px;
+}
+
+.artopen__note b {
+  margin-right: 4px;
+}
+
+/* The mark view lies over the art page (the rail and the crew column stay usable); .art is already relative. */
+.artmarks {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  border: 2.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+}
+
+.artmarks__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.artmarks__title {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.artmarks__tools,
+.artmarks__colours {
+  display: inline-flex;
+  border: 1.5px solid var(--rule);
+}
+
+.artmarks__tool,
+.artmarks__colour {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 32px;
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.artmarks__tool:last-child,
+.artmarks__colour:last-child {
+  border-right: 0;
+}
+
+.artmarks__tool[aria-pressed='true'],
+.artmarks__colour[aria-pressed='true'] {
+  background: var(--pick);
+  box-shadow: inset 0 -3px 0 var(--ink);
+}
+
+.artmarks__colour i {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--rule);
+  border-radius: 50%;
+}
+
+.artmarks__body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+.artmarks[data-stacked='true'] .artmarks__body {
+  grid-template-columns: 1fr;
+  grid-template-rows: 2fr 1fr;
+}
+
+.artmarks__picture {
+  position: relative;
+  min-height: 0;
+  margin: 12px;
+  background: var(--page);
+}
+
+.artmarks__notes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px;
+  border-left: 2px solid var(--rule);
+}
+
+.artmarks[data-stacked='true'] .artmarks__notes {
+  border-left: 0;
+  border-top: 2px solid var(--rule);
+}
+
+.artnote {
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+}
+
+.artnote[data-selected='true'] {
+  border-color: var(--gold);
+  background: var(--pick);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.artnote__n {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--rule);
+  border-radius: 50%;
+  color: var(--print);
+  font-weight: 900;
+  font-size: 12px;
+}
+
+.artnote__x {
+  width: 26px;
+  height: 24px;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  font-weight: 900;
+}
+
+.artnote .artta {
+  min-height: 52px;
+}
+
+.artmarks--floating {
+  position: fixed;
+  inset: 40px;
+  z-index: 60;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* The style book's citation of one mark. */
+.sbcite {
+  padding: 0 6px;
+  border: 1.5px solid var(--rule);
+  background: var(--warm-soft);
+  color: var(--print);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.sbcite[data-gone='true'] {
+  background: var(--page);
+  color: var(--muted);
+  cursor: default;
+}
+
+.sbcite__pick {
+  padding: 0 6px;
+  border: 1.5px dashed var(--line);
+  background: none;
+  color: var(--print);
+  font-size: 12px;
+}
+
+.sbcitewhere {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.sbcitewhere .button {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.sbcitewhere .button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+
+/* The citation and 引用哪裡 go on their own line under the item's words (the words keep their width). */
+.sbitem:has(.sbcite, .sbcite__pick) {
+  flex-wrap: wrap;
+}
+
+.sbitem .sbcite__pick {
+  flex: none;
+}
+
+/* Its own line, under the words (as wide as the item less the picture). */
+.sbitem .sbcite {
+  flex: 0 0 calc(100% - 44px);
+  margin-left: 44px;
+}
+
+/* Under 900: the picture keeps most of the window's height and the notes follow (the art page itself is taller). */
+.artmarks[data-stacked='true'] .artmarks__body {
+  grid-template-rows: minmax(260px, 60vh) auto;
+  align-content: start;
+}
+
+/* Fourth version, part two: the board view. The drawing fills the body; LUDYN's own layer over it carries the
+   captions (source under each picture, mark count at its top right), the mint ring of what just came in, the chosen
+   frame, the small bars of a selected picture or frame, and members' suggestions (dashed, pale yellow, above the
+   board, not part of it). The details slide over from the right. */
+/* The drawing never sits in a scrolled page: the package reads where its canvas is only when the window changes, so on
+   the board the page keeps still and the paper takes the height that is left. */
+.art--board {
+  overflow: hidden;
+}
+.artboardwrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+.artboardwrap__detail {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  background: var(--surface);
+  box-shadow: -2px 0 0 var(--line);
+}
+.artboard {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.artboard__intro {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 64px;
+  z-index: 5;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1.5px solid var(--rule);
+  background: var(--warm-soft);
+  color: var(--print);
+  font-size: 13px;
+}
+.artboard__intro span {
+  flex: 1;
+}
+.artboard__paper {
+  position: relative;
+  flex: 1;
+  min-height: 240px;
+  border: 1.5px solid var(--rule);
+  overflow: hidden;
+}
+/* The package's "crop the image" hint, while one picture is selected (BoardView cropHint). */
+.artboard__paper[data-crop-hint] .HintViewer {
+  visibility: hidden;
+}
+
+.artboard__over {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+.artboard__item {
+  position: absolute;
+}
+.artboard__item[data-fresh='true'] {
+  outline: 3px solid var(--mint);
+  outline-offset: 3px;
+}
+.artboard__src {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  margin-top: 3px;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  color: var(--muted);
+}
+.artboard__src--ask {
+  color: var(--vermilion);
+}
+.artboard__marks {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--vermilion);
+  color: var(--ivory);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+.artboard__frame {
+  position: absolute;
+}
+.artboard__frame[data-chosen='true'] {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+.artboard__sel {
+  position: absolute;
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+.artboard__note {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 220px;
+  padding: 8px 10px;
+  border: 1.5px dashed var(--rule);
+  background: var(--warm-soft);
+  color: var(--print);
+  font-size: 13px;
+  pointer-events: auto;
+}
+.artboard__note p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.artboard__orphans {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 60%;
+  overflow: auto;
+  padding: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  pointer-events: auto;
+}
+.artboard__orphans h3 {
+  margin: 0;
+  font-size: 13px;
+}
+.artboard__orphans .artboard__note {
+  position: static;
+}
+
+/* ---- fourth version, part three: what the browser extension added ------------------------ */
+/* The line keeps the toast's place at the bottom; an undo line shown with it moves up above it. */
+.dpage__toast.artarrival ~ .dpage__toast {
+  bottom: 56px;
+}
+.dpage__toast.artarrival select {
+  height: 28px;
+  max-width: 220px;
+}
+.bext {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bext__part {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+}
+.bext__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bext__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+}
+.bext__rows,
+.bext__perms,
+.bext__steps {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bext__rows,
+.bext__perms {
+  padding: 0;
+  list-style: none;
+}
+.bext__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bext__browser {
+  font-weight: 900;
+}
+.bext__when {
+  flex: 1;
+  color: var(--muted);
+}
+.bext__steps {
+  padding-left: 22px;
+}
+.bext__steps li {
+  overflow-wrap: anywhere;
+}
+.bext__steps li button {
+  margin-left: 8px;
+}
+.bext__switch {
+  display: flex;
+  gap: 4px;
+}
+.bext__switch button[aria-pressed='true'] {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.bext__switch button[aria-pressed='true']) {
+  color: var(--ink);
+}
+.bext__folder {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bext__path {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.bext__buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.bext__yourself,
+.bext__not {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.bext__perms li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bext__code {
+  margin: 4px 0;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-align: center;
+}
+.bext__code[data-expired] {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.bext__left {
+  color: var(--muted);
+}
+
+/* In board mode the card's padding is 12 top and bottom, 16 at the sides, 8 between the head and the paper, so at
+   1366x768 the paper is 500 high or more and the package keeps its normal layout (no footer). */
+.planart > .page.art--board {
+  padding: 12px 16px;
+  gap: 8px;
+}
+.art--board > .board__head {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.board__break {
+  display: none;
+}
+/* 加圖片 ▾: the add row's words and buttons in a small panel under the button. */
+.artaddpop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: min(380px, 80vw);
+  padding: 12px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+  color: var(--print);
+  box-shadow: var(--sticker-shadow);
+}
+.artaddpop > .artink {
+  flex: 1 1 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.artbig {
+  min-width: 40px;
+  font-size: 18px;
+  line-height: 1;
+}
+/* Enlarged, who needs the user: the folded crew strip's faces and red dot (splitter.css .crewstrip__who), in a row
+   just left of ⤡. */
+.artcalls {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+}
+.artcalls__who {
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1.5px solid var(--rule);
+  background: var(--surface);
+  cursor: pointer;
+}
+.artcalls__face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.artcalls__who i {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--vermilion);
+}
+:where(:root[data-theme='dark']) :is(.artcalls__who i) {
+  color: var(--ink);
+}
+/* The boards' chips in a board's header that has no room for them all (at 860 wide they were cut with a scrollbar under
+   them): each name shortens with … (the whole name is its tooltip), the chosen one last and least; every chip stays on
+   screen and can be pressed (the row is never narrower than its chips at their shortest), and 新增一張美術參考 shortens too
+   when that is still not enough. No scrollbar. */
+.art--board > .board__head > .artchips {
+  /* The chips' narrowest, worked out from how many there are (the text inside would otherwise count at full width). */
+  min-width: calc(26px * var(--chip-others, 0) + 44px);
+}
+.art--board > .board__head > .artchips > button {
+  flex: 0 1 auto;
+  min-width: 26px;
+  padding: 0 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.art--board > .board__head > .artchips > button[aria-pressed='true'] {
+  flex-shrink: 0.2;
+  min-width: 44px;
+}
+.art--board > .board__head > .button.artlayouts__new {
+  flex: 0 1 auto;
+  min-width: 44px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 放大白板: the card over the whole window under the top bar, over the rail, the crew column and 企劃室's row; the same
+   way as the whiteboard page (2.5). */
+.planart > .page.art--big {
+  position: fixed;
+  inset: 56px 12px 17px 12px;
+  z-index: 45;
+  margin: 0;
+}
+/* The board's header stays one line so the paper keeps its height: enlarged, and in a window 1100 wide or more (at
+   1366x728 a second line left the paper under 500 high, the package's compact layout). The boards' chips shorten their
+   names with …; the buttons' words do not wrap. Narrower, the header wraps as before. */
+.art--big > .board__head {
+  flex-wrap: nowrap;
+}
+.art--big > .board__head > .artchips {
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+}
+.art--big > .board__head > .button,
+.art--big > .board__head > .dmore {
+  flex: none;
+  white-space: nowrap;
+}
+@media (min-width: 1100px) {
+  .art--board > .board__head {
+    flex-wrap: nowrap;
+  }
+  .art--board > .board__head > .artchips {
+    flex: 0 1 auto;
+    flex-wrap: nowrap;
+  }
+  .art--board > .board__head > .button,
+  .art--board > .board__head > .dmore {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+/* 參考 | 風格書 stay words beside each other, never one character a line. */
+.sbfaces {
+  flex: none;
+}
+.sbface {
+  white-space: nowrap;
+}
+/* A window wide enough, but the crew column open: too little is left for one line. The same two lines as under 1100. */
+.art--board[data-narrow='true']:not(.art--big) > .board__head {
+  flex-wrap: wrap;
+}
+.art--board[data-narrow='true']:not(.art--big) > .board__head > .board__break {
+  display: block;
+  flex-basis: 100%;
+  height: 0;
+}
+.art--board[data-narrow='true']:not(.art--big) > .board__head > .artchips {
+  flex: 1 1 0;
+}
+.art--board[data-narrow='true']:not(.art--big) > .board__head > .dsp {
+  display: none;
+}
+.art--board[data-narrow='true']:not(.art--big) > .board__head > .board__break ~ .dmore {
+  margin-left: auto;
+}

@@ -1,0 +1,72 @@
+/* A member's job at the lower right of the name (JobTag.tsx): a small sticker tag, ink line, ivory rim, hard shadow,
+   slightly turned like a tag hung on the name, and smaller than it. */
+.jobtag {
+  flex: none;
+  align-self: flex-end;
+  display: inline-block;
+  max-width: 9.5em;
+  margin: 0 0 -3px 1px;
+  padding: 1px 5px 2px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--gold) 38%, var(--ivory));
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1.5px var(--ivory), 2px 2px 0 1.5px var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transform: rotate(-3deg) translateY(2px);
+  transform-origin: left bottom;
+}
+.jobtag[data-long='true'] {
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+:lang(en) .jobtag {
+  max-width: 7.2em;
+  letter-spacing: 0;
+}
+/* The comma readers hear between the two: as wide as it is, so that nothing sticks out of its box. */
+.jobtag > .member__said {
+  width: max-content;
+  height: auto;
+  clip-path: inset(50%);
+}
+
+/* In the head, hung on the ribbon's lower right corner. */
+.stage__plate {
+  display: inline-flex;
+  align-items: flex-end;
+}
+.stage__plate .jobtag {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 -6px -6px;
+}
+
+/* On the crew card: a job that fits sits at the right end of the name's row; one that does not drops to a short line of
+   its own, still at the lower right. It never runs under the icon and never shrinks. */
+.member__top {
+  flex-wrap: wrap;
+  align-items: flex-end;
+  row-gap: 0;
+  padding-right: 10px;
+}
+.member__top .jobtag {
+  max-width: none;
+  margin: 0 0 1px auto;
+  padding: 0 4px 1px;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+/* English jobs are wider than the row: they wrap inside the tag. */
+:lang(en) .member__top .jobtag {
+  flex: 0 1 auto;
+  max-width: 100%;
+  white-space: normal;
+  text-align: right;
+  line-height: 1.1;
+}

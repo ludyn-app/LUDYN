@@ -1,0 +1,9 @@
+{
+  "name": "ludyn-phone-mailbox",
+  "private": true,
+  "type": "module",
+  "description": "The phone mailbox Worker. No dependencies: deploying needs wrangler, installed only with the user's own consent (README.md).",
+  "scripts": {
+    "check": "node scripts/check-deployed.mjs"
+  }
+}

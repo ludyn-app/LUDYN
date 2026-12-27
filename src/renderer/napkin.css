@@ -1,0 +1,156 @@
+/* The napkin (手繪紙): a bar with LUDYN's own buttons over the drawing, and members' suggestions floating above the
+   drawing beside what they are about. */
+.napkin {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 480px;
+}
+.napkin__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.napkin__title {
+  margin: 0 auto 0 0;
+  font-size: 18px;
+}
+.napkin__state {
+  color: var(--muted);
+  font-size: 13px;
+}
+.napkin__state[data-state='behind'],
+.napkin__state[data-state='failed'] {
+  color: var(--text);
+  font-weight: 700;
+}
+.napkin__paper {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+  border: 1.5px solid var(--rule);
+  overflow: hidden;
+}
+.napkin__note {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 220px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--ink);
+  background: var(--gold);
+  color: var(--text);
+  font-size: 13px;
+}
+.napkin__note p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.napkin__note--placed {
+  position: absolute;
+  z-index: 5;
+}
+.napkin__noteBy {
+  font-size: 12px;
+  font-weight: 700;
+}
+.napkin__orphans {
+  position: absolute;
+  z-index: 5;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 60%;
+  overflow: auto;
+}
+.napkin__orphans h3 {
+  margin: 0;
+  padding: 2px 6px;
+  font-size: 12px;
+  background: var(--surface);
+}
+/* The component's library sidebar leads to its online library site (no online library): its button is not shown. */
+.napkin .default-sidebar-trigger {
+  display: none !important;
+}
+
+/* The name, clicked to rename. */
+.napkin__titleButton {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: text;
+}
+.napkin__titleButton:hover:not(:disabled) {
+  text-decoration: underline dotted;
+}
+.napkin__titleInput {
+  margin-right: auto;
+  min-width: 240px;
+  font-size: 16px;
+}
+/* The proposal for a system map grown from the napkin, in a column over the drawing's right side. */
+.napkin__grow {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 280px;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1.5px solid var(--rule);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+}
+/* Each line keeps its own height (an .input would otherwise stretch down the whole column). */
+.napkin__grow > * {
+  flex: 0 0 auto;
+}
+.napkin__grow h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.napkin__grow p {
+  margin: 0;
+}
+.napkin__growList {
+  margin: 0;
+  padding-left: 18px;
+}
+.napkin__growList--edges {
+  color: var(--muted);
+}
+.napkin__growSketch {
+  width: 100%;
+  max-height: 220px;
+  border: 1px solid var(--line);
+  background: var(--page);
+}
+.napkin__growBox {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.napkin__growLabel {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+.napkin__growLine {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.napkin__growLine--influence {
+  stroke-dasharray: 5 4;
+}

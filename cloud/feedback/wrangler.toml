@@ -1,0 +1,21 @@
+# The service that takes fix notes (cloud/feedback). Deployed by hand, never by a script. Nothing here is a secret.
+# DEVELOPER_KEY_HASH is set with `wrangler secret put DEVELOPER_KEY_HASH`, never written here.
+name = "ludyn-feedback"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+# The address is ludyn-feedback.<the account's subdomain>.workers.dev. With a domain of one's own: false,
+# and a route. No account_id here, and no subdomain: they are the account's own.
+workers_dev = true
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "DESK"
+class_name = "FeedbackDesk"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["FeedbackDesk"]
+
+[observability]
+# Cloudflare's request logs would keep addresses. Off: LUDYN tells its users that no address is kept.
+enabled = false

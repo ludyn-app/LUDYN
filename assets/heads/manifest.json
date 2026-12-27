@@ -1,0 +1,253 @@
+{
+  "states": [
+    "fresh",
+    "working",
+    "asking",
+    "finished",
+    "crashed",
+    "break"
+  ],
+  "defaultState": "fresh",
+  "away": "use existing chair",
+  "roles": {
+    "assistant": {
+      "name": "霧莉",
+      "files": {
+        "fresh": {
+          "full": "full/assistant/fresh.png",
+          "safe": "safe/assistant/fresh.png"
+        },
+        "working": {
+          "full": "full/assistant/working.png",
+          "safe": "safe/assistant/working.png"
+        },
+        "asking": {
+          "full": "full/assistant/asking.png",
+          "safe": "safe/assistant/asking.png"
+        },
+        "finished": {
+          "full": "full/assistant/finished.png",
+          "safe": "safe/assistant/finished.png"
+        },
+        "crashed": {
+          "full": "full/assistant/crashed.png",
+          "safe": "safe/assistant/crashed.png"
+        },
+        "break": {
+          "full": "full/assistant/break.png",
+          "safe": "safe/assistant/break.png"
+        }
+      }
+    },
+    "designer": {
+      "name": "祈澄",
+      "files": {
+        "fresh": {
+          "full": "full/designer/fresh.png",
+          "safe": "safe/designer/fresh.png"
+        },
+        "working": {
+          "full": "full/designer/working.png",
+          "safe": "safe/designer/working.png"
+        },
+        "asking": {
+          "full": "full/designer/asking.png",
+          "safe": "safe/designer/asking.png"
+        },
+        "finished": {
+          "full": "full/designer/finished.png",
+          "safe": "safe/designer/finished.png"
+        },
+        "crashed": {
+          "full": "full/designer/crashed.png",
+          "safe": "safe/designer/crashed.png"
+        },
+        "break": {
+          "full": "full/designer/break.png",
+          "safe": "safe/designer/break.png"
+        }
+      }
+    },
+    "tech-artist": {
+      "name": "霧荊",
+      "files": {
+        "fresh": {
+          "full": "full/tech-artist/fresh.png",
+          "safe": "safe/tech-artist/fresh.png"
+        },
+        "working": {
+          "full": "full/tech-artist/working.png",
+          "safe": "safe/tech-artist/working.png"
+        },
+        "asking": {
+          "full": "full/tech-artist/asking.png",
+          "safe": "safe/tech-artist/asking.png"
+        },
+        "finished": {
+          "full": "full/tech-artist/finished.png",
+          "safe": "safe/tech-artist/finished.png"
+        },
+        "crashed": {
+          "full": "full/tech-artist/crashed.png",
+          "safe": "safe/tech-artist/crashed.png"
+        },
+        "break": {
+          "full": "full/tech-artist/break.png",
+          "safe": "safe/tech-artist/break.png"
+        }
+      }
+    },
+    "engineer": {
+      "name": "栩行",
+      "files": {
+        "fresh": {
+          "full": "full/engineer/fresh.png",
+          "safe": "safe/engineer/fresh.png"
+        },
+        "working": {
+          "full": "full/engineer/working.png",
+          "safe": "safe/engineer/working.png"
+        },
+        "asking": {
+          "full": "full/engineer/asking.png",
+          "safe": "safe/engineer/asking.png"
+        },
+        "finished": {
+          "full": "full/engineer/finished.png",
+          "safe": "safe/engineer/finished.png"
+        },
+        "crashed": {
+          "full": "full/engineer/crashed.png",
+          "safe": "safe/engineer/crashed.png"
+        },
+        "break": {
+          "full": "full/engineer/break.png",
+          "safe": "safe/engineer/break.png"
+        }
+      }
+    },
+    "artist": {
+      "name": "彩芽",
+      "files": {
+        "fresh": {
+          "full": "full/artist/fresh.png",
+          "safe": "safe/artist/fresh.png"
+        },
+        "working": {
+          "full": "full/artist/working.png",
+          "safe": "safe/artist/working.png"
+        },
+        "asking": {
+          "full": "full/artist/asking.png",
+          "safe": "safe/artist/asking.png"
+        },
+        "finished": {
+          "full": "full/artist/finished.png",
+          "safe": "safe/artist/finished.png"
+        },
+        "crashed": {
+          "full": "full/artist/crashed.png",
+          "safe": "safe/artist/crashed.png"
+        },
+        "break": {
+          "full": "full/artist/break.png",
+          "safe": "safe/artist/break.png"
+        }
+      }
+    },
+    "balancer": {
+      "name": "秤月",
+      "files": {
+        "fresh": {
+          "full": "full/balancer/fresh.png",
+          "safe": "safe/balancer/fresh.png"
+        },
+        "working": {
+          "full": "full/balancer/working.png",
+          "safe": "safe/balancer/working.png"
+        },
+        "asking": {
+          "full": "full/balancer/asking.png",
+          "safe": "safe/balancer/asking.png"
+        },
+        "finished": {
+          "full": "full/balancer/finished.png",
+          "safe": "safe/balancer/finished.png"
+        },
+        "crashed": {
+          "full": "full/balancer/crashed.png",
+          "safe": "safe/balancer/crashed.png"
+        },
+        "break": {
+          "full": "full/balancer/break.png",
+          "safe": "safe/balancer/break.png"
+        }
+      }
+    },
+    "tester": {
+      "name": "千螢",
+      "files": {
+        "fresh": {
+          "full": "full/tester/fresh.png",
+          "safe": "safe/tester/fresh.png"
+        },
+        "working": {
+          "full": "full/tester/working.png",
+          "safe": "safe/tester/working.png"
+        },
+        "asking": {
+          "full": "full/tester/asking.png",
+          "safe": "safe/tester/asking.png"
+        },
+        "finished": {
+          "full": "full/tester/finished.png",
+          "safe": "safe/tester/finished.png"
+        },
+        "crashed": {
+          "full": "full/tester/crashed.png",
+          "safe": "safe/tester/crashed.png"
+        },
+        "break": {
+          "full": "full/tester/break.png",
+          "safe": "safe/tester/break.png"
+        }
+      }
+    },
+    "sound-designer": {
+      "name": "汐音",
+      "files": {
+        "fresh": {
+          "full": "full/sound-designer/fresh.png",
+          "safe": "safe/sound-designer/fresh.png"
+        }
+      }
+    },
+    "writer": {
+      "name": "文緒",
+      "files": {
+        "fresh": {
+          "full": "full/writer/fresh.png",
+          "safe": "safe/writer/fresh.png"
+        }
+      }
+    },
+    "localizer": {
+      "name": "渡里",
+      "files": {
+        "fresh": {
+          "full": "full/localizer/fresh.png",
+          "safe": "safe/localizer/fresh.png"
+        }
+      }
+    },
+    "producer": {
+      "name": "朔真",
+      "files": {
+        "fresh": {
+          "full": "full/producer/fresh.png",
+          "safe": "safe/producer/fresh.png"
+        }
+      }
+    }
+  }
+}

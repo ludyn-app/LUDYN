@@ -1,0 +1,223 @@
+/* The resident assistant's letter and round-table suggestion (TriageSlip.tsx). Colours only from tokens.css. */
+
+.triage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--paper);
+  color: var(--print);
+  border: 3px solid var(--rule);
+  padding: 10px 14px;
+  min-width: 0;
+}
+.triage--folded {
+  flex-direction: row;
+  align-items: center;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.triage--rewriting {
+  flex-direction: row;
+  align-items: center;
+  font-size: 13px;
+}
+.triage__spin {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--line);
+  border-top-color: var(--petrol);
+  border-radius: 50%;
+  animation: triage-spin 1s linear infinite;
+}
+@keyframes triage-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .triage__spin {
+    animation: none;
+  }
+}
+.triage__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.triage__kind {
+  border: 2px solid var(--rule);
+  background: var(--warm-soft);
+  font-size: 12px;
+  font-weight: 900;
+  padding: 1px 8px;
+}
+.triage__kind[data-kind='table'] {
+  background: var(--working-soft);
+}
+.triage__title {
+  flex: 1 1 200px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.triage__by {
+  color: var(--muted);
+  font-size: 12px;
+}
+.triage__from,
+.triage__sub,
+.triage__note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.triage__body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.triage__link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--print);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.triage__link:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.triage__judge {
+  border: 2px dashed var(--rule);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.triage__call {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.triage__impact {
+  border: 2px solid var(--rule);
+  background: var(--working-soft);
+  font-weight: 900;
+  padding: 1px 10px;
+}
+.triage__impact[data-impact='big'] {
+  background: var(--warm-soft);
+}
+.triage__rejudged {
+  font-size: 11px;
+  font-weight: 900;
+  border: 1.5px solid var(--petrol);
+  color: var(--print-petrol);
+  padding: 0 6px;
+}
+.triage__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* Each point keeps to its own box and wraps; narrow, they fall one a line. */
+.triage__point {
+  border: 1.5px solid var(--line);
+  padding: 2px 8px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.triage__point b[data-warn='true'] {
+  color: var(--alert-text);
+}
+.triage__paths {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 11px;
+}
+.triage__paths code[data-missing='true'] {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.triage__missing {
+  color: var(--alert-text);
+  font-weight: 700;
+}
+.triage__box {
+  border: 3px solid var(--rule);
+  background: var(--warm-soft);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.triage__box--table {
+  background: var(--working-soft);
+}
+.triage__box > small {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.triage__rule {
+  margin: 0;
+  font-weight: 900;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.triage__edited {
+  font-size: 11px;
+  font-weight: 900;
+  padding: 0 6px;
+  border: 1.5px solid var(--petrol);
+  color: var(--print-petrol);
+}
+.triage__buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.triage__grow {
+  flex: 1;
+}
+.triage__ask {
+  margin: 4px 0 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 12px;
+}
+.triage__why {
+  color: var(--muted);
+}
+.tray__said {
+  margin: 0 0 8px;
+  background: var(--tag);
+  color: var(--surface);
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.settings__triage {
+  margin-top: 16px;
+}
+.settings__triage .setting__hint {
+  margin: 2px 0 0;
+}

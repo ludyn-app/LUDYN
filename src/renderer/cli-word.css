@@ -1,0 +1,41 @@
+/* A CLI shown by its name instead of its maker's logo (cli-marks.ts): LUDYN's own small label, dark on the same light
+   ground in both themes. */
+.cli-word {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+}
+.member__tool:has(> .cli-word) {
+  width: auto;
+  height: auto;
+  border-radius: 4px;
+  padding: 3px 5px;
+}
+/* its name is beside it: no empty base */
+.member__tool:empty {
+  display: none;
+}
+/* in the middle of a ring, on the white the logo stands on */
+.cli-letters {
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+}
+/* the usage rings keep their numbers; the name stands beside the ring */
+.usage-quota:has(> .cli-word) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.masthead .cli-word {
+  color: var(--ivory);
+}
+/* 請人進來: the label takes a line of its own when the card is too narrow */
+.usage-badges:has(.cli-word) {
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
+}

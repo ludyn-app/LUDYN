@@ -1,0 +1,254 @@
+/* YOLO (Yolo.tsx). Colours only from tokens.css. */
+
+/* The top bar while YOLO is on: mint, with an ink stripe along the bottom edge (seen without colour too). Paused while
+   away it goes back to petrol. */
+.masthead[data-yolo='on'] {
+  background:
+    repeating-linear-gradient(135deg, var(--petrol) 0 6px, transparent 6px 12px) bottom / 100% 4px no-repeat,
+    var(--mint);
+  color: var(--print);
+}
+
+/* The switch: left of Stop all. Off: an ivory-framed button that does not stand out; on: ink with what is left and
+   "Turn off"; paused: a dashed frame. */
+.yoloswitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border: 2px solid var(--ivory);
+  background: transparent;
+  color: var(--ivory);
+  font: inherit;
+  font-weight: 900;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.yoloswitch__knob {
+  width: 18px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  position: relative;
+}
+.yoloswitch__knob::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.yoloswitch[data-state='on'] {
+  border-color: var(--rule);
+  background: var(--ink);
+  color: var(--mint);
+}
+.yoloswitch[data-state='on'] .yoloswitch__knob::after {
+  left: auto;
+  right: 1px;
+}
+.yoloswitch[data-state='paused'] {
+  border-style: dashed;
+}
+.yoloswitch:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* The dialogs: the box scrolls when the window is short, its buttons stay below. */
+.dialog.yolo {
+  width: min(620px, calc(100vw - 32px));
+  max-height: calc(100vh - 24px);
+  display: flex;
+  flex-direction: column;
+}
+.yolo__scroll {
+  overflow-y: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.yolo__sub {
+  margin: 0;
+  color: var(--muted);
+}
+.yolo__h {
+  margin: 6px 0 0;
+  font-size: 13px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.yolo__h small {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 12px;
+}
+.yolo__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.yolo__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.yolo__cols ul,
+.yolo__notes {
+  margin: 0;
+  padding-left: 18px;
+}
+.yolo__notes {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.yolo__cols b {
+  font-size: 12px;
+}
+.yolo__auto,
+.yolo__note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.yolo__auto {
+  padding: 6px 8px;
+  border-left: 3px solid var(--mint);
+  color: var(--text);
+}
+
+/* The YOLO stamp: dashed while the ink is wet, solid once sent; mint, so it is not the user's vermilion "照這個". */
+.yolo-stamp {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 6px;
+  border: 2px solid var(--petrol);
+  border-radius: 4px;
+  background: var(--mint);
+  color: var(--ink);
+  font-size: 0.85em;
+  font-weight: 900;
+  transform: rotate(-4deg);
+}
+.yolo-stamp--wet {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--mint) 45%, transparent);
+}
+.slip--yolo {
+  border-color: var(--petrol);
+}
+.yolo-ink {
+  height: 4px;
+  margin: 6px 0;
+  background: var(--line);
+}
+.yolo-ink span {
+  display: block;
+  height: 100%;
+  background: var(--mint);
+}
+:where(:root[data-theme='dark']) :is(.yolo-ink span) {
+  color: var(--ink);
+}
+.slip--yoloDone p {
+  margin: 2px 0;
+}
+
+/* A card YOLO leaves for the user while it is on. */
+.yolo-not {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 0 8px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--page-deep);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+/* A pick in wet ink elsewhere: bottom right, until the ink is dry. */
+.yolotoast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: min(420px, calc(100vw - 32px));
+}
+.yolotoast__line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 2px solid var(--rule);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+}
+
+/* The summary. */
+.yolosum__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.yolosum__by {
+  padding: 0 8px;
+  border: 1.5px solid var(--ink);
+  background: var(--mint);
+  font-size: 12px;
+  font-weight: 800;
+}
+:where(:root[data-theme='dark']) :is(.yolosum__by) {
+  color: var(--ink);
+}
+.yolosum__counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  font-size: 15px;
+}
+.yolosum__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.yolosum__line {
+  width: 100%;
+  padding: 4px 6px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.yolosum__line:hover:not(:disabled) {
+  background: var(--page);
+}
+.yolosum__line:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.yolosum__who {
+  color: var(--muted);
+}

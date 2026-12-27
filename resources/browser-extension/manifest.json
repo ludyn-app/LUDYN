@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "description": "__MSG_extDescription__",
+  "version": "1.0.0",
+  "default_locale": "en",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv/W2cPqvO1IchjnyQ7rVrLmUc8KudD3kQTUG1UR3vN4ThGtLSpr+IyBiCvHq+1Q3KR2Lw6GNs898/l++WpgEMTC16/1zY4QiHRzY/InSRON2me2i3N+NBDX+YvAc3+JFTKJqM+nak/ykxodvidvdws9KGgWPewGnh/+3866JulAvtwH8Pco0hWT4yLvJVGNiw1AuXgLPZeStyQykbN7BE/Eeh7/pHhUHXBxSTGNIpOu59Vh5C/moD5zsfsmjB2sRc+sPGFo/a+ycZULk9V0VERFVrV8KRqjzjZ1fUFzfM0QCFcdk1BVhxxy+ttM7GQFD2K62GIb5VdvwL8GtDBJZ7wIDAQAB",
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:47852/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "status.html",
+    "default_title": "__MSG_extName__",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

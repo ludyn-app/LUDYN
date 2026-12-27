@@ -1,0 +1,419 @@
+/* Service members (Service.tsx). Colours only from tokens.css. */
+
+/* The square face: the role's first two characters, gold, never a portrait. */
+.svcface {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 12px;
+}
+.svcface--small {
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+}
+.svctag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 0 6px;
+  border: 1.5px solid var(--rule);
+  background: var(--surface);
+  color: var(--print);
+  vertical-align: middle;
+}
+.svctag--money {
+  background: var(--alert-soft);
+  color: var(--alert-text);
+  border-color: var(--alert-text);
+}
+
+/* The two dashed rows under the members (Invite someone, Add a service member…) never widen the lineup: a grid item
+   would otherwise take its words' width, and in English "Add a service member…" was 4 px wider than the list (found
+   by smoke-look). Its words wrap onto a second line instead of being cut. */
+.lineup-group__members > .member--invite {
+  min-width: 0;
+}
+.member--addService .member__name {
+  white-space: normal;
+  text-align: center;
+}
+
+/* In the lineup: one row, the face, the name with its tag, one of three states. */
+.svcmember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+.svcmember__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.svcmember__state {
+  font-size: 12px;
+  color: var(--muted);
+}
+.member--service[data-status='handedIn'] .svcmember__state,
+.member--service[data-status='ready'] .svcmember__state {
+  color: var(--alert-text);
+  font-weight: 800;
+}
+
+/* The service member's page lies over the crew view (the terminals stay mounted underneath). */
+.svcpage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.svcpage__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 820px;
+  padding: 10px 12px;
+}
+
+/* A card: its own state, the seal of 收下／退回再做 in the corner. */
+.svccard {
+  position: relative;
+  background: var(--paper);
+  color: var(--print);
+  border: 2.5px solid var(--rule);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.svctray {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0;
+}
+.svc__head {
+  margin: 0;
+  font-size: 15px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.svc__row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0;
+}
+.svc__grow {
+  flex: 1;
+}
+.svc__small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+/* CLI members stop getting this own tool; said in the gold text colour, not the error colour. */
+.svc__warn {
+  color: var(--warm-text);
+  font-weight: 700;
+}
+.svc__problem {
+  font-size: 13px;
+  color: var(--alert-text);
+  font-weight: 700;
+  margin: 0;
+}
+.svc__link {
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  min-height: 28px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  color: var(--print);
+  cursor: pointer;
+  align-self: flex-start;
+}
+.svc__link:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.svc__ask {
+  border: 2px dashed var(--rule);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+.svc__ask p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.svc__picline {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.svc__thumb {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  object-fit: cover;
+  border: 2px solid var(--rule);
+  background: var(--surface);
+}
+.svc__money {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.svc__money > span {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border: 2px solid var(--rule);
+  background: var(--surface);
+}
+.svc__money > span.svc__money--big {
+  background: var(--gold);
+  font-size: 14px;
+}
+:where(:root[data-theme='dark']) :is(.svc__money > span.svc__money--big) {
+  color: var(--ink);
+}
+.svc__ink {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--alert-text);
+}
+.svc__seal {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  transform: rotate(-8deg);
+  border: 2.5px solid var(--vermilion);
+  color: var(--vermilion);
+  font-weight: 900;
+  font-size: 13px;
+  padding: 2px 8px;
+  background: var(--paper);
+}
+.svc__seal--no {
+  border-color: var(--muted);
+  color: var(--muted);
+}
+.svc__spin {
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid var(--rule);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: svc-spin 0.9s linear infinite;
+}
+@keyframes svc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc__spin {
+    animation: none;
+  }
+}
+/* Handed in: the picture above, the words below when narrow. */
+.svc__hand {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.svc__pic {
+  width: 200px;
+  height: 150px;
+  flex: none;
+  object-fit: contain;
+  border: 2px solid var(--rule);
+  background: var(--surface);
+}
+.svc__handtext {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.svc__said {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+.svc__said p {
+  margin: 0;
+}
+.svc__compose {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.svc__field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.svc__field--row {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.svc__field--row .input {
+  flex: 1 1 200px;
+}
+.svc__check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 28px;
+}
+.svc__check input {
+  margin-top: 4px;
+}
+
+/* Adding one: three steps; the box scrolls when the window is short, its buttons stay below. */
+.dialog.svcreg {
+  width: min(600px, calc(100vw - 32px));
+  max-height: calc(100vh - 24px);
+  display: flex;
+  flex-direction: column;
+}
+.svcreg__scroll {
+  overflow-y: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Room for the focus ring on all four sides (the scroll box clipped its sides, leaving two lines that read as an error). */
+  padding: 4px;
+}
+/* Focus in petrol, not vermilion: vermilion is this dialog's colour for what is wrong. */
+.svcreg .input:focus-visible,
+.svcreg .button:focus-visible {
+  outline-color: var(--petrol);
+}
+.svc__step {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--muted);
+  margin: 0;
+}
+.svc__h {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
+/* The crew view holds the service member's page over it. */
+.shell__view {
+  position: relative;
+}
+
+/* Asset orders (AssetOrders.tsx): work done by hand, its folder, and accepting it. */
+.svc__ways {
+  border: 2px dashed var(--rule);
+  margin: 0;
+  padding: 6px 10px;
+}
+.svc__ways legend {
+  font-size: 13px;
+  font-weight: 700;
+}
+.member--service[data-status='toStart'] .svcmember__state,
+.member--service[data-status='needPicture'] .svcmember__state {
+  color: var(--alert-text);
+  font-weight: 800;
+}
+.asset__path {
+  margin: 0;
+  padding: 6px 8px;
+  border: 2px solid var(--rule);
+  background: var(--surface);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.asset__files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.asset__drop {
+  border: 2px dashed var(--alert-text);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.asset__model {
+  height: 280px;
+  border: 2px solid var(--rule);
+  background: var(--surface);
+  color: var(--print);
+  overflow: hidden;
+}
+.asset__model canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+.asset__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 0;
+}
+/* In the middle of the fields beside them, each box close to its own words. */
+.asset__cost {
+  column-gap: 12px;
+}
+.asset__cost .svc__check {
+  align-items: center;
+  gap: 2px;
+}
+.asset__cost .svc__check input {
+  margin-top: 0;
+}
+.input.asset__amount {
+  width: 110px;
+}
+.input.asset__unit {
+  width: 150px;
+}

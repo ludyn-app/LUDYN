@@ -1,0 +1,288 @@
+/* Plain and legible. Fonts come from assets/fonts/. Every colour is a variable from tokens.css,
+   which scripts/derive-colors.mjs works out from the palette. */
+
+@font-face {
+  font-family: 'LUDYN UI';
+  src: url('@assets/fonts/LUDYNUI-500.ttf') format('truetype');
+  font-weight: 500;
+  font-display: block;
+}
+@font-face {
+  font-family: 'LUDYN UI';
+  src: url('@assets/fonts/LUDYNUI-700.ttf') format('truetype');
+  font-weight: 700;
+  font-display: block;
+}
+@font-face {
+  font-family: 'LUDYN UI';
+  src: url('@assets/fonts/LUDYNUI-900.ttf') format('truetype');
+  font-weight: 900;
+  font-display: block;
+}
+@font-face {
+  font-family: 'LUDYN Mono';
+  src: url('@assets/fonts/LUDYNMono-400.ttf') format('truetype');
+  font-weight: 400;
+  font-display: block;
+}
+
+:root {
+  font-family: 'LUDYN UI', 'Microsoft JhengHei UI', 'Segoe UI', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--print);
+  background: var(--page);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+p,
+h1,
+h2 {
+  margin: 0;
+}
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 28px;
+  background: var(--petrol);
+  color: var(--ivory);
+}
+
+.masthead__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+
+.masthead__name {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+}
+
+.masthead__tagline {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.connection {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  text-align: right;
+}
+
+.connection__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex: none;
+}
+:where(:root[data-theme='dark']) :is(.connection__dot) {
+  color: var(--ink);
+}
+
+.connection[data-state='live'] .connection__dot {
+  background: var(--gold);
+}
+:where(:root[data-theme='dark']) :is(.connection[data-state='live'] .connection__dot) {
+  color: var(--ink);
+}
+
+.connection[data-state='lost'] .connection__dot,
+.connection[data-state='failed'] .connection__dot {
+  background: var(--vermilion);
+}
+:where(:root[data-theme='dark']) :is(.connection[data-state='lost'] .connection__dot, .connection[data-state='failed'] .connection__dot) {
+  color: var(--ink);
+}
+
+.content {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.toolbar__title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.toolbar__count {
+  margin-left: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.button {
+  font: inherit;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  color: var(--print);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--petrol);
+}
+
+.button:focus-visible,
+.input:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.button--primary {
+  background: var(--petrol);
+  border-color: var(--petrol);
+  color: var(--ivory);
+}
+
+.button--danger {
+  color: var(--alert-text);
+}
+
+.button--quiet {
+  border-color: transparent;
+  background: transparent;
+  padding: 2px 8px;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.notice[data-kind='error'] {
+  border-color: var(--vermilion);
+  background: var(--alert-soft);
+}
+
+.notice[data-kind='info'] {
+  border-color: var(--line);
+  background: var(--working-soft);
+}
+
+.empty {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+
+.empty__title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--print);
+  margin-bottom: 4px;
+}
+
+.projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.project {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.project__text {
+  min-width: 0;
+  flex: 1;
+}
+
+.project__name {
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.project__path {
+  font-family: 'LUDYN Mono', Consolas, monospace;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.project__meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.project__actions,
+.project__rename {
+  display: flex;
+  gap: 8px;
+}
+
+.project__rename {
+  flex: 1;
+}
+
+.input {
+  font: inherit;
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--print);
+}

@@ -1,0 +1,423 @@
+/* Settings, message box, capture. */
+
+.masthead__right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.masthead__right .connection {
+  margin-left: 4px;
+}
+
+.shell__view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell__view[hidden] {
+  display: none;
+}
+
+.settings__tab:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+/* ---- settings --------------------------------------------------------------------------- */
+
+.settings {
+  max-width: 1000px;
+}
+
+.settings__body {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.settings__tabs {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+}
+
+.settings__tab {
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--print);
+  cursor: pointer;
+}
+
+.settings__tab[aria-current="true"] {
+  background: var(--petrol);
+  color: var(--ivory);
+}
+
+.settings__panel .notice {
+  margin: 0 0 12px;
+}
+
+.settings__scope {
+  display: grid;
+  grid-template-columns: auto minmax(0, 320px);
+  gap: 4px 10px;
+  align-items: center;
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+.settings__scope small {
+  grid-column: 1 / -1;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.settings__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 300px);
+  gap: 16px;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.setting[data-inherited="false"] {
+  border-left: 4px solid var(--petrol);
+}
+
+.setting__label {
+  font-weight: 700;
+}
+
+.setting__hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.setting__source {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+}
+
+.setting__source .button {
+  font-size: 12px;
+  color: var(--print-petrol);
+  text-decoration: underline;
+}
+
+.setting__control {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.setting__control .input {
+  width: 100%;
+}
+
+.setting__contact {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+}
+
+.switch {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--petrol);
+  cursor: pointer;
+}
+
+.settings__found {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* The logo and the sentence side by side with the gap every CLI name has (.cli-named); the sentence alone is cut short
+   with an ellipsis (the 05 screenshot had no gap, this rule made the row a block). */
+.settings__found .cli-named {
+  display: flex;
+  min-width: 0;
+}
+
+.settings__found .cli-named__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings__file {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.settings__file p {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.about h3 {
+  font-size: 15px;
+  margin: 18px 0 6px;
+}
+
+.about__version {
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.about__commit {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border: 1.5px solid var(--rule);
+  border-radius: 4px;
+  font-family: LUDYNMono, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  user-select: all;
+}
+.about__table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  background: var(--surface);
+  font-size: 13.5px;
+}
+
+.about__table th,
+.about__table td {
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+}
+
+/* A narrow About page (settings at 860 and 1024): each package becomes one line of its own, name, version and licence
+   one after another, wrapping only between them, never inside a name like "@excalidraw/markdown-to-text". The heading
+   row stays for screen readers only. */
+.about {
+  container-type: inline-size;
+}
+@container (max-width: 900px) {
+  .about__table,
+  .about__table tbody,
+  .about__table tr {
+    display: block;
+  }
+  .about__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .about__table tr {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-top: none;
+  }
+  .about__table tbody tr:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .about__table td {
+    display: inline-block;
+    padding: 0 10px 0 0;
+    border: none;
+    white-space: nowrap;
+  }
+  .about__table td:first-child {
+    font-weight: 700;
+  }
+}
+
+.about__text {
+  max-height: 320px;
+  overflow: auto;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: 400 12px/1.5 "LUDYN Mono", Consolas, monospace;
+  white-space: pre-wrap;
+}
+
+.about summary {
+  cursor: pointer;
+  font-weight: 700;
+  margin: 6px 0;
+}
+
+/* ---- panes ------------------------------------------------------------------------------ */
+
+.stage {
+  background: var(--gap);
+}
+
+/* ---- message box ------------------------------------------------------------------------ */
+
+.composer {
+  flex: none;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  padding: 8px 10px;
+  display: grid;
+  gap: 6px;
+}
+
+.composer[data-dropping="true"] {
+  outline: 2px dashed var(--petrol);
+  outline-offset: -4px;
+}
+
+.composer--folded {
+  padding: 2px 10px;
+}
+
+.composer__row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.composer__box {
+  flex: 1;
+  min-width: 0;
+  resize: vertical;
+  min-height: 46px;
+  max-height: 220px;
+  font-family: inherit;
+}
+
+.composer__buttons {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px;
+  align-content: start;
+}
+
+.composer__buttons .button {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.composer__buttons .button--primary {
+  grid-column: 1 / -1;
+}
+
+.thumbs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.thumb {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--page-deep);
+}
+
+.thumb__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb__remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 75%, transparent);
+  color: var(--ivory);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---- where LUDYN keeps a project's things ---- */
+.setting.places {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.setting.places p {
+  margin: 0;
+}
+.keepwhere {
+  display: grid;
+  gap: 4px;
+}
+.keepwhere label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.keepwhere small,
+.places li small {
+  display: block;
+  color: var(--muted);
+}
+.places ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.places li,
+.places li label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.places li > span,
+.places li label > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

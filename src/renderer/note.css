@@ -1,0 +1,43 @@
+/* The one-line drawer note box. Colours come only from tokens.css. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  font-family: 'Segoe UI', 'Microsoft JhengHei UI', sans-serif;
+}
+
+form {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 2px solid var(--petrol);
+}
+
+label {
+  flex: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--page);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--petrol);
+}

@@ -1,0 +1,412 @@
+/* A piece of work as a small decision card (QuestCard.tsx). */
+.qc {
+  --band: var(--gold);
+  position: relative;
+  flex: none;
+  min-width: 0;
+  margin: 5px 5px 9px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper) radial-gradient(color-mix(in srgb, var(--print) 9%, transparent) 1px, transparent 1.5px) 0 0 / 12px 12px;
+  box-shadow:
+    0 0 0 2.5px var(--card-edge, var(--ivory)),
+    0 0 0 4.5px var(--ink),
+    4px 6px 0 3px color-mix(in srgb, var(--ink) 55%, transparent);
+  color: var(--print);
+}
+.qc[data-look='back'] {
+  --band: var(--coral);
+}
+.qc[data-look='next'] {
+  --band: var(--sky);
+}
+.qc[data-look='yours'] {
+  --band: var(--mint);
+}
+.qc[data-look='open'] {
+  --band: var(--lilac);
+}
+.qc[data-look='done'] {
+  --band: color-mix(in srgb, var(--mint) 35%, var(--ivory));
+}
+.qc__band {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 10px;
+  overflow: hidden;
+  border-bottom: 2.5px solid var(--ink);
+  border-radius: 7.5px 7.5px 0 0;
+  background-color: var(--band);
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--ink) 24%, transparent) 1.5px, transparent 2px),
+    linear-gradient(100deg, color-mix(in srgb, var(--ivory) 46%, transparent), transparent 55%);
+  background-size:
+    9px 9px,
+    auto;
+  color: var(--ink);
+}
+.qc__sign {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: 58px;
+  color: color-mix(in srgb, var(--ivory) 62%, var(--band));
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1;
+  transform: translateY(-50%) rotate(8deg);
+}
+/* A drawn sign stands whole inside the band, whatever the band's height. */
+.qc__sign:has(> .qc__drawn) {
+  top: 1px;
+  bottom: 1px;
+  aspect-ratio: 1;
+  transform: rotate(6deg);
+}
+.qc__sign > .qc__drawn {
+  display: flex;
+}
+.qc__live {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  box-shadow: 0 0 0 3px var(--ivory);
+}
+.qc__kind {
+  min-width: 0;
+  padding: 1px 8px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 11px;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qc__again {
+  flex: none;
+  padding: 0 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: var(--coral);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.qc__time {
+  flex: none;
+  margin-left: auto;
+  padding: 1px 8px;
+  border: 2.5px solid var(--ink);
+  background: var(--ivory);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: LUDYNMono, monospace;
+  font-size: 15px;
+  rotate: 2deg;
+}
+.qc__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 3px;
+  padding: 7px 11px 8px;
+}
+.qc__title {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-align: left;
+  cursor: pointer;
+}
+/* The whole card opens it. */
+.qc__title::after {
+  content: '';
+  position: absolute;
+  inset: -34px 0 0;
+}
+.qc:has(> .qc__body > .qc__title:focus-visible) {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 6px;
+}
+.qc__title:focus-visible {
+  outline: none;
+}
+.qc__meta {
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.qc[data-look='back'] .qc__meta,
+.qc__meta--back {
+  color: var(--alert-text);
+  font-weight: 700;
+}
+.qc[data-size='large'] .qc__band {
+  min-height: 40px;
+}
+.qc[data-size='large'] .qc__title {
+  font-size: 16px;
+}
+.qc__check {
+  position: absolute;
+  z-index: 3;
+  top: -10px;
+  right: -9px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--vermilion);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 900;
+}
+.qc[data-picked='true'] {
+  box-shadow:
+    0 0 0 3px var(--gold),
+    0 0 0 5px var(--ink),
+    4px 6px 0 3px color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+/* ---- the ticket 手上的差事 (its frame is in crew-frame.css) ---- */
+.questticket__label b {
+  margin-left: 4px;
+  font-size: 15px;
+}
+.questticket__zones {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  list-style: none;
+}
+.questticket__zones > .qc[data-drop='before']::before,
+.questticket__zones > .qc[data-drop='after']::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  left: 0;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--vermilion);
+}
+.questticket__zones > .qc[data-drop='before']::before {
+  top: -13px;
+}
+.questticket__zones > .qc[data-drop='after']::before {
+  bottom: -14px;
+}
+.questticket__zones > .qc[data-dragging='true'] {
+  opacity: 0.4;
+}
+.questticket__zones > .qc[draggable='true'],
+.questticket__zones > .qc[draggable='true'] .qc__title {
+  cursor: grab;
+}
+.qc__grip {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  color: var(--edge);
+  letter-spacing: -2px;
+}
+.questticket__foot {
+  flex: none;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+.questticket .stamina__bar {
+  width: 96px;
+  height: 8px;
+}
+.questticket__more-files {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+.questticket__more-files summary {
+  cursor: pointer;
+}
+.questticket__more-files .questticket__files {
+  padding-top: 4px;
+  border-top: 0;
+}
+
+.questrow__back {
+  flex-basis: 100%;
+  color: var(--alert-text);
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* ---- what a member has, on the roster ---- */
+.hands {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 5px;
+}
+.hands > span {
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 17px;
+  white-space: nowrap;
+}
+.hands__n {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 1px 7px 1px 6px;
+  border-radius: 4px;
+  background: var(--ink);
+  box-shadow: 2px 2px 0 var(--gold);
+  color: var(--ivory);
+  rotate: -2deg;
+}
+.member[data-selected='true'] .hands__n {
+  box-shadow: 2px 2px 0 var(--paper);
+}
+.hands__n em {
+  color: var(--gold);
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1;
+}
+.hands .hands__none {
+  padding: 0 6px;
+  border: 1.5px dashed var(--edge);
+  border-radius: 4px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.member[data-selected='true'] .hands .hands__none {
+  border-color: currentcolor;
+  color: inherit;
+}
+.hands__yours {
+  padding: 0 5px;
+  border: 1.5px solid var(--gold);
+  border-radius: 4px;
+  background: var(--warm-soft);
+  color: var(--warm-text);
+}
+.hands__back {
+  padding: 0 5px;
+  border: 1.5px solid var(--vermilion);
+  border-radius: 4px;
+  background: var(--alert-soft);
+  color: var(--alert-text);
+}
+:root:not([data-theme='dark']) .member[data-selected='true'] .hands__yours {
+  border-color: var(--ink);
+  background: var(--paper);
+  color: var(--print);
+}
+.handsdoing {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.handsdoing i {
+  margin-right: 4px;
+  color: var(--vermilion);
+  font-size: 10px;
+  font-style: normal;
+}
+/* The "on screen" switch stands beside the name, so what is in hand has the card's width under it. */
+.lineup:not([data-short='true']) .lineup-group__members > .member .member__shown[role='switch'] {
+  top: 12px !important;
+  margin-top: 0;
+}
+.lineup:not([data-short='true']) .member :is(.hands, .handsdoing) {
+  max-width: none;
+  margin-right: -36px;
+}
+.lineup[data-short='true'] .member__text > :is(.hands, .handsdoing):last-child {
+  margin-bottom: 9px;
+}
+/* The one thing to press on a member's page besides sending. */
+.pane .stage__actions .button[data-testid='assign-quest'] {
+  border-color: var(--ink);
+  background: var(--vermilion);
+  color: var(--ink);
+}
+
+/* ＋ 交辦 on the card's lower edge, while it is pointed at or has the keyboard. */
+.member__give {
+  position: absolute;
+  z-index: 4;
+  right: 4px;
+  bottom: -17px;
+  padding: 2px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: var(--vermilion);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: rotate(calc(-1 * var(--card-tilt, 0deg)));
+}
+.member:is(:hover, :focus-within) > .member__give {
+  opacity: 1;
+  pointer-events: auto;
+}
+html[data-dragging='work'] .member > .member__give {
+  opacity: 0;
+}
+/* A board card carried over a member. */
+[data-give='yes'] {
+  outline: 3px dashed var(--vermilion);
+  outline-offset: 4px;
+  scale: 1.03;
+}
+.givesay {
+  position: fixed;
+  z-index: 61;
+  padding: 2px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: var(--vermilion);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% 0;
+}
